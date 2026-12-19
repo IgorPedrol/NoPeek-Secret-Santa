@@ -13,6 +13,13 @@ val SageLeaf = Color(0xFFA7C957)
 val WarmCream = Color(0xFFF2E8CF)
 val BerryRed = Color(0xFFDA2C38)
 
+// Tokens Tailwind CSS Emerald para cards de seleção de contato (Estilo 3D)
+val EmeraldDeep = Color(0xFF065F46)       // Emerald 800
+val EmeraldLight = Color(0xFF6EE7B7)      // Emerald 300
+val EmeraldTint = Color(0xFFECFDF5)       // Emerald 50
+val EmeraldTintBorder = Color(0xFFD1FAE5) // Emerald 100
+val EmeraldUnchecked = Color(0xFF82B9A5)
+
 private val PureWhite = Color(0xFFFFFFFF)
 private val SoftSurface = Color(0xFFF7F8F5)
 private val SoftSageChip = Color(0xFFEEF5E6)

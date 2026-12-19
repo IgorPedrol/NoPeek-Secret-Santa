@@ -8,7 +8,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -68,6 +67,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -80,6 +80,11 @@ import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
 import br.com.amigosecreto.app.ui.components.EditParticipantNameDialog
 import br.com.amigosecreto.app.ui.components.ManualParticipantDialog
+import br.com.amigosecreto.app.ui.theme.EmeraldDeep
+import br.com.amigosecreto.app.ui.theme.EmeraldLight
+import br.com.amigosecreto.app.ui.theme.EmeraldTint
+import br.com.amigosecreto.app.ui.theme.EmeraldTintBorder
+import br.com.amigosecreto.app.ui.theme.EmeraldUnchecked
 import br.com.amigosecreto.app.ui.viewmodel.DrawUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -435,24 +440,41 @@ private fun ContactRow(
     val cardShape = RoundedCornerShape(14.dp)
 
     val containerColor by animateColorAsState(
-        targetValue = if (selected) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-        },
+        targetValue = if (selected) EmeraldDeep else EmeraldTint,
         label = "contact-card-bg"
     )
     val borderColor by animateColorAsState(
         targetValue = when {
-            selected -> MaterialTheme.colorScheme.tertiary
-            showNotice -> MaterialTheme.colorScheme.error.copy(alpha = 0.4f)
-            else -> MaterialTheme.colorScheme.outlineVariant
+            selected -> EmeraldDeep
+            showNotice -> MaterialTheme.colorScheme.error.copy(alpha = 0.45f)
+            else -> EmeraldTintBorder
         },
         label = "contact-card-border"
+    )
+    val avatarBg by animateColorAsState(
+        targetValue = if (selected) Color.White.copy(alpha = 0.18f) else Color.White,
+        label = "contact-avatar-bg"
+    )
+    val avatarText by animateColorAsState(
+        targetValue = if (selected) Color.White else EmeraldDeep,
+        label = "contact-avatar-text"
+    )
+    val nameColor by animateColorAsState(
+        targetValue = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+        label = "contact-name-color"
+    )
+    val subColor by animateColorAsState(
+        targetValue = when {
+            selected -> Color.White.copy(alpha = 0.86f)
+            showNotice -> MaterialTheme.colorScheme.error
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        label = "contact-sub-color"
     )
 
     Card(
         colors = CardDefaults.cardColors(containerColor = containerColor),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (selected) 3.dp else 0.dp),
         shape = cardShape,
         border = BorderStroke(if (selected) 1.5.dp else 1.dp, borderColor),
         modifier = Modifier
@@ -471,28 +493,13 @@ private fun ContactRow(
                 modifier = Modifier
                     .size(42.dp)
                     .clip(CircleShape)
-                    .background(
-                        if (selected) MaterialTheme.colorScheme.secondary
-                        else MaterialTheme.colorScheme.background
-                    )
-                    .then(
-                        if (!selected) {
-                            Modifier.border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.outline,
-                                shape = CircleShape
-                            )
-                        } else {
-                            Modifier
-                        }
-                    ),
+                    .background(avatarBg),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = contact.name.firstOrNull()?.uppercase() ?: "?",
                     fontWeight = FontWeight.Bold,
-                    color = if (selected) MaterialTheme.colorScheme.onSecondary
-                    else MaterialTheme.colorScheme.secondary
+                    color = avatarText
                 )
             }
             Spacer(Modifier.width(12.dp))
@@ -501,7 +508,7 @@ private fun ContactRow(
                     text = contact.name,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = nameColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -509,7 +516,7 @@ private fun ContactRow(
                 Text(
                     text = if (showNotice) "${contact.phoneDisplay} • ${contact.phoneNotice}" else contact.phoneDisplay,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (showNotice) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = subColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -519,9 +526,9 @@ private fun ContactRow(
                 checked = selected,
                 onCheckedChange = null,
                 colors = CheckboxDefaults.colors(
-                    checkedColor = MaterialTheme.colorScheme.tertiary,
-                    checkmarkColor = MaterialTheme.colorScheme.onTertiary,
-                    uncheckedColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.6f)
+                    checkedColor = EmeraldLight,
+                    checkmarkColor = EmeraldDeep,
+                    uncheckedColor = EmeraldUnchecked
                 )
             )
         }
