@@ -5,6 +5,7 @@ import { GiftBoxCard } from './components/GiftBoxCard';
 import { RevealedCard } from './components/RevealedCard';
 import { Snowfall } from './components/Snowfall';
 import { useReveal } from './hooks/useReveal';
+import { messages } from './i18n/messages';
 
 function extractTokenFromLocation(): string | null {
   const pathname = window.location.pathname.replace(/\/+$/, '');
@@ -72,7 +73,7 @@ export function App() {
         )}
 
         <footer className="footer">
-          <span>NoPeek - Secret Santa · Sorteio 100% Seguro.</span>
+          <span>{messages.footer}</span>
         </footer>
       </div>
     </main>

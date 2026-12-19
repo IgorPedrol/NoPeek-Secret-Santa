@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { messages } from '../i18n/messages';
 import { RevealApiError, revelarAmigoSecreto } from '../services/revealApi';
 import type { RevelacaoResponse, RevealError } from '../types/reveal';
 
@@ -25,9 +26,8 @@ export function useReveal(token: string | null) {
           status: 'error',
           error: {
             code: 'MISSING_TOKEN',
-            title: 'Nenhum convite encontrado',
-            message:
-              'Abra o link exclusivo que você recebeu no WhatsApp para descobrir quem é o seu amigo secreto.',
+            title: messages.missingTokenTitle,
+            message: messages.missingTokenMessage,
             canRetry: false,
           },
         }
@@ -70,8 +70,8 @@ export function useReveal(token: string | null) {
         status: 'error',
         error: {
           code: 'NETWORK_ERROR',
-          title: 'Erro inesperado',
-          message: 'Não foi possível abrir o convite. Tente novamente em instantes.',
+          title: messages.unexpectedErrorTitle,
+          message: messages.unexpectedErrorMessage,
           canRetry: true,
         },
       });

@@ -1,4 +1,5 @@
 import { AlertCircle, Clock, RefreshCw, ShieldAlert } from 'lucide-react';
+import { messages } from '../i18n/messages';
 import type { RevealError } from '../types/reveal';
 import { CardSnowCap } from './CardSnowCap';
 
@@ -28,7 +29,7 @@ export function ErrorCard({ error, onRetry }: ErrorCardProps) {
       {error.canRetry && (
         <button type="button" className="btn-primary" onClick={onRetry}>
           <RefreshCw size={18} aria-hidden="true" />
-          <span>Tentar novamente</span>
+          <span>{messages.retryButton}</span>
         </button>
       )}
     </section>
