@@ -1,5 +1,6 @@
 package br.com.amigosecreto.app
 
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -16,6 +17,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import br.com.amigosecreto.app.ui.screens.DrawDeliveryQueueScreen
 import br.com.amigosecreto.app.ui.screens.DrawSetupScreen
 import br.com.amigosecreto.app.ui.screens.ExclusionsScreen
+import br.com.amigosecreto.app.ui.screens.HowItWorksScreen
 import br.com.amigosecreto.app.ui.screens.SplashScreen
 import br.com.amigosecreto.app.ui.theme.AmigoSecretoTheme
 import br.com.amigosecreto.app.ui.viewmodel.DrawStep
@@ -31,61 +33,81 @@ class MainActivity : ComponentActivity() {
         )
 
         val container = (application as AmigoSecretoApp).container
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val initialOnboardingSeen = prefs.getBoolean(KEY_ONBOARDING_SEEN, false)
 
         setContent {
             AmigoSecretoTheme {
                 var showSplash by remember { mutableStateOf(true) }
+                var showFirstLaunchGuide by remember { mutableStateOf(!initialOnboardingSeen) }
+                var showHelpScreen by remember { mutableStateOf(false) }
 
-                if (showSplash) {
-                    SplashScreen(onFinished = { showSplash = false })
-                } else {
-                    val viewModel: DrawViewModel = viewModel(
-                        factory = DrawViewModel.provideFactory(
-                            contactsRepository = container.contactsRepository,
-                            drawRepository = container.drawRepository
-                        )
+                when {
+                    showSplash -> SplashScreen(onFinished = { showSplash = false })
+
+                    showFirstLaunchGuide -> HowItWorksScreen(
+                        isFirstLaunch = true,
+                        onContinue = {
+                            prefs.edit().putBoolean(KEY_ONBOARDING_SEEN, true).apply()
+                            showFirstLaunchGuide = false
+                        }
                     )
 
-                    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+                    showHelpScreen -> HowItWorksScreen(
+                        isFirstLaunch = false,
+                        onContinue = { showHelpScreen = false }
+                    )
 
-                    AnimatedContent(
-                        targetState = uiState.currentStep,
-                        label = "step-transition"
-                    ) { step ->
-                        when (step) {
-                            DrawStep.SETUP -> DrawSetupScreen(
-                                uiState = uiState,
-                                onEventNameChange = viewModel::onEventNameChange,
-                                onSuggestedBudgetChange = viewModel::onSuggestedBudgetChange,
-                                onSearchQueryChange = viewModel::onSearchQueryChange,
-                                onPermissionResult = viewModel::onContactsPermissionResult,
-                                onToggleContact = viewModel::toggleContact,
-                                onAddManualParticipant = viewModel::addManualParticipant,
-                                onRenameParticipant = viewModel::renameParticipant,
-                                onRemoveParticipant = viewModel::removeParticipant,
-                                onProceedToExclusions = viewModel::goToExclusionsStep,
-                                onClearError = viewModel::clearError
+                    else -> {
+                        val viewModel: DrawViewModel = viewModel(
+                            factory = DrawViewModel.provideFactory(
+                                contactsRepository = container.contactsRepository,
+                                drawRepository = container.drawRepository
                             )
+                        )
 
-                            DrawStep.EXCLUSIONS -> ExclusionsScreen(
-                                uiState = uiState,
-                                onBack = viewModel::backToSetupStep,
-                                onAddExclusion = viewModel::addMutualExclusion,
-                                onRemoveExclusion = viewModel::removeMutualExclusion,
-                                onDispatchDraw = viewModel::dispatchDraw,
-                                onClearError = viewModel::clearError
-                            )
+                        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-                            DrawStep.DELIVERY_QUEUE -> {
-                                val preparedDraw = uiState.preparedDraw
-                                if (preparedDraw != null) {
-                                    DrawDeliveryQueueScreen(
-                                        preparedDraw = preparedDraw,
-                                        onOpenWhatsApp = viewModel::onOpenWhatsAppForInvite,
-                                        onResumeFromWhatsApp = viewModel::onResumeFromWhatsApp,
-                                        onToggleSent = viewModel::toggleInviteSent,
-                                        onStartNewDraw = viewModel::startNewDraw
-                                    )
+                        AnimatedContent(
+                            targetState = uiState.currentStep,
+                            label = "step-transition"
+                        ) { step ->
+                            when (step) {
+                                DrawStep.SETUP -> DrawSetupScreen(
+                                    uiState = uiState,
+                                    onEventNameChange = viewModel::onEventNameChange,
+                                    onSuggestedBudgetChange = viewModel::onSuggestedBudgetChange,
+                                    onSearchQueryChange = viewModel::onSearchQueryChange,
+                                    onPermissionResult = viewModel::onContactsPermissionResult,
+                                    onToggleContact = viewModel::toggleContact,
+                                    onAddManualParticipant = viewModel::addManualParticipant,
+                                    onRenameParticipant = viewModel::renameParticipant,
+                                    onRemoveParticipant = viewModel::removeParticipant,
+                                    onProceedToExclusions = viewModel::goToExclusionsStep,
+                                    onOpenHowItWorks = { showHelpScreen = true },
+                                    onClearError = viewModel::clearError
+                                )
+
+                                DrawStep.EXCLUSIONS -> ExclusionsScreen(
+                                    uiState = uiState,
+                                    onBack = viewModel::backToSetupStep,
+                                    onAddExclusion = viewModel::addMutualExclusion,
+                                    onRemoveExclusion = viewModel::removeMutualExclusion,
+                                    onDispatchDraw = viewModel::dispatchDraw,
+                                    onClearError = viewModel::clearError
+                                )
+
+                                DrawStep.DELIVERY_QUEUE -> {
+                                    val preparedDraw = uiState.preparedDraw
+                                    if (preparedDraw != null) {
+                                        DrawDeliveryQueueScreen(
+                                            preparedDraw = preparedDraw,
+                                            onOpenWhatsApp = viewModel::onOpenWhatsAppForInvite,
+                                            onResumeFromWhatsApp = viewModel::onResumeFromWhatsApp,
+                                            onToggleSent = viewModel::toggleInviteSent,
+                                            onStartNewDraw = viewModel::startNewDraw
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -93,5 +115,10 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private companion object {
+        const val PREFS_NAME = "nopeek_prefs"
+        const val KEY_ONBOARDING_SEEN = "onboarding_completed"
     }
 }

@@ -77,7 +77,6 @@ import br.com.amigosecreto.app.domain.model.ContactItem
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
 import br.com.amigosecreto.app.ui.components.EditParticipantNameDialog
-import br.com.amigosecreto.app.ui.components.HowItWorksDialog
 import br.com.amigosecreto.app.ui.components.ManualParticipantDialog
 import br.com.amigosecreto.app.ui.viewmodel.DrawUiState
 
@@ -94,12 +93,12 @@ fun DrawSetupScreen(
     onRenameParticipant: (Participant, String) -> Boolean,
     onRemoveParticipant: (Participant) -> Unit,
     onProceedToExclusions: () -> Unit,
+    onOpenHowItWorks: () -> Unit,
     onClearError: () -> Unit
 ) {
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     var showManualDialog by remember { mutableStateOf(false) }
-    var showHowItWorks by remember { mutableStateOf(false) }
     var editingParticipant by remember { mutableStateOf<Participant?>(null) }
     var contactToReview by remember { mutableStateOf<ContactItem?>(null) }
 
@@ -143,7 +142,7 @@ fun DrawSetupScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { showHowItWorks = true }) {
+                    IconButton(onClick = onOpenHowItWorks) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.HelpOutline,
                             contentDescription = "Como funciona",
@@ -387,10 +386,6 @@ fun DrawSetupScreen(
                 }
             }
         }
-    }
-
-    if (showHowItWorks) {
-        HowItWorksDialog(onDismiss = { showHowItWorks = false })
     }
 
     if (showManualDialog) {
