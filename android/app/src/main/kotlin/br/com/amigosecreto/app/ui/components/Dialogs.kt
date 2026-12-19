@@ -14,8 +14,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import br.com.amigosecreto.app.R
 
 @Composable
 fun ManualParticipantDialog(
@@ -35,11 +37,13 @@ fun ManualParticipantDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                when {
-                    isMissingDdd -> "Conferir DDD do contato"
-                    isReviewing -> "Conferir telefone do contato"
-                    else -> "Adicionar participante"
-                }
+                stringResource(
+                    when {
+                        isMissingDdd -> R.string.dialog_missing_ddd_title
+                        isReviewing -> R.string.dialog_review_phone_title
+                        else -> R.string.dialog_add_participant_title
+                    }
+                )
             )
         },
         text = {
@@ -47,18 +51,18 @@ fun ManualParticipantDialog(
                 if (isReviewing) {
                     val hintText = when {
                         isMissingDdd && suggestedDdd != null ->
-                            "Este contato estava sem DDD na agenda. Preenchemos automaticamente com o DDD $suggestedDdd (mais comum na sua agenda) — confira se está correto antes de adicionar."
+                            stringResource(R.string.dialog_missing_ddd_suggested, suggestedDdd)
                         isMissingDdd ->
-                            "Este contato está salvo sem DDD na agenda. Adicione o DDD (ex: 11) antes do número."
+                            stringResource(R.string.dialog_missing_ddd_plain)
                         else ->
-                            "Este contato possui um formato diferente do padrão do seu aparelho ($phoneReviewNotice). Deseja manter assim ou ajustar o número (com +DDI) antes de adicionar?"
+                            stringResource(R.string.dialog_review_foreign_phone, phoneReviewNotice ?: "")
                     }
                     Text(hintText)
                 }
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Nome") },
+                    label = { Text(stringResource(R.string.dialog_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -67,13 +71,15 @@ fun ManualParticipantDialog(
                     onValueChange = { phone = it },
                     label = {
                         Text(
-                            if (isReviewing) "WhatsApp (com DDD ou +DDI)"
-                            else "WhatsApp com DDD/+DDI (opcional)"
+                            stringResource(
+                                if (isReviewing) R.string.dialog_phone_review_label
+                                else R.string.dialog_phone_manual_label
+                            )
                         )
                     },
-                    placeholder = { Text("+55 11 99999-8888") },
+                    placeholder = { Text(stringResource(R.string.dialog_phone_placeholder)) },
                     supportingText = if (!isReviewing) {
-                        { Text("Aceita números de qualquer país (use +DDI para exterior) ou deixe em branco.") }
+                        { Text(stringResource(R.string.dialog_phone_supporting)) }
                     } else null,
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
@@ -89,12 +95,16 @@ fun ManualParticipantDialog(
                     }
                 }
             ) {
-                Text(if (isReviewing) "Confirmar e adicionar" else "Adicionar")
+                Text(
+                    stringResource(
+                        if (isReviewing) R.string.common_confirm_and_add else R.string.common_add
+                    )
+                )
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancelar")
+                Text(stringResource(R.string.common_cancel))
             }
         }
     )
@@ -112,14 +122,14 @@ fun EditParticipantNameDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Editar nome no sorteio") },
+        title = { Text(stringResource(R.string.dialog_edit_name_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Como o nome desta pessoa$contatoInfo deve aparecer para quem a tirar:")
+                Text(stringResource(R.string.dialog_edit_name_prompt, contatoInfo))
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Nome") },
+                    label = { Text(stringResource(R.string.dialog_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -133,12 +143,12 @@ fun EditParticipantNameDialog(
                     }
                 }
             ) {
-                Text("Salvar")
+                Text(stringResource(R.string.common_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancelar")
+                Text(stringResource(R.string.common_cancel))
             }
         }
     )

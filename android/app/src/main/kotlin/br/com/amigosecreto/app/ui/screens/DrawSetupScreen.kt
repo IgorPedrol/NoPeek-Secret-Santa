@@ -69,12 +69,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import br.com.amigosecreto.app.R
 import br.com.amigosecreto.app.domain.model.ContactItem
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
@@ -138,11 +140,11 @@ fun DrawSetupScreen(
                 title = {
                     Column {
                         Text(
-                            text = "NoPeek",
+                            text = stringResource(R.string.app_name),
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Etapa 1 de 3 · Secret Santa",
+                            text = stringResource(R.string.setup_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -152,7 +154,7 @@ fun DrawSetupScreen(
                     IconButton(onClick = onOpenHowItWorks) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.HelpOutline,
-                            contentDescription = "Como funciona",
+                            contentDescription = stringResource(R.string.setup_help_cd),
                             tint = MaterialTheme.colorScheme.secondary
                         )
                     }
@@ -184,9 +186,9 @@ fun DrawSetupScreen(
                             .height(54.dp)
                     ) {
                         val label = if (count < DrawUiState.MIN_PARTICIPANTS) {
-                            "Selecione pelo menos ${DrawUiState.MIN_PARTICIPANTS} ($count/${DrawUiState.MIN_PARTICIPANTS})"
+                            stringResource(R.string.setup_cta_min, DrawUiState.MIN_PARTICIPANTS, count)
                         } else {
-                            "Continuar ($count pessoas)"
+                            stringResource(R.string.setup_cta_continue, count)
                         }
                         Text(label, fontWeight = FontWeight.Bold)
                         if (count >= DrawUiState.MIN_PARTICIPANTS) {
@@ -225,7 +227,7 @@ fun DrawSetupScreen(
                     OutlinedTextField(
                         value = uiState.eventName,
                         onValueChange = onEventNameChange,
-                        label = { Text("Nome do evento") },
+                        label = { Text(stringResource(R.string.setup_event_name_label)) },
                         singleLine = true,
                         colors = fieldColors,
                         modifier = Modifier.fillMaxWidth()
@@ -233,9 +235,9 @@ fun DrawSetupScreen(
                     OutlinedTextField(
                         value = uiState.suggestedBudget,
                         onValueChange = onSuggestedBudgetChange,
-                        label = { Text("Valor sugerido (opcional)") },
-                        prefix = { Text("R$ ") },
-                        placeholder = { Text("80,00") },
+                        label = { Text(stringResource(R.string.setup_budget_label)) },
+                        prefix = { Text("${uiState.currencySymbol} ") },
+                        placeholder = { Text(stringResource(R.string.setup_budget_placeholder)) },
                         singleLine = true,
                         colors = fieldColors,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -248,13 +250,14 @@ fun DrawSetupScreen(
                 Column {
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        text = "Selecionados (${uiState.selectedParticipants.size}) — toque no nome para editar",
+                        text = stringResource(R.string.setup_selected_header, uiState.selectedParticipants.size),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.secondary
                     )
                     Spacer(Modifier.height(6.dp))
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(uiState.selectedParticipants) { participant ->
+                            val removeLabel = stringResource(R.string.setup_remove_cd, participant.name)
                             InputChip(
                                 selected = true,
                                 onClick = { editingParticipant = participant },
@@ -273,13 +276,13 @@ fun DrawSetupScreen(
                                             .clip(CircleShape)
                                             .clickable(
                                                 role = Role.Button,
-                                                onClickLabel = "Remover ${participant.name}"
+                                                onClickLabel = removeLabel
                                             ) { onRemoveParticipant(participant) },
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
                                             Icons.Default.Close,
-                                            contentDescription = "Remover ${participant.name}",
+                                            contentDescription = removeLabel,
                                             modifier = Modifier.size(16.dp)
                                         )
                                     }
@@ -300,7 +303,7 @@ fun DrawSetupScreen(
                 OutlinedTextField(
                     value = uiState.searchQuery,
                     onValueChange = onSearchQueryChange,
-                    placeholder = { Text("Buscar na agenda...") },
+                    placeholder = { Text(stringResource(R.string.setup_search_placeholder)) },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     singleLine = true,
                     modifier = Modifier.weight(1f)
@@ -310,7 +313,10 @@ fun DrawSetupScreen(
                     shape = RoundedCornerShape(12.dp),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 14.dp)
                 ) {
-                    Icon(Icons.Default.PersonAdd, contentDescription = "Adicionar manual")
+                    Icon(
+                        Icons.Default.PersonAdd,
+                        contentDescription = stringResource(R.string.setup_add_manual_cd)
+                    )
                 }
             }
 
@@ -334,13 +340,13 @@ fun DrawSetupScreen(
                             )
                             Spacer(Modifier.width(10.dp))
                             Text(
-                                text = "Importar contatos da agenda",
+                                text = stringResource(R.string.setup_contacts_card_title),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
                         Text(
-                            text = "Os contatos são lidos apenas na memória do aparelho para montar o sorteio. Nenhum dado é salvo.",
+                            text = stringResource(R.string.setup_contacts_card_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -350,7 +356,7 @@ fun DrawSetupScreen(
                             },
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Text("Permitir acesso aos contatos")
+                            Text(stringResource(R.string.setup_contacts_allow_btn))
                         }
                     }
                 }

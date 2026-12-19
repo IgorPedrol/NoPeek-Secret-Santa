@@ -8,6 +8,7 @@ import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import java.util.Locale
 
 class RemoteDrawRepository(
     private val api: SecretSantaApi,
@@ -29,6 +30,7 @@ class RemoteDrawRepository(
             nomeEvento = eventName.trim(),
             valorSugerido = suggestedBudget?.trim()?.takeIf { it.isNotBlank() },
             codigoPais = countryCode.trim().uppercase().takeIf { it.length == 2 },
+            idioma = Locale.getDefault().language.takeIf { it.isNotBlank() },
             participantes = participants.map {
                 ParticipanteRequestDto(
                     nome = it.name.trim(),

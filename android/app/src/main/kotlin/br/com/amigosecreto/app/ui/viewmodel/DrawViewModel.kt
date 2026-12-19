@@ -304,7 +304,7 @@ class DrawViewModel(
                 .trim()
                 .trimEnd(',')
                 .takeIf { it.isNotBlank() }
-                ?.let { "R$ $it" }
+                ?.let { "${current.currencySymbol} $it" }
 
             val result = drawRepository.prepareDraw(
                 apiBaseUrl = current.apiBaseUrl,
