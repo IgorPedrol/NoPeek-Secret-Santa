@@ -39,9 +39,10 @@ class NotificacaoService(
         valorSugerido: String?,
         participantesEntrada: List<Pair<String, String?>>,
         codigoPais: String? = null,
-        exclusoesMutuas: List<Pair<Int, Int>> = emptyList()
+        exclusoesMutuas: List<Pair<Int, Int>> = emptyList(),
+        idioma: String? = null
     ): SorteioPreparado {
-        val convites = gerarConvites(nomeEvento, valorSugerido, participantesEntrada, codigoPais, exclusoesMutuas)
+        val convites = gerarConvites(nomeEvento, valorSugerido, participantesEntrada, codigoPais, exclusoesMutuas, idioma)
         logger.info("Sorteio preparado em memória para {} participante(s).", convites.size)
         return SorteioPreparado(
             nomeEvento = nomeEvento.trim(),
@@ -54,9 +55,10 @@ class NotificacaoService(
         valorSugerido: String?,
         participantesEntrada: List<Pair<String, String?>>,
         codigoPais: String? = null,
-        exclusoesMutuas: List<Pair<Int, Int>> = emptyList()
+        exclusoesMutuas: List<Pair<Int, Int>> = emptyList(),
+        idioma: String? = null
     ): ResumoEnvio {
-        val convites = gerarConvites(nomeEvento, valorSugerido, participantesEntrada, codigoPais, exclusoesMutuas)
+        val convites = gerarConvites(nomeEvento, valorSugerido, participantesEntrada, codigoPais, exclusoesMutuas, idioma)
         var sucessos = 0
         val falhas = mutableListOf<ResultadoEnvio.Falha>()
 
@@ -114,7 +116,8 @@ class NotificacaoService(
         valorSugerido: String?,
         participantesEntrada: List<Pair<String, String?>>,
         codigoPais: String?,
-        exclusoesMutuas: List<Pair<Int, Int>>
+        exclusoesMutuas: List<Pair<Int, Int>>,
+        idioma: String?
     ): List<ConvitePreparado> {
         val participantes = participantesEntrada.map { (nome, telefoneBruto) ->
             val telefoneNormalizado = telefoneBruto
@@ -154,7 +157,8 @@ class NotificacaoService(
                 nomeParticipante = par.doador.nome,
                 nomeEvento = eventoLimpo,
                 valorSugerido = valorLimpo,
-                linkRevelacao = linkRevelacao
+                linkRevelacao = linkRevelacao,
+                idioma = idioma
             )
 
             ConvitePreparado(
@@ -171,18 +175,50 @@ class NotificacaoService(
         nomeParticipante: String,
         nomeEvento: String,
         valorSugerido: String?,
-        linkRevelacao: String
-    ): String = buildString {
-        appendLine("🎄 Olá, $nomeParticipante!")
-        appendLine()
-        appendLine("O sorteio do *$nomeEvento* foi realizado no *NoPeek - Secret Santa*! 🎁")
-        if (!valorSugerido.isNullOrBlank()) {
-            appendLine("💰 Valor sugerido: $valorSugerido")
+        linkRevelacao: String,
+        idioma: String?
+    ): String {
+        val lang = idioma?.trim()?.lowercase()?.substringBefore('-')?.substringBefore('_') ?: "pt"
+        return when (lang) {
+            "es" -> buildString {
+                appendLine("🎄 ¡Hola, $nomeParticipante!")
+                appendLine()
+                appendLine("¡Se realizó el sorteo de *$nomeEvento* en *NoPeek - Secret Santa*! 🎁")
+                if (!valorSugerido.isNullOrBlank()) {
+                    appendLine("💰 Presupuesto sugerido: $valorSugerido")
+                }
+                appendLine()
+                appendLine("Toca el enlace de abajo para descubrir quién te tocó (mira alrededor antes de abrir 👀):")
+                appendLine()
+                append(linkRevelacao)
+            }
+
+            "en" -> buildString {
+                appendLine("🎄 Hi, $nomeParticipante!")
+                appendLine()
+                appendLine("The *$nomeEvento* draw is ready on *NoPeek - Secret Santa*! 🎁")
+                if (!valorSugerido.isNullOrBlank()) {
+                    appendLine("💰 Suggested budget: $valorSugerido")
+                }
+                appendLine()
+                appendLine("Tap the link below to reveal your Secret Santa match (make sure no one is peeking 👀):")
+                appendLine()
+                append(linkRevelacao)
+            }
+
+            else -> buildString {
+                appendLine("🎄 Olá, $nomeParticipante!")
+                appendLine()
+                appendLine("O sorteio do *$nomeEvento* foi realizado no *NoPeek - Secret Santa*! 🎁")
+                if (!valorSugerido.isNullOrBlank()) {
+                    appendLine("💰 Valor sugerido: $valorSugerido")
+                }
+                appendLine()
+                appendLine("Toque no link abaixo para descobrir quem você tirou (olhe ao redor antes de abrir 👀):")
+                appendLine()
+                append(linkRevelacao)
+            }
         }
-        appendLine()
-        appendLine("Toque no link abaixo para descobrir quem você tirou (olhe ao redor antes de abrir 👀):")
-        appendLine()
-        append(linkRevelacao)
     }
 
     private fun normalizarBaseUrl(urlBruta: String): String {

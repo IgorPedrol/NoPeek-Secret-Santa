@@ -1,4 +1,5 @@
 import { Eye, Gift, Loader2 } from 'lucide-react';
+import { messages } from '../i18n/messages';
 import { CardSnowCap } from './CardSnowCap';
 import { ChristmasStocking, type StockingThemeId } from './ChristmasStocking';
 
@@ -29,25 +30,23 @@ export function GiftBoxCard({
         className={`gift-trigger ${loading ? 'is-opening' : ''}`}
         onClick={onReveal}
         disabled={loading}
-        aria-label="Vasculhar meia de Natal do amigo secreto"
+        aria-label={messages.stockingAriaLabel}
       >
         <div className="gift-glow" aria-hidden="true" />
         <ChristmasStocking theme={stockingTheme} isRummaging={loading} />
       </button>
 
       <h1 className="card-title">
-        {wasHidden ? 'Amigo Escondido' : 'Hora da Revelação!'}
+        {wasHidden ? messages.hiddenTitle : messages.revealTitle}
       </h1>
 
       <p className="card-subtitle">
-        {wasHidden
-          ? 'Toque na meia quando estiver em um lugar seguro para ver novamente.'
-          : 'Toque na meia de Natal ou no botão abaixo para descobrir quem você tirou neste sorteio.'}
+        {wasHidden ? messages.hiddenSubtitle : messages.revealSubtitle}
       </p>
 
       <div className="privacy-notice">
         <Eye size={16} aria-hidden="true" />
-        <span>Olhe ao redor antes de abrir para evitar spoilers!</span>
+        <span>{messages.privacyNotice}</span>
       </div>
 
       <button
@@ -59,12 +58,12 @@ export function GiftBoxCard({
         {loading ? (
           <>
             <Loader2 size={18} className="spin" aria-hidden="true" />
-            <span>{slowServer ? 'Acordando servidor natalino...' : 'Vasculhando a meia...'}</span>
+            <span>{slowServer ? messages.wakingServer : messages.rummaging}</span>
           </>
         ) : (
           <>
             <Gift size={18} aria-hidden="true" />
-            <span>{wasHidden ? 'Mostrar novamente' : 'Revelar amigo secreto'}</span>
+            <span>{wasHidden ? messages.showAgain : messages.revealButton}</span>
           </>
         )}
       </button>

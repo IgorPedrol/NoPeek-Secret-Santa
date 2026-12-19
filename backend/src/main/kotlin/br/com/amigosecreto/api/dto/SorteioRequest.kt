@@ -15,10 +15,16 @@ data class SorteioRequest(
     val valorSugerido: String? = null,
 
     /**
-     * Código ISO 3166-1 alpha-2 do país padrão para interpretar telefones locais (ex: "BR", "US", "PT").
+     * Código ISO 3166-1 alpha-2 do país padrão para interpretar telefones locais (ex: "BR", "AR", "US", "PT").
      */
-    @field:Size(min = 2, max = 2, message = "Código do país deve ter 2 letras (ex: BR, US, PT).")
+    @field:Size(min = 2, max = 2, message = "Código do país deve ter 2 letras (ex: BR, AR, US, PT).")
     val codigoPais: String? = null,
+
+    /**
+     * Idioma da mensagem do WhatsApp ("pt", "es", "en" ou tag BCP-47 como "es-AR", "pt-BR").
+     */
+    @field:Size(max = 10, message = "Código de idioma inválido.")
+    val idioma: String? = null,
 
     @field:NotEmpty(message = "Informe a lista de participantes.")
     @field:Size(min = 3, max = 100, message = "O sorteio exige entre 3 e 100 participantes.")

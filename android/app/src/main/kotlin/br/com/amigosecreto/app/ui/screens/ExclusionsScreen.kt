@@ -48,8 +48,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import br.com.amigosecreto.app.R
 import br.com.amigosecreto.app.domain.model.MutualExclusion
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.ui.viewmodel.DrawUiState
@@ -90,14 +92,17 @@ fun ExclusionsScreen(
             TopAppBar(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back)
+                        )
                     }
                 },
                 title = {
                     Column {
-                        Text("Definir Exclusões", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.exclusions_title), fontWeight = FontWeight.Bold)
                         Text(
-                            text = "Etapa 2 de 3 · Opcional",
+                            text = stringResource(R.string.exclusions_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -135,14 +140,14 @@ fun ExclusionsScreen(
                                 color = MaterialTheme.colorScheme.onPrimary
                             )
                             Spacer(Modifier.width(12.dp))
-                            Text("Preparando sorteio...")
+                            Text(stringResource(R.string.exclusions_preparing))
                         } else {
                             Icon(Icons.Default.CardGiftcard, contentDescription = null)
                             Spacer(Modifier.width(10.dp))
                             val label = if (uiState.exclusions.isEmpty()) {
-                                "Sortear sem exclusões"
+                                stringResource(R.string.exclusions_cta_none)
                             } else {
-                                "Sortear (${uiState.exclusions.size} exclusão(ões))"
+                                stringResource(R.string.exclusions_cta_with, uiState.exclusions.size)
                             }
                             Text(label, fontWeight = FontWeight.Bold)
                         }
@@ -175,13 +180,13 @@ fun ExclusionsScreen(
                     Spacer(Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "Exclusões mútuas automáticas",
+                            text = stringResource(R.string.exclusions_info_title),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            text = "Toque em 2 pessoas abaixo que não podem se sortear. Ex.: se João não tira Maria, Maria também não tira João.",
+                            text = stringResource(R.string.exclusions_info_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -192,9 +197,9 @@ fun ExclusionsScreen(
             Spacer(Modifier.height(14.dp))
 
             val pickerPrompt = if (firstSelected == null) {
-                "1º passo: toque na primeira pessoa"
+                stringResource(R.string.exclusions_pick_first)
             } else {
-                "2º passo: quem ${firstSelected!!.name} não pode tirar?"
+                stringResource(R.string.exclusions_pick_second, firstSelected!!.name)
             }
 
             Text(
@@ -235,9 +240,9 @@ fun ExclusionsScreen(
 
             Text(
                 text = if (uiState.exclusions.isEmpty()) {
-                    "Nenhuma exclusão adicionada (você pode sortear direto)"
+                    stringResource(R.string.exclusions_empty)
                 } else {
-                    "Restrições ativas (${uiState.exclusions.size}) — vale nos dois sentidos"
+                    stringResource(R.string.exclusions_active, uiState.exclusions.size)
                 },
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -280,7 +285,7 @@ fun ExclusionsScreen(
                             IconButton(onClick = { onRemoveExclusion(pair) }) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Remover exclusão $nameA e $nameB",
+                                    contentDescription = stringResource(R.string.exclusions_remove_cd, nameA, nameB),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoPeek</string>
+    <string name="app_subtitle_brand">Amigo Invisible</string>
+
+    <!-- Común -->
+    <string name="common_back">Volver</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_save">Guardar</string>
+    <string name="common_add">Agregar</string>
+    <string name="common_confirm_and_add">Confirmar y agregar</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Sorteo privado y sin registro</string>
+
+    <!-- Cómo Funciona (Onboarding y Ayuda) -->
+    <string name="how_title_first_launch">Bienvenido a NoPeek</string>
+    <string name="how_title_help">Cómo funciona</string>
+    <string name="how_cta_first_launch">¡Entendido, empecemos!</string>
+    <string name="how_cta_help">¡Entendido!</string>
+    <string name="how_hero_title">¿Cómo funciona el sorteo?</string>
+    <string name="how_hero_subtitle">Organiza tu Amigo Invisible en minutos, sin registro y con total privacidad.</string>
+    <string name="how_section_heading">Mira qué fácil es organizarlo:</string>
+    <string name="how_step1_badge">PASO 1</string>
+    <string name="how_step1_title">Arma tu grupo</string>
+    <string name="how_step1_desc">Elige el nombre del evento, el presupuesto sugerido y selecciona contactos (de cualquier país) o agrégalos manualmente — incluso sin número de WhatsApp.</string>
+    <string name="how_step2_badge">PASO 2</string>
+    <string name="how_step2_title">Define exclusiones (opcional)</string>
+    <string name="how_step2_desc">¿Alguien no puede sacar a otra persona (ej.: parejas o familiares)? Configura restricciones mutuas: al bloquear un par, aplica en ambos sentidos.</string>
+    <string name="how_step3_badge">PASO 3</string>
+    <string name="how_step3_title">Envía con la Cola Relámpago</string>
+    <string name="how_step3_desc">WhatsApp se abre listo con el enlace secreto de cada participante. Solo envía y vuelve a la app para avanzar automáticamente al siguiente.</string>
+    <string name="how_step4_badge">100% PRIVADO</string>
+    <string name="how_step4_title">Sin registro ni base de datos</string>
+    <string name="how_step4_desc">Ningún nombre, teléfono ni resultado se guarda en servidores. Cada amigo abre su media navideña con su enlace exclusivo.</string>
+
+    <!-- Paso 1: Configuración -->
+    <string name="setup_subtitle">Paso 1 de 3 · Amigo Invisible</string>
+    <string name="setup_help_cd">Cómo funciona</string>
+    <string name="setup_event_name_label">Nombre del evento</string>
+    <string name="setup_budget_label">Presupuesto sugerido (opcional)</string>
+    <string name="setup_budget_placeholder">15000</string>
+    <string name="setup_selected_header">Seleccionados (%1$d) — toca un nombre para editar</string>
+    <string name="setup_remove_cd">Quitar a %1$s</string>
+    <string name="setup_search_placeholder">Buscar en contactos…</string>
+    <string name="setup_add_manual_cd">Agregar manualmente</string>
+    <string name="setup_contacts_card_title">Importar contactos de la agenda</string>
+    <string name="setup_contacts_card_desc">Los contactos se leen solo en la memoria del teléfono para armar el sorteo. No se guarda ningún dato.</string>
+    <string name="setup_contacts_allow_btn">Permitir acceso a contactos</string>
+    <string name="setup_cta_min">Selecciona al menos %1$d (%2$d/%1$d)</string>
+    <string name="setup_cta_continue">Continuar (%1$d personas)</string>
+
+    <!-- Diálogos -->
+    <string name="dialog_missing_ddd_title">Revisar código de área</string>
+    <string name="dialog_review_phone_title">Revisar número del contacto</string>
+    <string name="dialog_add_participant_title">Agregar participante</string>
+    <string name="dialog_missing_ddd_suggested">Este contacto no tenía código de área. Completamos automáticamente con %1$s — verifica si es correcto antes de agregar.</string>
+    <string name="dialog_missing_ddd_plain">Este contacto está guardado sin código de área. Agrega el código antes del número.</string>
+    <string name="dialog_review_foreign_phone">Este contacto tiene un formato distinto al de tu país (%1$s). ¿Deseas dejarlo así o editar el número (con +código de país) antes de agregar?</string>
+    <string name="dialog_name_label">Nombre</string>
+    <string name="dialog_phone_review_label">WhatsApp (con código de área o +país)</string>
+    <string name="dialog_phone_manual_label">WhatsApp (opcional)</string>
+    <string name="dialog_phone_placeholder">+54 9 11 1234-5678</string>
+    <string name="dialog_phone_supporting">Acepta números de cualquier país (usa +código para el exterior) o déjalo vacío.</string>
+    <string name="dialog_edit_name_title">Editar nombre en el sorteo</string>
+    <string name="dialog_edit_name_prompt">Cómo aparecerá esta persona%1$s para quien la saque:</string>
+
+    <!-- Paso 2: Exclusiones -->
+    <string name="exclusions_title">Definir Exclusiones</string>
+    <string name="exclusions_subtitle">Paso 2 de 3 · Opcional</string>
+    <string name="exclusions_info_title">Exclusiones mutuas automáticas</string>
+    <string name="exclusions_info_desc">Toca 2 personas que no puedan sacarse entre sí. Ej.: si Juan no saca a María, María tampoco saca a Juan.</string>
+    <string name="exclusions_pick_first">1er paso: toca a la primera persona</string>
+    <string name="exclusions_pick_second">2do paso: ¿a quién no puede sacar %1$s?</string>
+    <string name="exclusions_empty">Sin exclusiones (puedes sortear directamente)</string>
+    <string name="exclusions_active">Restricciones activas (%1$d) — aplica en ambos sentidos</string>
+    <string name="exclusions_remove_cd">Quitar exclusión %1$s y %2$s</string>
+    <string name="exclusions_preparing">Preparando sorteo…</string>
+    <string name="exclusions_cta_none">Sortear sin exclusiones</string>
+    <string name="exclusions_cta_with">Sortear (%1$d exclusión(es))</string>
+
+    <!-- Paso 3: Cola de Envío -->
+    <string name="queue_title">Cola de Envío</string>
+    <string name="queue_subtitle">Paso 3 de 3 · %1$s</string>
+    <string name="queue_new_draw_btn">Hacer nuevo sorteo</string>
+    <string name="queue_progress_count">%1$d de %2$d enviados</string>
+    <string name="queue_next_step">Próximo envío (%1$d de %2$d)</string>
+    <string name="queue_all_participants_header">Todos los participantes (toca para reenviar)</string>
+    <string name="queue_leave_title">¿Salir de la cola de envío?</string>
+    <string name="queue_leave_message">Aún faltan %1$d invitación(es) por enviar. Como no se guarda ningún dato, salir ahora cerrará este sorteo.</string>
+    <string name="queue_leave_confirm">Salir igual</string>
+    <string name="queue_leave_cancel">Seguir enviando</string>
+    <string name="queue_no_phone_saved">Sin número guardado</string>
+    <string name="queue_no_phone_short">Sin número</string>
+    <string name="queue_helper_with_phone">Al tocar abajo, WhatsApp se abre listo con el enlace secreto. Envía y vuelve para avanzar automáticamente.</string>
+    <string name="queue_helper_no_phone">Sin número guardado: elige en WhatsApp el contacto o amigo en común para reenviar el enlace de %1$s.</string>
+    <string name="queue_cta_send_to">Enviar a %1$s</string>
+    <string name="queue_cta_share_for">Compartir enlace de %1$s</string>
+    <string name="queue_all_sent_title">¡Todas las invitaciones enviadas!</string>
+    <string name="queue_all_sent_desc">Los %1$d participantes ya recibieron sus enlaces secretos.</string>
+    <string name="queue_status_sent">Enviado</string>
+    <string name="queue_status_pending">Pendiente</string>
+    <string name="queue_open_whatsapp_cd">Abrir WhatsApp de %1$s</string>
+    <string name="queue_share_chooser">Enviar invitación de %1$s</string>
+</resources>

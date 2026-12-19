@@ -34,7 +34,8 @@ class SorteioDisparoController(
             valorSugerido = request.valorSugerido,
             participantesEntrada = request.participantes.map { it.nome to it.telefone },
             codigoPais = request.codigoPais,
-            exclusoesMutuas = request.exclusoes.map { it.participanteA to it.participanteB }
+            exclusoesMutuas = request.exclusoes.map { it.participanteA to it.participanteB },
+            idioma = request.idioma
         )
 
         val status = if (resumo.teveFalhaParcial) HttpStatus.MULTI_STATUS else HttpStatus.OK

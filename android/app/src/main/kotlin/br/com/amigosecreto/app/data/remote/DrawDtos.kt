@@ -9,6 +9,8 @@ data class SorteioRequestDto(
     val valorSugerido: String?,
     @SerializedName("codigoPais")
     val codigoPais: String?,
+    @SerializedName("idioma")
+    val idioma: String? = null,
     @SerializedName("participantes")
     val participantes: List<ParticipanteRequestDto>,
     @SerializedName("exclusoes")

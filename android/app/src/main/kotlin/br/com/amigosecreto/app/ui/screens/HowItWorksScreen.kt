@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import br.com.amigosecreto.app.R
@@ -73,7 +74,9 @@ fun HowItWorksScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = if (isFirstLaunch) "Bem-vindo ao NoPeek" else "Como funciona",
+                        text = stringResource(
+                            if (isFirstLaunch) R.string.how_title_first_launch else R.string.how_title_help
+                        ),
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -82,7 +85,7 @@ fun HowItWorksScreen(
                         IconButton(onClick = onContinue) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Voltar"
+                                contentDescription = stringResource(R.string.common_back)
                             )
                         }
                     }
@@ -113,7 +116,9 @@ fun HowItWorksScreen(
                             .height(54.dp)
                     ) {
                         Text(
-                            text = if (isFirstLaunch) "Entendi, vamos começar!" else "Entendi!",
+                            text = stringResource(
+                                if (isFirstLaunch) R.string.how_cta_first_launch else R.string.how_cta_help
+                            ),
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -143,14 +148,14 @@ fun HowItWorksScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Como funciona o sorteio?",
+                            text = stringResource(R.string.how_hero_title),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.ExtraBold,
                             color = WarmCream
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text = "Organize seu Amigo Secreto em minutos, sem cadastro e com total privacidade.",
+                            text = stringResource(R.string.how_hero_subtitle),
                             style = MaterialTheme.typography.bodyMedium,
                             color = WarmCream.copy(alpha = 0.88f)
                         )
@@ -164,7 +169,7 @@ fun HowItWorksScreen(
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                            contentDescription = "NoPeek",
+                            contentDescription = stringResource(R.string.app_name),
                             modifier = Modifier.size(60.dp)
                         )
                     }
@@ -172,7 +177,7 @@ fun HowItWorksScreen(
             }
 
             Text(
-                text = "Veja como é simples organizar:",
+                text = stringResource(R.string.how_section_heading),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -182,30 +187,30 @@ fun HowItWorksScreen(
             Column(modifier = Modifier.fillMaxWidth()) {
                 TimelineStep(
                     icon = Icons.Default.GroupAdd,
-                    badge = "ETAPA 1",
-                    title = "Monte seu grupo",
-                    description = "Escolha o nome do evento, valor sugerido e selecione pessoas da agenda (qualquer país) ou adicione manualmente — até sem número de WhatsApp.",
+                    badge = stringResource(R.string.how_step1_badge),
+                    title = stringResource(R.string.how_step1_title),
+                    description = stringResource(R.string.how_step1_desc),
                     showConnector = true
                 )
                 TimelineStep(
                     icon = Icons.Default.Block,
-                    badge = "ETAPA 2",
-                    title = "Defina exclusões (opcional)",
-                    description = "Alguém não pode tirar determinada pessoa (ex.: casais ou familiares)? Configure restrições mútuas: ao bloquear um par, a regra vale nos dois sentidos.",
+                    badge = stringResource(R.string.how_step2_badge),
+                    title = stringResource(R.string.how_step2_title),
+                    description = stringResource(R.string.how_step2_desc),
                     showConnector = true
                 )
                 TimelineStep(
                     icon = Icons.AutoMirrored.Filled.Send,
-                    badge = "ETAPA 3",
-                    title = "Envie na Fila Relâmpago",
-                    description = "O WhatsApp abre pronto com o link secreto de cada participante. Basta enviar e voltar ao app para avançar automaticamente para o próximo.",
+                    badge = stringResource(R.string.how_step3_badge),
+                    title = stringResource(R.string.how_step3_title),
+                    description = stringResource(R.string.how_step3_desc),
                     showConnector = true
                 )
                 TimelineStep(
                     icon = Icons.Default.Lock,
-                    badge = "100% PRIVADO",
-                    title = "Sem cadastro e sem banco de dados",
-                    description = "Nenhum nome, telefone ou resultado fica salvo em servidores. Cada amigo abre sua meia de Natal pelo link exclusivo.",
+                    badge = stringResource(R.string.how_step4_badge),
+                    title = stringResource(R.string.how_step4_title),
+                    description = stringResource(R.string.how_step4_desc),
                     showConnector = false
                 )
             }

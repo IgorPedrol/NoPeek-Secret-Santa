@@ -54,6 +54,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -61,6 +62,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import br.com.amigosecreto.app.R
 import br.com.amigosecreto.app.domain.model.PreparedDraw
 import br.com.amigosecreto.app.domain.model.PreparedInvite
 
@@ -100,11 +102,11 @@ fun DrawDeliveryQueueScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Fila de Envio",
+                            text = stringResource(R.string.queue_title),
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Etapa 3 de 3 · ${preparedDraw.eventName}",
+                            text = stringResource(R.string.queue_subtitle, preparedDraw.eventName),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.secondary
                         )
@@ -132,7 +134,7 @@ fun DrawDeliveryQueueScreen(
                 ) {
                     Icon(Icons.Default.Refresh, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Fazer novo sorteio", fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.queue_new_draw_btn), fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -150,7 +152,7 @@ fun DrawDeliveryQueueScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${preparedDraw.sentCount} de ${preparedDraw.totalCount} enviados",
+                    text = stringResource(R.string.queue_progress_count, preparedDraw.sentCount, preparedDraw.totalCount),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.secondary,
                     fontWeight = FontWeight.SemiBold
@@ -185,7 +187,7 @@ fun DrawDeliveryQueueScreen(
                     val stepNumber = preparedDraw.sentCount + 1
                     NextInviteFocusCard(
                         invite = nextInvite,
-                        stepLabel = "Próximo envio ($stepNumber de ${preparedDraw.totalCount})",
+                        stepLabel = stringResource(R.string.queue_next_step, stepNumber, preparedDraw.totalCount),
                         onSendClick = {
                             onOpenWhatsApp(nextInvite.id)
                             openWhatsAppChat(context, nextInvite)
@@ -199,7 +201,7 @@ fun DrawDeliveryQueueScreen(
             Spacer(Modifier.height(18.dp))
 
             Text(
-                text = "Todos os participantes (toque para reenviar)",
+                text = stringResource(R.string.queue_all_participants_header),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -229,9 +231,9 @@ fun DrawDeliveryQueueScreen(
         val restantes = preparedDraw.totalCount - preparedDraw.sentCount
         AlertDialog(
             onDismissRequest = { showLeaveDialog = false },
-            title = { Text("Sair da fila de envio?") },
+            title = { Text(stringResource(R.string.queue_leave_title)) },
             text = {
-                Text("Ainda faltam $restantes convite(s) para enviar. Como nenhum dado fica salvo, sair agora encerrará este sorteio.")
+                Text(stringResource(R.string.queue_leave_message, restantes))
             },
             confirmButton = {
                 TextButton(
@@ -240,12 +242,12 @@ fun DrawDeliveryQueueScreen(
                         onStartNewDraw()
                     }
                 ) {
-                    Text("Sair mesmo assim")
+                    Text(stringResource(R.string.queue_leave_confirm))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showLeaveDialog = false }) {
-                    Text("Continuar enviando")
+                    Text(stringResource(R.string.queue_leave_cancel))
                 }
             }
         )
@@ -286,7 +288,7 @@ private fun NextInviteFocusCard(
             )
 
             Text(
-                text = invite.maskedPhone ?: "Sem número cadastrado",
+                text = invite.maskedPhone ?: stringResource(R.string.queue_no_phone_saved),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -294,9 +296,9 @@ private fun NextInviteFocusCard(
             Spacer(Modifier.height(14.dp))
 
             val helperText = if (invite.phoneE164 != null) {
-                "Ao tocar abaixo, o WhatsApp abre pronto com o link secreto. Envie e volte para avançar automaticamente."
+                stringResource(R.string.queue_helper_with_phone)
             } else {
-                "Sem número salvo: escolha no WhatsApp o contato ou amigo em comum para repassar o link de ${invite.participantName}."
+                stringResource(R.string.queue_helper_no_phone, invite.participantName)
             }
             Text(
                 text = helperText,
@@ -317,9 +319,9 @@ private fun NextInviteFocusCard(
                 Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
                 Spacer(Modifier.width(10.dp))
                 val ctaLabel = if (invite.phoneE164 != null) {
-                    "Enviar para ${invite.participantName}"
+                    stringResource(R.string.queue_cta_send_to, invite.participantName)
                 } else {
-                    "Compartilhar link de ${invite.participantName}"
+                    stringResource(R.string.queue_cta_share_for, invite.participantName)
                 }
                 Text(
                     text = ctaLabel,
@@ -353,14 +355,14 @@ private fun AllSentCard(totalCount: Int) {
             )
             Spacer(Modifier.height(12.dp))
             Text(
-                text = "Todos os convites enviados!",
+                text = stringResource(R.string.queue_all_sent_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Os $totalCount participantes já receberam seus links secretos sem spoilers.",
+                text = stringResource(R.string.queue_all_sent_desc, totalCount),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -375,18 +377,23 @@ private fun InviteQueueRow(
     onResend: () -> Unit,
     onToggleSent: () -> Unit
 ) {
+    val sendLabel = stringResource(R.string.queue_cta_send_to, invite.participantName)
+    val statusSent = stringResource(R.string.queue_status_sent)
+    val statusPending = stringResource(R.string.queue_status_pending)
+    val phoneLabel = invite.maskedPhone ?: stringResource(R.string.queue_no_phone_short)
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .clickable(role = Role.Button, onClickLabel = "Enviar para ${invite.participantName}", onClick = onResend)
+            .clickable(role = Role.Button, onClickLabel = sendLabel, onClick = onResend)
             .padding(vertical = 8.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onToggleSent) {
             Icon(
                 imageVector = if (invite.isSent) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
-                contentDescription = if (invite.isSent) "Enviado" else "Pendente",
+                contentDescription = if (invite.isSent) statusSent else statusPending,
                 tint = if (invite.isSent) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -398,16 +405,15 @@ private fun InviteQueueRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            val phoneLabel = invite.maskedPhone ?: "Sem número"
             Text(
-                text = if (invite.isSent) "$phoneLabel • Enviado" else "$phoneLabel • Pendente",
+                text = if (invite.isSent) "$phoneLabel • $statusSent" else "$phoneLabel • $statusPending",
                 style = MaterialTheme.typography.bodySmall,
                 color = if (invite.isSent) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Send,
-            contentDescription = "Abrir WhatsApp de ${invite.participantName}",
+            contentDescription = stringResource(R.string.queue_open_whatsapp_cd, invite.participantName),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(18.dp)
         )
@@ -445,6 +451,6 @@ private fun openWhatsAppChat(context: Context, invite: PreparedInvite) {
         putExtra(Intent.EXTRA_TEXT, invite.whatsAppMessage)
     }
     context.startActivity(
-        Intent.createChooser(shareIntent, "Enviar convite de ${invite.participantName}")
+        Intent.createChooser(shareIntent, context.getString(R.string.queue_share_chooser, invite.participantName))
     )
 }

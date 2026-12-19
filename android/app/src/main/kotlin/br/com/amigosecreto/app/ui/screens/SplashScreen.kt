@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import br.com.amigosecreto.app.R
@@ -56,7 +57,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                    contentDescription = "Ícone NoPeek",
+                    contentDescription = stringResource(R.string.app_name),
                     modifier = Modifier.size(104.dp)
                 )
             }
@@ -64,7 +65,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "NoPeek",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.ExtraBold,
                 color = WarmCream
@@ -73,7 +74,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             Spacer(Modifier.height(4.dp))
 
             Text(
-                text = "Secret Santa",
+                text = stringResource(R.string.app_subtitle_brand),
                 style = MaterialTheme.typography.titleMedium,
                 color = SageLeaf,
                 fontWeight = FontWeight.SemiBold

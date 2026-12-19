@@ -1,4 +1,5 @@
 import { EyeOff, Gift, Sparkles, Tag } from 'lucide-react';
+import { messages } from '../i18n/messages';
 import type { RevelacaoResponse } from '../types/reveal';
 import { CardSnowCap } from './CardSnowCap';
 
@@ -22,8 +23,8 @@ export function RevealedCard({ data, onHide }: RevealedCardProps) {
         <span>{data.nomeEvento}</span>
       </div>
 
-      <p className="greeting">Olá, {data.participante}!</p>
-      <p className="reveal-label">Seu amigo secreto é:</p>
+      <p className="greeting">{messages.greeting(data.participante)}</p>
+      <p className="reveal-label">{messages.revealLabel}</p>
 
       <div className="secret-name-frame">
         <Gift size={22} className="secret-name-icon" aria-hidden="true" />
@@ -33,17 +34,17 @@ export function RevealedCard({ data, onHide }: RevealedCardProps) {
       {data.valorSugerido && (
         <div className="budget-pill">
           <Tag size={15} aria-hidden="true" />
-          <span>Valor sugerido: <strong>{data.valorSugerido}</strong></span>
+          <span>{messages.suggestedBudget} <strong>{data.valorSugerido}</strong></span>
         </div>
       )}
 
       <p className="card-footnote">
-        Guarde bem esse segredo! Nenhum dado deste sorteio fica salvo em servidores.
+        {messages.footnote}
       </p>
 
       <button type="button" className="btn-secondary" onClick={onHide}>
         <EyeOff size={17} aria-hidden="true" />
-        <span>Esconder resultado</span>
+        <span>{messages.hideResult}</span>
       </button>
     </section>
   );

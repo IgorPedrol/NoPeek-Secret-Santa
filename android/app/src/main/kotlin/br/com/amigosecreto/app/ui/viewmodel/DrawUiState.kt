@@ -6,6 +6,8 @@ import br.com.amigosecreto.app.domain.model.MutualExclusion
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.model.PreparedDraw
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
+import java.util.Currency
+import java.util.Locale
 
 enum class DrawStep {
     SETUP,
@@ -17,7 +19,8 @@ data class DrawUiState(
     val currentStep: DrawStep = DrawStep.SETUP,
     val apiBaseUrl: String = BuildConfig.DEFAULT_API_BASE_URL.trimEnd('/'),
     val deviceCountryCode: String = PhoneKeyUtils.defaultRegionCode(),
-    val eventName: String = "Natal da Família",
+    val currencySymbol: String = defaultCurrencySymbol(),
+    val eventName: String = defaultEventName(),
     val suggestedBudget: String = "",
     val searchQuery: String = "",
     val hasContactsPermission: Boolean = false,
@@ -75,5 +78,20 @@ data class DrawUiState(
 
     companion object {
         const val MIN_PARTICIPANTS = 3
+
+        fun defaultCurrencySymbol(locale: Locale = Locale.getDefault()): String {
+            return runCatching { Currency.getInstance(locale).getSymbol(locale) }
+                .getOrNull()
+                ?.takeIf { it.isNotBlank() && it.length <= 4 }
+                ?: "$"
+        }
+
+        fun defaultEventName(locale: Locale = Locale.getDefault()): String {
+            return when (locale.language.lowercase()) {
+                "pt" -> "Natal da Família"
+                "es" -> "Amigo Invisible"
+                else -> "Secret Santa"
+            }
+        }
     }
 }
