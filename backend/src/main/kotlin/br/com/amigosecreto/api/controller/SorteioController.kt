@@ -23,7 +23,8 @@ class SorteioController(
             valorSugerido = request.valorSugerido,
             participantesEntrada = request.participantes.map { it.nome to it.telefone },
             codigoPais = request.codigoPais,
-            exclusoesMutuas = request.exclusoes.map { it.participanteA to it.participanteB }
+            exclusoesMutuas = request.exclusoes.map { it.participanteA to it.participanteB },
+            idioma = request.idioma
         )
         return ResponseEntity.ok(SorteioPreparadoResponse.from(preparado))
     }
