@@ -122,7 +122,7 @@ class DrawViewModel(
             } else {
                 current.selectedParticipants + Participant(
                     name = contact.name,
-                    phone = contact.phoneDisplay
+                    phone = if (contact.normalizedDigits.isNotBlank()) "+${contact.normalizedDigits}" else contact.phoneDisplay
                 )
             }
 

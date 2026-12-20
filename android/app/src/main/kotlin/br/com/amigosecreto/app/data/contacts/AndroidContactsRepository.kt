@@ -49,14 +49,20 @@ class AndroidContactsRepository(
 
                 if (name.isBlank() || digits.length < 7) continue
 
-                val key = PhoneKeyUtils.comparisonKey(rawPhone) ?: continue
+                val check = PhoneKeyUtils.analyzePhone(rawPhone, defaultRegion)
+                val canonicalDigits = when (check) {
+                    is PhoneCheckResult.ValidLocal -> PhoneKeyUtils.digitsOnly(check.e164)
+                    is PhoneCheckResult.DifferentCountry -> PhoneKeyUtils.digitsOnly(check.e164)
+                    PhoneCheckResult.NeedsReview -> digits
+                }
+
+                val key = PhoneKeyUtils.comparisonKey(canonicalDigits) ?: continue
                 if (!uniqueByPhone.containsKey(key)) {
-                    val check = PhoneKeyUtils.analyzePhone(rawPhone, defaultRegion)
                     val (needsReview, notice) = when (check) {
                         is PhoneCheckResult.ValidLocal -> false to null
                         is PhoneCheckResult.DifferentCountry -> true to LocalizedMessages.differentCountryLabel(check.countryCode, check.regionCode)
                         PhoneCheckResult.NeedsReview -> {
-                            val label = if (defaultRegion == "BR" && digits.length in 8..9) {
+                            val label = if (defaultRegion == "BR" && digits.length in 8..9 && !rawPhone.startsWith("+")) {
                                 LocalizedMessages.missingAreaCode()
                             } else {
                                 LocalizedMessages.outsideRegionFormatLabel(defaultRegion)
@@ -69,7 +75,7 @@ class AndroidContactsRepository(
                         id = id,
                         name = name,
                         phoneDisplay = rawPhone,
-                        normalizedDigits = digits,
+                        normalizedDigits = canonicalDigits,
                         needsPhoneReview = needsReview,
                         phoneNotice = notice
                     )

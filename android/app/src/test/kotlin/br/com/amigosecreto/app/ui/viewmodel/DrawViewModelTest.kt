@@ -159,9 +159,11 @@ class DrawViewModelTest {
 
         assertTrue(viewModel.addManualParticipant("John", "+1 (415) 555-2671"))
         assertTrue(viewModel.addManualParticipant("Beatriz", "+351 912 345 678"))
-        assertEquals(2, viewModel.uiState.value.selectedParticipants.size)
-        assertEquals("14155552671", viewModel.uiState.value.selectedParticipants[0].phone)
-        assertEquals("351912345678", viewModel.uiState.value.selectedParticipants[1].phone)
+        assertTrue(viewModel.addManualParticipant("Igor WhatsApp 8 digitos", "+55 15 98267030"))
+        assertEquals(3, viewModel.uiState.value.selectedParticipants.size)
+        assertEquals("+14155552671", viewModel.uiState.value.selectedParticipants[0].phone)
+        assertEquals("+351912345678", viewModel.uiState.value.selectedParticipants[1].phone)
+        assertEquals("+5515998267030", viewModel.uiState.value.selectedParticipants[2].phone)
     }
 
     @Test
