@@ -9,7 +9,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "br.com.amigosecreto.app"
+        applicationId = "app.nopeek.secretsanta"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

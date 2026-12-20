@@ -4,6 +4,7 @@ import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.model.PreparedDraw
 import br.com.amigosecreto.app.domain.model.PreparedInvite
 import br.com.amigosecreto.app.domain.repository.DrawRepository
+import br.com.amigosecreto.app.domain.util.LocalizedMessages
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -64,20 +65,27 @@ class RemoteDrawRepository(
                 )
             } else {
                 val message = parseErrorMessage(response.errorBody()?.string())
-                    ?: "Não foi possível preparar o sorteio (HTTP ${response.code()})."
+                    ?: LocalizedMessages.prepareDrawHttpError(response.code())
                 Result.failure(IllegalStateException(message))
             }
         } catch (_: IOException) {
             Result.failure(
-                IllegalStateException(
-                    "Não foi possível conectar ao servidor. Verifique sua internet e tente novamente."
-                )
+                IllegalStateException(LocalizedMessages.networkConnectionError())
             )
         } catch (ex: Exception) {
             Result.failure(
-                IllegalStateException(ex.message ?: "Erro inesperado ao preparar o sorteio.")
+                IllegalStateException(ex.message ?: LocalizedMessages.unexpectedDrawError())
             )
         }
+    }
+
+    override suspend fun warmUpServer(apiBaseUrl: String) = withContext(Dispatchers.IO) {
+        val cleanBase = apiBaseUrl.trim().trimEnd('/')
+        if (cleanBase.isBlank()) return@withContext
+        runCatching {
+            api.healthCheck("$cleanBase/api/v1/health")
+        }
+        Unit
     }
 
     private fun parseErrorMessage(rawJson: String?): String? {

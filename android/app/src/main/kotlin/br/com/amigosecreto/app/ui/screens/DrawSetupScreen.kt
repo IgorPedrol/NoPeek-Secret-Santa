@@ -79,6 +79,7 @@ import androidx.core.content.ContextCompat
 import br.com.amigosecreto.app.R
 import br.com.amigosecreto.app.domain.model.ContactItem
 import br.com.amigosecreto.app.domain.model.Participant
+import br.com.amigosecreto.app.domain.util.LocalizedMessages
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
 import br.com.amigosecreto.app.ui.components.EditParticipantNameDialog
 import br.com.amigosecreto.app.ui.components.ManualParticipantDialog
@@ -409,7 +410,7 @@ fun DrawSetupScreen(
     }
 
     contactToReview?.let { contact ->
-        val isMissingDdd = contact.phoneNotice == "sem DDD"
+        val isMissingDdd = contact.phoneNotice == LocalizedMessages.missingAreaCode()
         val dddSugerido = if (isMissingDdd) uiState.mostCommonDdd else null
         val prefilledPhone = if (dddSugerido != null) {
             "($dddSugerido) ${contact.phoneDisplay}"

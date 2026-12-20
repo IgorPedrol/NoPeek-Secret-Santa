@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.provider.ContactsContract
 import br.com.amigosecreto.app.domain.model.ContactItem
 import br.com.amigosecreto.app.domain.repository.ContactsRepository
+import br.com.amigosecreto.app.domain.util.LocalizedMessages
 import br.com.amigosecreto.app.domain.util.PhoneCheckResult
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
 import kotlinx.coroutines.Dispatchers
@@ -53,12 +54,12 @@ class AndroidContactsRepository(
                     val check = PhoneKeyUtils.analyzePhone(rawPhone, defaultRegion)
                     val (needsReview, notice) = when (check) {
                         is PhoneCheckResult.ValidLocal -> false to null
-                        is PhoneCheckResult.DifferentCountry -> true to "outro país (+${check.countryCode} ${check.regionCode})"
+                        is PhoneCheckResult.DifferentCountry -> true to LocalizedMessages.differentCountryLabel(check.countryCode, check.regionCode)
                         PhoneCheckResult.NeedsReview -> {
                             val label = if (defaultRegion == "BR" && digits.length in 8..9) {
-                                "sem DDD"
+                                LocalizedMessages.missingAreaCode()
                             } else {
-                                "fora do padrão $defaultRegion"
+                                LocalizedMessages.outsideRegionFormatLabel(defaultRegion)
                             }
                             true to label
                         }

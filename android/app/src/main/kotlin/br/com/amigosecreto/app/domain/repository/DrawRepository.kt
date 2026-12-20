@@ -12,4 +12,10 @@ interface DrawRepository {
         participants: List<Participant>,
         exclusions: List<Pair<Int, Int>> = emptyList()
     ): Result<PreparedDraw>
+
+    /**
+     * Dispara um ping silencioso de aquecimento (/api/v1/health) para acordar o servidor
+     * em background enquanto o usuário monta o sorteio.
+     */
+    suspend fun warmUpServer(apiBaseUrl: String) {}
 }
