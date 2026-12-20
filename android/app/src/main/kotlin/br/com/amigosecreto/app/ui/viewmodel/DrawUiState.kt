@@ -90,6 +90,7 @@ data class DrawUiState(
             return when (locale.language.lowercase()) {
                 "pt" -> "Natal da Família"
                 "es" -> "Amigo Invisible"
+                "fr" -> "Père Noël Secret"
                 else -> "Secret Santa"
             }
         }

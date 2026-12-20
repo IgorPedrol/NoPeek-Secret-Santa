@@ -2,6 +2,7 @@ import { resolveStockingTheme } from './components/ChristmasStocking';
 import { ErrorCard } from './components/ErrorCard';
 import { FestiveDecorations } from './components/FestiveDecorations';
 import { GiftBoxCard } from './components/GiftBoxCard';
+import { PrivacyPage } from './components/PrivacyPage';
 import { RevealedCard } from './components/RevealedCard';
 import { Snowfall } from './components/Snowfall';
 import { useReveal } from './hooks/useReveal';
@@ -26,7 +27,16 @@ function extractStockingParam(): string | null {
   return new URLSearchParams(window.location.search).get('m');
 }
 
+function isPrivacyRoute(): boolean {
+  const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  return pathname === '/privacy' || pathname === '/privacidade';
+}
+
 export function App() {
+  if (isPrivacyRoute()) {
+    return <PrivacyPage />;
+  }
+
   const token = extractTokenFromLocation();
   const stockingTheme = resolveStockingTheme(extractStockingParam(), token);
   const { state, reveal, hide } = useReveal(token);
@@ -73,7 +83,15 @@ export function App() {
         )}
 
         <footer className="footer">
-          <span>{messages.footer}</span>
+          <span>
+            {messages.footer}{' '}
+            <a
+              href="/privacy"
+              style={{ color: 'inherit', textDecoration: 'underline', opacity: 0.85 }}
+            >
+              {messages.privacyLinkLabel}
+            </a>
+          </span>
         </footer>
       </div>
     </main>

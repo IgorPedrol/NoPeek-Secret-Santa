@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import br.com.amigosecreto.app.R
+import br.com.amigosecreto.app.domain.util.LocalizedMessages
 
 @Composable
 fun ManualParticipantDialog(
@@ -31,7 +32,7 @@ fun ManualParticipantDialog(
     var name by remember(initialName) { mutableStateOf(initialName) }
     var phone by remember(initialPhone) { mutableStateOf(initialPhone) }
     val isReviewing = phoneReviewNotice != null
-    val isMissingDdd = phoneReviewNotice == "sem DDD"
+    val isMissingDdd = phoneReviewNotice == LocalizedMessages.missingAreaCode()
 
     AlertDialog(
         onDismissRequest = onDismiss,

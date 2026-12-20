@@ -27,4 +27,8 @@ RUN chown -R appuser:appgroup /app
 USER appuser
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]
+# Otimizações de JVM 21 para containers enxutos (Render 512MB / 1 vCPU):
+# - TieredStopAtLevel=1: evita compilação C2 pesada no boot, reduzindo cold start em ~35-50%
+# - UseSerialGC: menor overhead de memória e CPU em container de 1 vCPU
+# - lazy-initialization + jmx=false: inicializa beans sob demanda e economiza RAM no startup
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-XX:+UseSerialGC", "-XX:+TieredCompilation", "-XX:TieredStopAtLevel=1", "-Dspring.jmx.enabled=false", "-Dspring.main.lazy-initialization=true", "-jar", "/app/app.jar"]

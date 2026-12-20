@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoPeek</string>
+    <string name="app_subtitle_brand">Père Noël Secret</string>
+
+    <!-- Commun -->
+    <string name="common_back">Retour</string>
+    <string name="common_cancel">Annuler</string>
+    <string name="common_save">Enregistrer</string>
+    <string name="common_add">Ajouter</string>
+    <string name="common_confirm_and_add">Confirmer et ajouter</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Tirage privé et sans inscription</string>
+
+    <!-- Comment ça marche (Onboarding et Aide) -->
+    <string name="how_title_first_launch">Bienvenue sur NoPeek</string>
+    <string name="how_title_help">Comment ça marche</string>
+    <string name="how_cta_first_launch">Compris, commençons !</string>
+    <string name="how_cta_help">Compris !</string>
+    <string name="how_hero_title">Comment fonctionne le tirage ?</string>
+    <string name="how_hero_subtitle">Organise ton Père Noël Secret en quelques minutes, sans inscription et en toute confidentialité.</string>
+    <string name="how_section_heading">Voici comme c\'est simple :</string>
+    <string name="how_step1_badge">ÉTAPE 1</string>
+    <string name="how_step1_title">Crée ton groupe</string>
+    <string name="how_step1_desc">Choisis le nom de l\'événement, le budget suggéré et sélectionne tes contacts (tous pays) ou ajoute des personnes manuellement — même sans numéro WhatsApp.</string>
+    <string name="how_step2_badge">ÉTAPE 2</string>
+    <string name="how_step2_title">Définis des exclusions (optionnel)</string>
+    <string name="how_step2_desc">Empêche deux personnes de se tirer au sort (ex. couples ou famille). Les exclusions mutuelles s\'appliquent automatiquement dans les deux sens.</string>
+    <string name="how_step3_badge">ÉTAPE 3</string>
+    <string name="how_step3_title">Envoie via la File Éclair</string>
+    <string name="how_step3_desc">WhatsApp s\'ouvre prêt avec le lien secret de chaque participant. Envoie et reviens à l\'app pour passer automatiquement au suivant.</string>
+    <string name="how_step4_badge">100 % PRIVÉ</string>
+    <string name="how_step4_title">Sans compte ni base de données</string>
+    <string name="how_step4_desc">Aucun nom, numéro ni résultat n\'est enregistré sur un serveur. Chaque ami ouvre sa chaussette de Noël via son lien unique.</string>
+
+    <!-- Étape 1 : Configuration -->
+    <string name="setup_subtitle">Étape 1 sur 3 · Père Noël Secret</string>
+    <string name="setup_help_cd">Comment ça marche</string>
+    <string name="setup_event_name_label">Nom de l\'événement</string>
+    <string name="setup_budget_label">Budget suggéré (optionnel)</string>
+    <string name="setup_budget_placeholder">25,00</string>
+    <string name="setup_selected_header">Sélectionnés (%1$d) — appuie sur un nom pour modifier</string>
+    <string name="setup_remove_cd">Retirer %1$s</string>
+    <string name="setup_search_placeholder">Rechercher dans les contacts…</string>
+    <string name="setup_add_manual_cd">Ajouter manuellement</string>
+    <string name="setup_contacts_card_title">Importer les contacts</string>
+    <string name="setup_contacts_card_desc">Les contacts sont lus uniquement en mémoire locale pour créer le tirage. Rien n\'est enregistré.</string>
+    <string name="setup_contacts_allow_btn">Autoriser l\'accès aux contacts</string>
+    <string name="setup_cta_min">Sélectionne au moins %1$d (%2$d/%1$d)</string>
+    <string name="setup_cta_continue">Continuer (%1$d personnes)</string>
+
+    <!-- Dialogues -->
+    <string name="dialog_missing_ddd_title">Vérifier l\'indicatif</string>
+    <string name="dialog_review_phone_title">Vérifier le numéro du contact</string>
+    <string name="dialog_add_participant_title">Ajouter un participant</string>
+    <string name="dialog_missing_ddd_suggested">Ce contact n\'avait pas d\'indicatif. Nous avons pré-rempli %1$s — vérifie avant d\'ajouter.</string>
+    <string name="dialog_missing_ddd_plain">Ce contact est enregistré sans indicatif. Ajoute l\'indicatif avant le numéro.</string>
+    <string name="dialog_review_foreign_phone">Ce numéro utilise un format différent de ta région (%1$s). Souhaites-tu le conserver ou le modifier (avec +indicatif pays) avant d\'ajouter ?</string>
+    <string name="dialog_name_label">Nom</string>
+    <string name="dialog_phone_review_label">WhatsApp (avec indicatif ou +pays)</string>
+    <string name="dialog_phone_manual_label">Numéro WhatsApp (optionnel)</string>
+    <string name="dialog_phone_placeholder">+33 6 12 34 56 78</string>
+    <string name="dialog_phone_supporting">Accepte tous les pays (utilise +indicatif pour l\'étranger) ou laisse vide.</string>
+    <string name="dialog_edit_name_title">Modifier le nom affiché</string>
+    <string name="dialog_edit_name_prompt">Comment cette personne%1$s apparaîtra à celui qui la tire :</string>
+
+    <!-- Étape 2 : Exclusions -->
+    <string name="exclusions_title">Définir des Exclusions</string>
+    <string name="exclusions_subtitle">Étape 2 sur 3 · Optionnel</string>
+    <string name="exclusions_info_title">Exclusions mutuelles automatiques</string>
+    <string name="exclusions_info_desc">Appuie sur 2 personnes qui ne doivent pas se tirer au sort. Ex. : si Paul ne tire pas Léa, Léa ne tire pas Paul non plus.</string>
+    <string name="exclusions_pick_first">1re étape : appuie sur la première personne</string>
+    <string name="exclusions_pick_second">2e étape : qui %1$s ne peut-il pas tirer ?</string>
+    <string name="exclusions_empty">Aucune exclusion ajoutée (tu peux tirer directement)</string>
+    <string name="exclusions_active">Règles actives (%1$d) — dans les deux sens</string>
+    <string name="exclusions_remove_cd">Supprimer l\'exclusion %1$s et %2$s</string>
+    <string name="exclusions_preparing">Préparation du tirage…</string>
+    <string name="exclusions_cta_none">Tirer sans exclusions</string>
+    <string name="exclusions_cta_with">Tirer (%1$d exclusion(s))</string>
+
+    <!-- Étape 3 : File d'envoi -->
+    <string name="queue_title">File d\'envoi</string>
+    <string name="queue_subtitle">Étape 3 sur 3 · %1$s</string>
+    <string name="queue_new_draw_btn">Nouveau tirage</string>
+    <string name="queue_progress_count">%1$d sur %2$d envoyés</string>
+    <string name="queue_next_step">Prochain envoi (%1$d sur %2$d)</string>
+    <string name="queue_all_participants_header">Tous les participants (appuie pour renvoyer)</string>
+    <string name="queue_leave_title">Quitter la file d\'envoi ?</string>
+    <string name="queue_leave_message">Il reste %1$d invitation(s) à envoyer. Comme rien n\'est enregistré, quitter maintenant mettra fin à ce tirage.</string>
+    <string name="queue_leave_confirm">Quitter quand même</string>
+    <string name="queue_leave_cancel">Continuer l\'envoi</string>
+    <string name="queue_no_phone_saved">Aucun numéro enregistré</string>
+    <string name="queue_no_phone_short">Sans numéro</string>
+    <string name="queue_helper_with_phone">Appuie ci-dessous pour ouvrir WhatsApp avec le lien secret prêt. Envoie et reviens pour passer au suivant.</string>
+    <string name="queue_helper_no_phone">Sans numéro : choisis un contact ou un ami commun sur WhatsApp pour transmettre le lien de %1$s.</string>
+    <string name="queue_cta_send_to">Envoyer à %1$s</string>
+    <string name="queue_cta_share_for">Partager le lien de %1$s</string>
+    <string name="queue_all_sent_title">Toutes les invitations sont envoyées !</string>
+    <string name="queue_all_sent_desc">Les %1$d participants ont reçu leurs liens secrets.</string>
+    <string name="queue_status_sent">Envoyé</string>
+    <string name="queue_status_pending">En attente</string>
+    <string name="queue_open_whatsapp_cd">Ouvrir WhatsApp pour %1$s</string>
+    <string name="queue_share_chooser">Envoyer l\'invitation de %1$s</string>
+</resources>

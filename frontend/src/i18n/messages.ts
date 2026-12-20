@@ -1,7 +1,8 @@
-export type SupportedLang = 'pt' | 'es' | 'en';
+export type SupportedLang = 'pt' | 'es' | 'en' | 'fr';
 
 export interface WebMessages {
   footer: string;
+  privacyLinkLabel: string;
   stockingAriaLabel: string;
   hiddenTitle: string;
   revealTitle: string;
@@ -34,6 +35,7 @@ export interface WebMessages {
 
 const PT: WebMessages = {
   footer: 'NoPeek - Secret Santa · Sorteio 100% Seguro.',
+  privacyLinkLabel: 'Política de Privacidade',
   stockingAriaLabel: 'Vasculhar meia de Natal do amigo secreto',
   hiddenTitle: 'Amigo Escondido',
   revealTitle: 'Hora da Revelação!',
@@ -66,6 +68,7 @@ const PT: WebMessages = {
 
 const ES: WebMessages = {
   footer: 'NoPeek - Secret Santa · Sorteo 100% Seguro.',
+  privacyLinkLabel: 'Política de Privacidad',
   stockingAriaLabel: 'Abrir media navideña del amigo invisible',
   hiddenTitle: 'Resultado Oculto',
   revealTitle: '¡Hora de la Revelación!',
@@ -98,6 +101,7 @@ const ES: WebMessages = {
 
 const EN: WebMessages = {
   footer: 'NoPeek - Secret Santa · 100% Private Draw.',
+  privacyLinkLabel: 'Privacy Policy',
   stockingAriaLabel: 'Open Secret Santa Christmas stocking',
   hiddenTitle: 'Match Hidden',
   revealTitle: 'Reveal Time!',
@@ -128,15 +132,52 @@ const EN: WebMessages = {
   genericErrorMessage: 'Could not reveal your Secret Santa right now. Please try again.',
 };
 
+const FR: WebMessages = {
+  footer: 'NoPeek - Secret Santa · Tirage 100 % Privé.',
+  privacyLinkLabel: 'Politique de Confidentialité',
+  stockingAriaLabel: 'Ouvrir la chaussette de Noël du Père Noël Secret',
+  hiddenTitle: 'Résultat Masqué',
+  revealTitle: 'C’est l’heure de la révélation !',
+  hiddenSubtitle: 'Appuie sur la chaussette quand personne ne regarde pour revoir ton résultat.',
+  revealSubtitle: 'Appuie sur la chaussette de Noël ou sur le bouton ci-dessous pour découvrir qui tu as tiré.',
+  privacyNotice: 'Regarde autour de toi avant d’ouvrir pour éviter les spoilers !',
+  wakingServer: 'Réveil du serveur de Noël...',
+  rummaging: 'Fouille dans la chaussette...',
+  showAgain: 'Afficher à nouveau',
+  revealButton: 'Révéler mon Père Noël Secret',
+  greeting: (name) => `Salut, ${name} !`,
+  revealLabel: 'Ton Père Noël Secret est :',
+  suggestedBudget: 'Budget suggéré :',
+  footnote: 'Garde bien le secret ! Aucune donnée de ce tirage n’est stockée sur nos serveurs.',
+  hideResult: 'Masquer le résultat',
+  retryButton: 'Réessayer',
+  missingTokenTitle: 'Aucune invitation trouvée',
+  missingTokenMessage: 'Ouvre le lien exclusif reçu sur WhatsApp pour découvrir qui tu as tiré.',
+  unexpectedErrorTitle: 'Erreur inattendue',
+  unexpectedErrorMessage: 'Impossible d’ouvrir l’invitation. Réessaie dans quelques instants.',
+  noConnectionTitle: 'Serveur inaccessible',
+  noConnectionMessage: 'Impossible d’ouvrir ton cadeau pour le moment. Vérifie ta connexion Internet et réessaie.',
+  expiredTitle: 'Invitation expirée',
+  expiredMessage: 'Ce lien de Père Noël Secret a dépassé sa date d’expiration.',
+  invalidTitle: 'Invitation invalide',
+  invalidMessage: 'Ce lien semble incomplet ou modifié. Demande à l’organisateur de le renvoyer.',
+  genericErrorTitle: 'Oups, une erreur est survenue',
+  genericErrorMessage: 'Impossible de révéler ton résultat pour le moment. Réessaie.',
+};
+
 export function detectLanguage(): SupportedLang {
   const raw = (navigator.languages?.[0] ?? navigator.language ?? 'en').toLowerCase();
   if (raw.startsWith('pt')) return 'pt';
   if (raw.startsWith('es')) return 'es';
+  if (raw.startsWith('fr')) return 'fr';
   return 'en';
 }
 
 export const messages: WebMessages = (() => {
   const lang = detectLanguage();
   document.documentElement.lang = lang;
-  return lang === 'pt' ? PT : lang === 'es' ? ES : EN;
+  if (lang === 'pt') return PT;
+  if (lang === 'es') return ES;
+  if (lang === 'fr') return FR;
+  return EN;
 })();

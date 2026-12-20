@@ -8,6 +8,7 @@ import br.com.amigosecreto.app.domain.model.MutualExclusion
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.repository.ContactsRepository
 import br.com.amigosecreto.app.domain.repository.DrawRepository
+import br.com.amigosecreto.app.domain.util.LocalizedMessages
 import br.com.amigosecreto.app.domain.util.PhoneCheckResult
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -100,7 +101,7 @@ class DrawViewModel(
                     _uiState.update {
                         it.copy(
                             isLoadingContacts = false,
-                            errorMessage = "Não foi possível ler os contatos da agenda."
+                            errorMessage = LocalizedMessages.contactsReadError()
                         )
                     }
                 }
@@ -136,7 +137,7 @@ class DrawViewModel(
     fun renameParticipant(participant: Participant, newName: String): Boolean {
         val trimmed = newName.trim()
         if (trimmed.isBlank()) {
-            _uiState.update { it.copy(errorMessage = "O nome do participante não pode ficar vazio.") }
+            _uiState.update { it.copy(errorMessage = LocalizedMessages.emptyNameError()) }
             return false
         }
 
@@ -179,7 +180,7 @@ class DrawViewModel(
 
         if (trimmedName.isBlank()) {
             _uiState.update {
-                it.copy(errorMessage = "Informe o nome do participante.")
+                it.copy(errorMessage = LocalizedMessages.enterNameError())
             }
             return false
         }
@@ -190,7 +191,7 @@ class DrawViewModel(
             }
             if (duplicatedName) {
                 _uiState.update {
-                    it.copy(errorMessage = "Já existe um participante sem número com esse nome. Diferencie (ex: $trimmedName S.).")
+                    it.copy(errorMessage = LocalizedMessages.duplicatedNoPhoneError(trimmedName))
                 }
                 return false
             }
@@ -211,7 +212,7 @@ class DrawViewModel(
         val check = PhoneKeyUtils.analyzePhone(trimmedPhone, region)
         if (check is PhoneCheckResult.NeedsReview) {
             _uiState.update {
-                it.copy(errorMessage = "Telefone inválido para $region. Informe o DDD/código do país (ex: +55, +1) ou deixe vazio.")
+                it.copy(errorMessage = LocalizedMessages.invalidPhoneError(region))
             }
             return false
         }
@@ -228,7 +229,7 @@ class DrawViewModel(
         }
         if (duplicated) {
             _uiState.update {
-                it.copy(errorMessage = "Este telefone já foi adicionado ao sorteio.")
+                it.copy(errorMessage = LocalizedMessages.duplicatedPhoneError())
             }
             return false
         }
@@ -332,7 +333,7 @@ class DrawViewModel(
                     _uiState.update {
                         it.copy(
                             isDispatching = false,
-                            errorMessage = error.message ?: "Erro ao preparar o sorteio."
+                            errorMessage = error.message ?: LocalizedMessages.prepareDrawGenericError()
                         )
                     }
                 }

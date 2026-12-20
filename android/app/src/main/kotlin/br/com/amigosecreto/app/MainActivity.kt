@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.com.amigosecreto.app.ui.screens.DrawDeliveryQueueScreen
 import br.com.amigosecreto.app.ui.screens.DrawSetupScreen
@@ -22,6 +23,7 @@ import br.com.amigosecreto.app.ui.screens.SplashScreen
 import br.com.amigosecreto.app.ui.theme.AmigoSecretoTheme
 import br.com.amigosecreto.app.ui.viewmodel.DrawStep
 import br.com.amigosecreto.app.ui.viewmodel.DrawViewModel
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -33,6 +35,10 @@ class MainActivity : ComponentActivity() {
         )
 
         val container = (application as AmigoSecretoApp).container
+        // Warm-up silencioso: acorda o back-end no Render enquanto o usuário escolhe os contatos
+        lifecycleScope.launch {
+            container.drawRepository.warmUpServer(BuildConfig.DEFAULT_API_BASE_URL)
+        }
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val initialOnboardingSeen = prefs.getBoolean(KEY_ONBOARDING_SEEN, false)
 

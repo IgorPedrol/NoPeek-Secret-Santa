@@ -193,6 +193,19 @@ class NotificacaoService(
                 append(linkRevelacao)
             }
 
+            "fr" -> buildString {
+                appendLine("🎄 Salut, $nomeParticipante !")
+                appendLine()
+                appendLine("Le tirage de *$nomeEvento* est prêt sur *NoPeek - Secret Santa* ! 🎁")
+                if (!valorSugerido.isNullOrBlank()) {
+                    appendLine("💰 Budget suggéré : $valorSugerido")
+                }
+                appendLine()
+                appendLine("Appuie sur le lien ci-dessous pour découvrir qui tu as tiré (vérifie que personne ne regarde 👀) :")
+                appendLine()
+                append(linkRevelacao)
+            }
+
             "en" -> buildString {
                 appendLine("🎄 Hi, $nomeParticipante!")
                 appendLine()
