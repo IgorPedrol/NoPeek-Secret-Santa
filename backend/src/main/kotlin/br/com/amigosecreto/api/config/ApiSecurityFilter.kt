@@ -40,7 +40,7 @@ class ApiSecurityFilter(
 
     override fun shouldNotFilter(request: HttpServletRequest): Boolean {
         val path = request.requestURI ?: return true
-        if (!path.startsWith("/api/")) return true
+        if (!path.startsWith("/api/") || path == "/api/v1/health") return true
         // Não bloqueia preflight CORS do navegador
         return request.method.equals("OPTIONS", ignoreCase = true)
     }
