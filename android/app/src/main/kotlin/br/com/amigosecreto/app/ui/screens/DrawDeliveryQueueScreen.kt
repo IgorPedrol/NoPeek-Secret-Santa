@@ -252,7 +252,8 @@ fun DrawDeliveryQueueScreen(
                         },
                         onToggleSent = { onToggleSent(invite.id) }
                     )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                        }
                     }
                 }
             }
