@@ -1,9 +1,11 @@
 <div align="center">
 
+<img src="docs/play-store/nopeek-feature-graphic-1024x500.png" alt="NoPeek - Secret Santa Banner" width="760" />
+
 # 🎄 NoPeek - Secret Santa
 
-**Ecossistema completo e 100% stateless (sem banco de dados) para sorteios de Amigo Secreto com foco em privacidade e links criptografados**  
-App Android Nativo · API REST Stateless · Página Natalina de Revelação
+**Ecossistema completo e 100% stateless (zero banco de dados) para sorteios de Amigo Secreto com foco em privacidade, links criptografados e experiência global**  
+App Android Nativo · API REST Stateless · Página Web Natalina de Revelação
 
 <p>
   <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
@@ -19,28 +21,146 @@ App Android Nativo · API REST Stateless · Página Natalina de Revelação
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
 </p>
 <p>
-  <img src="https://img.shields.io/badge/Arquitetura-100%25_Stateless-386641?style=flat-square" alt="100% Stateless" />
+  <img src="https://img.shields.io/badge/Arquitetura-100%25_Stateless-065F46?style=flat-square" alt="100% Stateless" />
   <img src="https://img.shields.io/badge/Criptografia-AES--256--GCM_+_Base62-DA2C38?style=flat-square" alt="AES-256-GCM + Base62" />
   <img src="https://img.shields.io/badge/Privacidade-Zero_Banco_de_Dados-6A994E?style=flat-square" alt="Zero Banco de Dados" />
+  <img src="https://img.shields.io/badge/Idiomas-PT_%7C_ES_%7C_EN_%7C_FR-386641?style=flat-square" alt="PT | ES | EN | FR" />
 </p>
 
 </div>
 
 ---
 
-## 🎬 Demonstração
+## 🌟 Por que o NoPeek é Diferente?
 
-https://github.com/user-attachments/assets/30be9200-1b77-47b3-83b8-b2a0f6a2e231
+A maioria dos aplicativos e sites de Amigo Secreto exige cadastro com e-mail/senha, cria salas com PIN ou armazena nomes e telefones de toda a família em bancos de dados permanentes. O **NoPeek - Secret Santa** resolve isso com engenharia **Privacy by Design**:
+
+- **Zero Banco de Dados (100% Stateless):** toda a operação ocorre exclusivamente em memória RAM. Assim que o sorteio gera os tokens criptografados, todos os nomes, telefones e pares são descartados imediatamente do servidor e do app.
+- **Links Curtos Criptografados (AES-256-GCM + Base62 v3):** o próprio link individual carrega o resultado autenticado e inviolável com data de expiração embutida — codificado apenas com caracteres alfanuméricos (`0-9A-Za-z`) para nunca quebrar a formatação de links no WhatsApp do iOS ou Android.
+- **Sorteio Matemático com Exclusões Mútuas (`A ⇄ B`):** combina o **Algoritmo de Sattolo (*O(n)*)** (ciclo único fechado onde ninguém tira a si mesmo) com **Backtracking Aleatorizado + heurística MRV** quando há restrições entre pares, detectando instantaneamente combinações sem solução (`HTTP 422`).
+- **Fila Relâmpago no WhatsApp (Custo R$ 0 de API):** o organizador envia cada convite em segundos pelo próprio WhatsApp ou WhatsApp Business; ao retornar ao app (`ON_RESUME`), o progresso avança sozinho para o próximo participante — suportando inclusive convidados **sem número de telefone** e cópia rápida para outros mensageiros.
+- **Pronto para Escala Global:** normalização internacional de telefones de qualquer país com **Google `libphonenumber`** (incluindo suporte automático a celulares brasileiros legados de 8 dígitos do WhatsApp e sugestão de DDD local) + ajuste automático de idioma (**Português, Espanhol, Inglês e Francês**) e moeda local.
 
 ---
 
-## ✨ Como Funciona (Fluxo em 3 Etapas — Fila Relâmpago)
+## 🎞️ Animações e Interatividade em Ação
 
-1. **Etapa 1 — Montagem do Grupo (App Android):** o organizador configura o evento, seleciona participantes da lista de contatos nativa (`ContactsContract`) com suporte global a qualquer país/DDI (`libphonenumber`) — destacando contatos sem DDD ou de outro país para revisão rápida, com filtro em abas `Contatos | Selecionados` e lembrete rápido para o organizador se incluir — ou adiciona pessoas manualmente (inclusive **sem número de WhatsApp**). Conta também com tela de abertura (*Splash*) animada com neve e tela cheia interativa **"Como funciona?"** exibida automaticamente no primeiro acesso e sempre acessível pelo ícone `?`.
-2. **Etapa 2 — Exclusões Mútuas (`A ⇄ B`, opcional):** o organizador pode definir pares que não podem se sortear (ex.: casais ou familiares); ao restringir `João` e `Maria`, a regra é aplicada automaticamente nos dois sentidos.
-3. **Sorteio 100% Stateless na API:** o endpoint `POST /api/v1/sorteios/preparar` usa **Algoritmo de Sattolo (*O(n)*)** para sorteios livres ou **Backtracking Aleatorizado com heurística MRV** quando há exclusões mútuas (detectando matematicamente combinações impossíveis com HTTP `422`), gerando links curtos criptografados em RAM sem gravar nada em disco.
-4. **Etapa 3 — Fila Relâmpago de Envio (Custo R$ 0):** o app abre cada conversa pronta no WhatsApp do organizador (ou o seletor de contatos do WhatsApp para participantes sem número), detecta o retorno ao app (`ON_RESUME`), marca automaticamente como enviado e avança para o próximo participante — com proteção contra saída acidental (`BackHandler`).
-5. **Revelação Natalina na Web:** cada convidado abre seu link exclusivo no celular, vasculha sua meia de Natal animada (6 variações sorteadas) e descobre seu amigo secreto.
+<div align="center">
+<table>
+  <tr>
+    <th align="center">Splash Animada com Neve</th>
+    <th align="center">Transição Light ⇄ Dark Theme</th>
+    <th align="center">Revelação Natalina na Web</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/anim-splash.gif" alt="Animação da tela de Splash do NoPeek com neve e meia natalina" width="245" />
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/anim-theme-toggle.gif" alt="Animação de troca entre tema claro e escuro com ícone Sol e Lua" width="245" />
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/anim-web-reveal.gif" alt="Animação da página web revelando o amigo secreto de Fulano (Sicrano)" width="245" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Entrada com <i>spring bounce</i>, balanço da Meia D e neve em <code>Canvas</code></sub></td>
+    <td align="center"><sub>Rotação <i>spring</i> Lua Preta ⇄ Sol Branco + tema Floresta Esmeralda</sub></td>
+    <td align="center"><sub>Abertura da meia de Natal revelando <b>Fulano → Sicrano</b> e ocultação</sub></td>
+  </tr>
+</table>
+</div>
+
+<details>
+<summary>🎬 <b>Ver vídeo completo em 60 FPS da página de revelação</b></summary>
+<br />
+
+https://github.com/user-attachments/assets/30be9200-1b77-47b3-83b8-b2a0f6a2e231
+
+</details>
+
+---
+
+## 📱 Telas do Aplicativo Android
+
+Design construído em **Jetpack Compose + Material 3** com tipografia **Plus Jakarta Sans** embutida offline, cabeçalho Emerald com trilha limpa de etapas, folha inferior elevada e suporte automático ao tema do sistema (**Light & Dark 1**):
+
+<div align="center">
+<table>
+  <tr>
+    <th align="center">1. Boas-vindas (1º Acesso)</th>
+    <th align="center">2. Etapa 1 — Contatos (Light)</th>
+    <th align="center">3. Etapa 1 — Selecionados (Dark)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/app-01-welcome.png" alt="Tela de boas-vindas Como Funciona o NoPeek" width="245" />
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/app-02-setup-light.png" alt="Tela de montagem do grupo no tema claro com Fulano, Sicrano e Beltrano" width="245" />
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/app-03-selected-dark.png" alt="Aba de participantes selecionados no tema escuro Floresta Esmeralda" width="245" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Onboarding em tela cheia no 1º uso e acessível pelo botão <code>?</code></sub></td>
+    <td align="center"><sub>Filtro em abas, auto-inclusão rápida, busca em foco e cards Tailwind Emerald</sub></td>
+    <td align="center"><sub>Revisão, edição de nome de exibição e suporte a participantes sem número</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th align="center">4. Etapa 2 — Exclusões Mútuas (A ⇄ B)</th>
+    <th align="center">5. Etapa 3 — Fila Relâmpago (WhatsApp)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/app-04-exclusions.png" alt="Tela de exclusões mútuas com restrição entre Fulano e Beltrano" width="245" />
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/app-05-delivery-queue.png" alt="Tela da Fila Relâmpago de envio via WhatsApp" width="245" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Restrição bidirecional automática (<code>Fulano ⇄ Beltrano</code>)</sub></td>
+    <td align="center"><sub>Avanço automático via <code>ON_RESUME</code>, cópia rápida e proteção <code>BackHandler</code></sub></td>
+  </tr>
+</table>
+</div>
+
+---
+
+## 🎄 Telas da Página Web & Política de Privacidade
+
+Experiência mobile-first em **React 19 + TypeScript + Vite** com ilustrações vetoriais natalinas (6 estilos de meias sorteadas no token), acessibilidade WCAG 2.2, detecção automática de idioma e rota pública de conformidade para a Google Play Store:
+
+<div align="center">
+<table>
+  <tr>
+    <th align="center">Hora da Revelação (Fechada)</th>
+    <th align="center">Amigo Secreto Revelado</th>
+    <th align="center">Política de Privacidade (<code>/privacy</code>)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/web-01-reveal-closed.png" alt="Página web com meia de Natal fechada aguardando toque" width="245" />
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/web-02-reveal-opened.png" alt="Página web exibindo que Fulano tirou Sicrano" width="245" />
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/web-03-privacy-policy.png" alt="Página pública de Política de Privacidade multilíngue" width="245" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Aviso anti-spoiler, neve acumulada no card e feedback de <i>cold start</i></sub></td>
+    <td align="center"><sub>Cache apenas em memória da aba para esconder/mostrar sem nova requisição</sub></td>
+    <td align="center"><sub>Transparência <i>Data Safety</i> disponível em <b>EN / PT / ES / FR</b></sub></td>
+  </tr>
+</table>
+</div>
 
 ---
 
@@ -49,28 +169,26 @@ https://github.com/user-attachments/assets/30be9200-1b77-47b3-83b8-b2a0f6a2e231
 ```text
 NoPeek-Secret-Santa/
 ├── android/              # App nativo Android (Kotlin + Jetpack Compose + Material 3, MVVM + Clean Architecture)
-├── backend/              # API REST stateless (Kotlin + Spring Boot 4 / JVM 21, Arquitetura em Camadas)
-├── frontend/             # Página natalina de revelação mobile-first (React + TypeScript + Vite)
+├── backend/              # API REST stateless (Kotlin 2.4 + Spring Boot 4 / JVM 21, Arquitetura em Camadas)
+├── frontend/             # Página natalina de revelação + /privacy (React 19 + TypeScript + Vite)
+├── docs/
+│   ├── play-store/       # Assets oficiais da Google Play Store (ícone 512x512 e Feature Graphic 1024x500)
+│   └── screenshots/      # Capturas de tela e demonstrações animadas do ecossistema
 ├── docker-compose.yml    # Ambiente opcional da Evolution API v2 para testes locais de disparo automático
 └── .env.example          # Modelo de variáveis de ambiente para desenvolvimento local
 ```
 
 ---
 
-## 🔐 Destaques de Arquitetura e Segurança
+## 🔐 Destaques de Arquitetura, Segurança e Performance
 
-- **Zero Persistência (Privacidade by Design):** nenhum nome, telefone ou resultado de sorteio é gravado em banco de dados, `localStorage`, cookies ou logs do servidor (`Cache-Control: no-store` em `/api/v1/revelar`, telefones mascarados como `****9999`, `allowBackup="false"` no Android e limpeza da RAM após o envio).
-- **Sorteio Matemático com Exclusões Mútuas:** combina **Sattolo (*O(n)*)** (ciclo único fechado sem retentativas) com **Backtracking Aleatorizado + MRV** para respeitar restrições bidirecionais (`A ⇄ B`) de forma uniforme e detectar instantaneamente regras sem solução.
-- **Internacionalização Automática (PT / ES / EN / FR):** o app Android (`values`, `values-pt`, `values-es`, `values-fr` + `locales_config.xml`), as mensagens do WhatsApp geradas pela API (`idioma`) e a página web de revelação + Política de Privacidade (`/privacy`) se ajustam automaticamente ao idioma e à moeda do aparelho do usuário.
-- **Pronto para a Google Play Store:** `applicationId` global (`app.nopeek.secretsanta`), regras completas de R8/ProGuard (Gson, Retrofit, OkHttp, `libphonenumber`), Política de Privacidade pública em `/privacy`, JVM 21 otimizada para inicialização rápida no Docker (`TieredStopAtLevel=1`, `UseSerialGC`, `lazy-initialization`) e *warm-up* silencioso (`/api/v1/health`) ao abrir o app.
-- **Suporte Global a Telefones (`libphonenumber`):** validação e normalização internacional E.164 por código de país (`ISO 3166-1 alpha-2`), mantendo inferência de DDD local no Brasil e aviso visual no app para contatos fora do padrão do dispositivo.
-- **Tokens Stateless Binários Compactos em Base62 (AES-256-GCM + AAD):**
-  - Empacotamento binário v3 codificado em **Base62 estritamente alfanumérico (`0-9A-Za-z`)**, reduzindo o tamanho da URL em ~45% e eliminando `_` e `-` para garantir links 100% clicáveis no WhatsApp do iPhone (iOS) e Android;
-  - Prefixo de 2 caracteres autenticado via **AAD (Additional Authenticated Data)** contendo a versão e o estilo aleatório da meia de Natal;
-  - Expiração embutida (`410 Gone`) e validação criptográfica contra adulteração (`400 Bad Request`).
-- **Proteção contra Abuso na API:** *Rate Limiting* por IP em memória (sliding window com HTTP `429 Too Many Requests` + `Retry-After`), limite de tamanho de *payload* (`64 KB` com HTTP `413`), e isolamento do endpoint opcional de disparo automático (`POST /api/v1/sorteios` ativo apenas com `WHATSAPP_PROVIDER=evolution`).
-- **Respostas de Erro Padronizadas:** **RFC 7807 (`ProblemDetail`)** sem vazamento de dados pessoais ou *stack traces*.
-- **UI/UX Polido:** App Android com tipografia **Plus Jakarta Sans** embutida offline, cabeçalho Emerald Profundo com trilha de etapas integrada e folha elevada, suporte a **Light Theme & Dark Theme (Floresta Esmeralda)** adaptável ao sistema com botão animado Sol ⇄ Lua, tela *Splash* animada com neve, ícone adaptativo próprio (Meia D — *Presente Espiando*), HTTPS obrigatório (`cleartextTrafficPermitted="false"`), e página web natalina responsiva com *favicon* próprio, acessibilidade WCAG 2.2 e feedback de *cold start*.
+- **Privacidade by Design:** `Cache-Control: no-store` na revelação, telefones mascarados (`****0001`), `android:allowBackup="false"`, HTTPS estrito (`cleartextTrafficPermitted="false"`) e limpeza imediata da lista da memória após gerar a fila.
+- **Criptografia Autenticada Compacta (AES-256-GCM + AAD + Base62):**
+  - Empacotamento binário v3 em **Base62 estritamente alfanumérico**, reduzindo a URL em ~45% e garantindo links 100% clicáveis em qualquer mensageiro;
+  - Prefixo autenticado via **AAD (Additional Authenticated Data)** carregando a versão do protocolo e o estilo da meia de Natal;
+  - Validação criptográfica contra adulteração (`400 Bad Request`) e expiração automática (`410 Gone`).
+- **Hardening contra Abuso na API:** *Rate Limiting* em memória por IP (janela deslizante retornando `429 Too Many Requests` + `Retry-After`), limite máximo de *payload* de `64 KB` (`413 Content Too Large`), erros padronizados em **RFC 7807 (`ProblemDetail`)** sem vazamento de dados pessoais e isolamento condicional do endpoint de disparo automático (`WHATSAPP_PROVIDER=evolution`).
+- **Otimização de Cold Start:** container JRE 21 Alpine não-root ajustado para inicialização rápida (`-XX:+UseSerialGC`, `-XX:+TieredCompilation`, `-XX:TieredStopAtLevel=1`, `lazy-initialization`) aliado a *warm-up* silencioso (`GET /api/v1/health`) disparado em background ao abrir o app Android.
 
 ---
 
@@ -78,14 +196,14 @@ NoPeek-Secret-Santa/
 
 | Módulo | Tecnologias |
 | --- | --- |
-| **📱 Android** | Kotlin, Jetpack Compose, Material 3, Coroutines/StateFlow, Retrofit, OkHttp, `libphonenumber` |
-| **⚙️ Back-end** | Kotlin 2.4 (JVM 21), Spring Boot 4, Gradle Kotlin DSL, AES-256-GCM, `libphonenumber`, JUnit 5 |
-| **🎄 Web (Revelação)** | React 19, TypeScript, Vite, SVGs vetoriais natalinos, WCAG 2.2 |
+| **📱 Android** | Kotlin, Jetpack Compose, Material 3, Plus Jakarta Sans, Coroutines/StateFlow, Retrofit, OkHttp, `libphonenumber`, R8/ProGuard |
+| **⚙️ Back-end** | Kotlin 2.4 (JVM 21), Spring Boot 4, Gradle Kotlin DSL, AES-256-GCM, `libphonenumber`, JUnit 5, Docker |
+| **🎄 Web (Revelação)** | React 19, TypeScript, Vite, SVGs vetoriais natalinos, i18n nativo (PT/ES/EN/FR), WCAG 2.2 |
 
 ---
 
 ## 🧪 Testes Automatizados
 
-- **Back-end:** `cd backend && ./gradlew test` (sorteio com 10.000 iterações, exclusões mútuas e detecção de casos impossíveis, criptografia Base62 v3 + AAD, expiração, normalização internacional E.164, *rate limiting* por IP e cliente HTTP mockado).
+- **Back-end:** `cd backend && ./gradlew test` (sorteio com 10.000 iterações, exclusões mútuas e detecção de casos impossíveis, criptografia Base62 v3 + AAD, expiração, normalização internacional E.164 + celulares BR legados de 8 dígitos, *rate limiting* por IP e cliente HTTP mockado).
 - **Front-end:** `cd frontend && npm run build` (validação TypeScript estrita + bundle de produção).
 - **Android:** suíte `DrawViewModelTest` executável diretamente no Android Studio.

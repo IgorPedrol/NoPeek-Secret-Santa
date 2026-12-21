@@ -53,7 +53,7 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
     sections: [
       {
         heading: '1. Permissão de Contatos (READ_CONTACTS)',
-        body: 'No app Android, o acesso à agenda de contatos é totalmente opcional e usado exclusivamente na memória do aparelho para selecionar participantes do sorteio. Também é possível adicionar participantes manualmente sem conceder essa permissão.',
+        body: 'No app Android, o acesso à lista de contatos é totalmente opcional e usado exclusivamente na memória do aparelho para selecionar participantes do sorteio. Também é possível adicionar participantes manualmente sem conceder essa permissão.',
       },
       {
         heading: '2. Processamento Efêmero e Zero Armazenamento',
