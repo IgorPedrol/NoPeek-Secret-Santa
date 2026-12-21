@@ -21,10 +21,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -55,6 +57,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -77,6 +80,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -122,6 +126,7 @@ fun DrawSetupScreen(
     val context = LocalContext.current
     val ext = LocalNoPeekColors.current
     val snackbarHostState = remember { SnackbarHostState() }
+    val isImeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
     var activeTab by remember { mutableIntStateOf(0) } // 0 = Contatos, 1 = Selecionados
     var showEditEventDialog by remember { mutableStateOf(false) }
@@ -159,37 +164,40 @@ fun DrawSetupScreen(
 
     Scaffold(
         containerColor = EmeraldNight,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            Surface(
-                color = MaterialTheme.colorScheme.background,
-                tonalElevation = 0.dp
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
+            if (!isImeVisible) {
+                Surface(
+                    color = MaterialTheme.colorScheme.background,
+                    tonalElevation = 0.dp
                 ) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-                    Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-                        val count = uiState.selectedParticipants.size
-                        Button(
-                            onClick = onProceedToExclusions,
-                            enabled = uiState.canProceedToExclusions,
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(52.dp)
-                        ) {
-                            val label = if (count < DrawUiState.MIN_PARTICIPANTS) {
-                                stringResource(R.string.setup_cta_min, DrawUiState.MIN_PARTICIPANTS, count)
-                            } else {
-                                stringResource(R.string.setup_cta_continue, count)
-                            }
-                            Text(label, fontWeight = FontWeight.Bold)
-                            if (count >= DrawUiState.MIN_PARTICIPANTS) {
-                                Spacer(Modifier.width(8.dp))
-                                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                    ) {
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                        Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                            val count = uiState.selectedParticipants.size
+                            Button(
+                                onClick = onProceedToExclusions,
+                                enabled = uiState.canProceedToExclusions,
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(52.dp)
+                            ) {
+                                val label = if (count < DrawUiState.MIN_PARTICIPANTS) {
+                                    stringResource(R.string.setup_cta_min, DrawUiState.MIN_PARTICIPANTS, count)
+                                } else {
+                                    stringResource(R.string.setup_cta_continue, count)
+                                }
+                                Text(label, fontWeight = FontWeight.Bold)
+                                if (count >= DrawUiState.MIN_PARTICIPANTS) {
+                                    Spacer(Modifier.width(8.dp))
+                                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+                                }
                             }
                         }
                     }
@@ -200,14 +208,17 @@ fun DrawSetupScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(bottom = innerPadding.calculateBottomPadding())
-                .imePadding()
+                .then(
+                    if (isImeVisible) Modifier.imePadding()
+                    else Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+                )
         ) {
-            // Cabeçalho Emerald Profundo (Design 3) + Trilha limpa sem caixa (Design 7) + Chips do Evento
+            // Cabeçalho Emerald Profundo: recolhe trilha e chips quando o teclado abre para maximizar a lista
             NoPeekHeroHeader(
                 currentStep = DrawStep.SETUP,
                 isDark = isDark,
                 onToggleTheme = onToggleTheme,
+                compact = isImeVisible,
                 onOpenHelp = onOpenHowItWorks,
                 extraContent = {
                     FlowRow(
@@ -266,18 +277,21 @@ fun DrawSetupScreen(
                     )
                     Spacer(Modifier.height(10.dp))
 
-                    // Filtro Segmentado do Design 4: Contatos (N) | Selecionados (N)
-                    SegmentedContactsTabs(
-                        activeTab = activeTab,
-                        contactsCount = uiState.contacts.size,
-                        selectedCount = uiState.selectedParticipants.size,
-                        onSelectTab = { activeTab = it }
-                    )
-
-                    Spacer(Modifier.height(10.dp))
+                    // Filtro Segmentado do Design 4: oculta durante digitação para mostrar mais contatos
+                    AnimatedVisibility(visible = !isImeVisible) {
+                        Column {
+                            SegmentedContactsTabs(
+                                activeTab = activeTab,
+                                contactsCount = uiState.contacts.size,
+                                selectedCount = uiState.selectedParticipants.size,
+                                onSelectTab = { activeTab = it }
+                            )
+                            Spacer(Modifier.height(10.dp))
+                        }
+                    }
 
                     // Visual tracejado do Design 4 com texto do Design 2 ("Você participa do sorteio?")
-                    AnimatedVisibility(visible = !includeSelfDismissed && activeTab == 0) {
+                    AnimatedVisibility(visible = !includeSelfDismissed && activeTab == 0 && !isImeVisible) {
                         Column {
                             DashedSelfIncludeCard(
                                 onIncludeSelf = { showIncludeSelfDialog = true },
@@ -287,7 +301,7 @@ fun DrawSetupScreen(
                         }
                     }
 
-                    // Barra "Buscar nos contatos" + Botão Adicionar Manual
+                    // Barra "Buscar nos contatos" + Botão Limpar (✕) + Botão Adicionar Manual
                     if (activeTab == 0) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -299,6 +313,22 @@ fun DrawSetupScreen(
                                 onValueChange = onSearchQueryChange,
                                 placeholder = { Text(stringResource(R.string.setup_search_placeholder)) },
                                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                                trailingIcon = if (uiState.searchQuery.isNotEmpty()) {
+                                    {
+                                        IconButton(onClick = { onSearchQueryChange("") }) {
+                                            Icon(
+                                                imageVector = Icons.Default.Close,
+                                                contentDescription = stringResource(R.string.common_cancel),
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
+                                } else null,
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = MaterialTheme.colorScheme.secondary,
+                                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                                    cursorColor = MaterialTheme.colorScheme.secondary
+                                ),
                                 singleLine = true,
                                 shape = RoundedCornerShape(13.dp),
                                 modifier = Modifier.weight(1f)
@@ -433,7 +463,11 @@ fun DrawSetupScreen(
                                     selected = isSelected,
                                     onClick = {
                                         if (isSelected || !contact.needsPhoneReview) {
+                                            val wasFiltering = !isSelected && uiState.searchQuery.isNotEmpty()
                                             onToggleContact(contact)
+                                            if (wasFiltering) {
+                                                onSearchQueryChange("")
+                                            }
                                         } else {
                                             contactToReview = contact
                                         }

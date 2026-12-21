@@ -1,5 +1,6 @@
 package br.com.amigosecreto.app.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +50,7 @@ fun NoPeekHeroHeader(
     currentStep: DrawStep,
     isDark: Boolean,
     onToggleTheme: () -> Unit,
+    compact: Boolean = false,
     onBack: (() -> Unit)? = null,
     onOpenHelp: (() -> Unit)? = null,
     extraContent: (@Composable () -> Unit)? = null
@@ -126,16 +128,20 @@ fun NoPeekHeroHeader(
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        AnimatedVisibility(visible = !compact) {
+            Column {
+                Spacer(Modifier.height(12.dp))
 
-        // Trilha de etapas limpa — mesma cor do fundo (sem cápsula ou diferença de tom)
-        StepTimelineRow(currentStep = currentStep)
+                // Trilha de etapas limpa — mesma cor do fundo (sem cápsula ou diferença de tom)
+                StepTimelineRow(currentStep = currentStep)
 
-        if (extraContent != null) {
-            Spacer(Modifier.height(12.dp))
-            extraContent()
-        } else {
-            Spacer(Modifier.height(4.dp))
+                if (extraContent != null) {
+                    Spacer(Modifier.height(12.dp))
+                    extraContent()
+                } else {
+                    Spacer(Modifier.height(4.dp))
+                }
+            }
         }
     }
 }
