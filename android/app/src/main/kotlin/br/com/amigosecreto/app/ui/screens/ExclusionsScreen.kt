@@ -55,6 +55,7 @@ import br.com.amigosecreto.app.R
 import br.com.amigosecreto.app.domain.model.MutualExclusion
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.ui.viewmodel.DrawUiState
+import kotlinx.coroutines.delay
 
 /**
  * Etapa 2 de 3: Definição opcional de exclusões mútuas (A ⇄ B).
@@ -72,6 +73,17 @@ fun ExclusionsScreen(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     var firstSelected by remember { mutableStateOf<Participant?>(null) }
+    var isWakingServer by remember { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.isDispatching) {
+        if (uiState.isDispatching) {
+            isWakingServer = false
+            delay(4000)
+            isWakingServer = true
+        } else {
+            isWakingServer = false
+        }
+    }
 
     BackHandler(onBack = onBack)
 
@@ -140,7 +152,12 @@ fun ExclusionsScreen(
                                 color = MaterialTheme.colorScheme.onPrimary
                             )
                             Spacer(Modifier.width(12.dp))
-                            Text(stringResource(R.string.exclusions_preparing))
+                            Text(
+                                stringResource(
+                                    if (isWakingServer) R.string.exclusions_waking_server
+                                    else R.string.exclusions_preparing
+                                )
+                            )
                         } else {
                             Icon(Icons.Default.CardGiftcard, contentDescription = null)
                             Spacer(Modifier.width(10.dp))

@@ -33,6 +33,7 @@
     <string name="how_step4_badge">100 % PRIVÉ</string>
     <string name="how_step4_title">Sans compte ni base de données</string>
     <string name="how_step4_desc">Aucun nom, numéro ni résultat n\'est enregistré sur un serveur. Chaque ami ouvre sa chaussette de Noël via son lien unique.</string>
+    <string name="how_privacy_policy_link">Lire notre Politique de Confidentialité</string>
 
     <!-- Étape 1 : Configuration -->
     <string name="setup_subtitle">Étape 1 sur 3 · Père Noël Secret</string>
@@ -40,6 +41,12 @@
     <string name="setup_event_name_label">Nom de l\'événement</string>
     <string name="setup_budget_label">Budget suggéré (optionnel)</string>
     <string name="setup_budget_placeholder">25,00</string>
+    <string name="setup_include_self_title">Tu participes aussi au tirage ?</string>
+    <string name="setup_include_self_desc">N\'oublie pas de t\'ajouter pour que quelqu\'un te tire au sort !</string>
+    <string name="setup_include_self_btn">M\'inclure</string>
+    <string name="setup_include_self_dismiss_cd">Ignorer le rappel</string>
+    <string name="setup_dialog_self_title">T\'inclure dans le tirage</string>
+    <string name="setup_contacts_settings_btn">Ouvrir les paramètres</string>
     <string name="setup_selected_header">Sélectionnés (%1$d) — appuie sur un nom pour modifier</string>
     <string name="setup_remove_cd">Retirer %1$s</string>
     <string name="setup_search_placeholder">Rechercher dans les contacts…</string>
@@ -76,6 +83,7 @@
     <string name="exclusions_active">Règles actives (%1$d) — dans les deux sens</string>
     <string name="exclusions_remove_cd">Supprimer l\'exclusion %1$s et %2$s</string>
     <string name="exclusions_preparing">Préparation du tirage…</string>
+    <string name="exclusions_waking_server">Réveil du serveur…</string>
     <string name="exclusions_cta_none">Tirer sans exclusions</string>
     <string name="exclusions_cta_with">Tirer (%1$d exclusion(s))</string>
 
@@ -101,5 +109,7 @@
     <string name="queue_status_sent">Envoyé</string>
     <string name="queue_status_pending">En attente</string>
     <string name="queue_open_whatsapp_cd">Ouvrir WhatsApp pour %1$s</string>
+    <string name="queue_copy_invite_cd">Copier l\'invitation de %1$s</string>
+    <string name="queue_copied_snackbar">Invitation copiée pour %1$s</string>
     <string name="queue_share_chooser">Envoyer l\'invitation de %1$s</string>
 </resources>

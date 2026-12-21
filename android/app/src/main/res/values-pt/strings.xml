@@ -33,6 +33,7 @@
     <string name="how_step4_badge">100% PRIVADO</string>
     <string name="how_step4_title">Sem cadastro e sem banco de dados</string>
     <string name="how_step4_desc">Nenhum nome, telefone ou resultado fica salvo em servidores. Cada amigo abre sua meia de Natal pelo link exclusivo.</string>
+    <string name="how_privacy_policy_link">Ler Política de Privacidade</string>
 
     <!-- Etapa 1: Montagem -->
     <string name="setup_subtitle">Etapa 1 de 3 · Secret Santa</string>
@@ -40,6 +41,12 @@
     <string name="setup_event_name_label">Nome do evento</string>
     <string name="setup_budget_label">Valor sugerido (opcional)</string>
     <string name="setup_budget_placeholder">80,00</string>
+    <string name="setup_include_self_title">Você também vai participar?</string>
+    <string name="setup_include_self_desc">Não esqueça de se incluir para alguém tirar o seu nome!</string>
+    <string name="setup_include_self_btn">Me incluir</string>
+    <string name="setup_include_self_dismiss_cd">Dispensar lembrete</string>
+    <string name="setup_dialog_self_title">Incluir você no sorteio</string>
+    <string name="setup_contacts_settings_btn">Abrir configurações do app</string>
     <string name="setup_selected_header">Selecionados (%1$d) — toque no nome para editar</string>
     <string name="setup_remove_cd">Remover %1$s</string>
     <string name="setup_search_placeholder">Buscar na agenda…</string>
@@ -76,6 +83,7 @@
     <string name="exclusions_active">Restrições ativas (%1$d) — vale nos dois sentidos</string>
     <string name="exclusions_remove_cd">Remover exclusão %1$s e %2$s</string>
     <string name="exclusions_preparing">Preparando sorteio…</string>
+    <string name="exclusions_waking_server">Acordando servidor…</string>
     <string name="exclusions_cta_none">Sortear sem exclusões</string>
     <string name="exclusions_cta_with">Sortear (%1$d exclusão(ões))</string>
 
@@ -101,5 +109,7 @@
     <string name="queue_status_sent">Enviado</string>
     <string name="queue_status_pending">Pendente</string>
     <string name="queue_open_whatsapp_cd">Abrir WhatsApp de %1$s</string>
+    <string name="queue_copy_invite_cd">Copiar convite de %1$s</string>
+    <string name="queue_copied_snackbar">Convite copiado para %1$s</string>
     <string name="queue_share_chooser">Enviar convite de %1$s</string>
 </resources>

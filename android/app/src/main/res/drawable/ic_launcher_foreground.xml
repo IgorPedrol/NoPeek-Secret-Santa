@@ -4,38 +4,60 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Presente verde espiando de dentro da meia ("NoPeek!") -->
+    <group
+        android:pivotX="52"
+        android:pivotY="24"
+        android:rotation="-10">
+        <!-- Caixa verde musgo -->
+        <path
+            android:fillColor="#6A994E"
+            android:pathData="M45,13 H61 A3,3 0 0,1 64,16 V33 H42 V16 A3,3 0 0,1 45,13 Z" />
+        <!-- Fita vertical creme -->
+        <path
+            android:fillColor="#F2E8CF"
+            android:pathData="M51,13 H55 V33 H51 Z" />
+        <!-- Fita horizontal creme -->
+        <path
+            android:fillColor="#F2E8CF"
+            android:pathData="M42,21 H64 V25 H42 Z" />
+        <!-- Laço sálvia esquerdo -->
+        <path
+            android:strokeColor="#A7C957"
+            android:strokeWidth="2.2"
+            android:pathData="M50,9 A3,3 0 1,0 50,15 A3,3 0 1,0 50,9 Z" />
+        <!-- Laço sálvia direito -->
+        <path
+            android:strokeColor="#A7C957"
+            android:strokeWidth="2.2"
+            android:pathData="M56,9 A3,3 0 1,0 56,15 A3,3 0 1,0 56,9 Z" />
+    </group>
     <!-- Alça sálvia -->
     <path
         android:strokeColor="#A7C957"
-        android:strokeWidth="3.6"
+        android:strokeWidth="3.8"
         android:strokeLineCap="round"
-        android:pathData="M64,28 C70,21 77,23 73,31" />
+        android:pathData="M66,30 C72,23 79,25 75,33" />
     <!-- Corpo vermelho da meia com detalhes recortados exatamente na silhueta -->
     <group>
         <clip-path
-            android:pathData="M40,35 H69 V61 C69,66 67,70 63,73 L54,80 C46,86 34,85 30,78 C25,70 28,61 35,56 L40,53 Z" />
+            android:pathData="M40,36 H69 V62 C69,67 67,71 63,74 L54,81 C46,87 34,86 30,79 C25,71 28,62 35,57 L40,54 Z" />
         <path
             android:fillColor="#DA2C38"
-            android:pathData="M40,35 H69 V61 C69,66 67,70 63,73 L54,80 C46,86 34,85 30,78 C25,70 28,61 35,56 L40,53 Z" />
+            android:pathData="M40,36 H69 V62 C69,67 67,71 63,74 L54,81 C46,87 34,86 30,79 C25,71 28,62 35,57 L40,54 Z" />
         <!-- Calcanhar creme (recortado dentro da meia) -->
         <path
             android:fillColor="#F2E8CF"
             android:fillAlpha="0.92"
-            android:pathData="M69,57 A10,10 0 1,0 69,77 A10,10 0 1,0 69,57 Z" />
+            android:pathData="M69,58 A10,10 0 1,0 69,78 A10,10 0 1,0 69,58 Z" />
         <!-- Ponta do pé creme (recortada dentro da meia) -->
         <path
             android:fillColor="#F2E8CF"
             android:fillAlpha="0.92"
-            android:pathData="M31,62 A11,11 0 1,0 31,84 A11,11 0 1,0 31,62 Z" />
-        <!-- Floco de neve sutil no meio da meia -->
-        <path
-            android:strokeColor="#F2E8CF"
-            android:strokeWidth="2.2"
-            android:strokeLineCap="round"
-            android:pathData="M54,45 V57 M48,51 H60 M50,47 L58,55 M58,47 L50,55" />
+            android:pathData="M31,63 A11,11 0 1,0 31,85 A11,11 0 1,0 31,63 Z" />
     </group>
     <!-- Punho fofo creme -->
     <path
         android:fillColor="#F2E8CF"
-        android:pathData="M38,27 H71 A7,7 0 0,1 71,41 H38 A7,7 0 0,1 38,27 Z" />
+        android:pathData="M42.5,28 H66.5 A6.5,6.5 0 0,1 66.5,41 H42.5 A6.5,6.5 0 0,1 42.5,28 Z" />
 </vector>

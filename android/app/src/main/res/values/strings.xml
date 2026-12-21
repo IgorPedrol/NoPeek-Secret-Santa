@@ -33,6 +33,7 @@
     <string name="how_step4_badge">100% PRIVATE</string>
     <string name="how_step4_title">No account and no database</string>
     <string name="how_step4_desc">No names, phone numbers, or results are ever saved on servers. Each friend opens their Christmas stocking via their unique link.</string>
+    <string name="how_privacy_policy_link">Read our Privacy Policy</string>
 
     <!-- Step 1: Draw Setup -->
     <string name="setup_subtitle">Step 1 of 3 · Secret Santa</string>
@@ -40,6 +41,12 @@
     <string name="setup_event_name_label">Event name</string>
     <string name="setup_budget_label">Suggested budget (optional)</string>
     <string name="setup_budget_placeholder">50.00</string>
+    <string name="setup_include_self_title">Are you joining the draw too?</string>
+    <string name="setup_include_self_desc">Don\'t forget to add yourself so someone draws your name!</string>
+    <string name="setup_include_self_btn">Include me</string>
+    <string name="setup_include_self_dismiss_cd">Dismiss reminder</string>
+    <string name="setup_dialog_self_title">Include yourself in the draw</string>
+    <string name="setup_contacts_settings_btn">Open app settings</string>
     <string name="setup_selected_header">Selected (%1$d) — tap a name to edit</string>
     <string name="setup_remove_cd">Remove %1$s</string>
     <string name="setup_search_placeholder">Search contacts…</string>
@@ -76,6 +83,7 @@
     <string name="exclusions_active">Active rules (%1$d) — applies both ways</string>
     <string name="exclusions_remove_cd">Remove exclusion %1$s and %2$s</string>
     <string name="exclusions_preparing">Preparing draw…</string>
+    <string name="exclusions_waking_server">Waking up server…</string>
     <string name="exclusions_cta_none">Draw without exclusions</string>
     <string name="exclusions_cta_with">Draw (%1$d exclusion(s))</string>
 
@@ -101,5 +109,7 @@
     <string name="queue_status_sent">Sent</string>
     <string name="queue_status_pending">Pending</string>
     <string name="queue_open_whatsapp_cd">Open WhatsApp for %1$s</string>
+    <string name="queue_copy_invite_cd">Copy %1$s\'s invite</string>
+    <string name="queue_copied_snackbar">Invite copied for %1$s</string>
     <string name="queue_share_chooser">Send %1$s\'s invite</string>
 </resources>

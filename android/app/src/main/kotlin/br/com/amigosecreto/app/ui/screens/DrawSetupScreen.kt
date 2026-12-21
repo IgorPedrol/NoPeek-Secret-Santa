@@ -1,7 +1,10 @@
 package br.com.amigosecreto.app.ui.screens
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -19,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -56,6 +60,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -109,12 +114,18 @@ fun DrawSetupScreen(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     var showManualDialog by remember { mutableStateOf(false) }
+    var showIncludeSelfDialog by remember { mutableStateOf(false) }
+    var includeSelfDismissed by remember { mutableStateOf(false) }
+    var contactsDeniedOnce by remember { mutableStateOf(false) }
     var editingParticipant by remember { mutableStateOf<Participant?>(null) }
     var contactToReview by remember { mutableStateOf<ContactItem?>(null) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
-        onResult = onPermissionResult
+        onResult = { granted ->
+            if (!granted) contactsDeniedOnce = true
+            onPermissionResult(granted)
+        }
     )
 
     LaunchedEffect(Unit) {
@@ -205,6 +216,7 @@ fun DrawSetupScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .imePadding()
                 .padding(horizontal = 16.dp)
         ) {
             val fieldColors = OutlinedTextFieldDefaults.colors(
@@ -244,6 +256,58 @@ fun DrawSetupScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth()
                     )
+                }
+            }
+
+            AnimatedVisibility(visible = !includeSelfDismissed) {
+                Column {
+                    Spacer(Modifier.height(10.dp))
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = EmeraldTint),
+                        border = BorderStroke(1.dp, EmeraldTintBorder),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.setup_include_self_title),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = EmeraldDeep
+                                )
+                                Text(
+                                    text = stringResource(R.string.setup_include_self_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Spacer(Modifier.width(8.dp))
+                            TextButton(onClick = { showIncludeSelfDialog = true }) {
+                                Text(
+                                    text = stringResource(R.string.setup_include_self_btn),
+                                    fontWeight = FontWeight.Bold,
+                                    color = EmeraldDeep
+                                )
+                            }
+                            IconButton(
+                                onClick = { includeSelfDismissed = true },
+                                modifier = Modifier.size(28.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = stringResource(R.string.setup_include_self_dismiss_cd),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
@@ -351,13 +415,28 @@ fun DrawSetupScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        Button(
-                            onClick = {
-                                permissionLauncher.launch(Manifest.permission.READ_CONTACTS)
-                            },
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text(stringResource(R.string.setup_contacts_allow_btn))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(
+                                onClick = {
+                                    permissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                                },
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text(stringResource(R.string.setup_contacts_allow_btn))
+                            }
+                            if (contactsDeniedOnce) {
+                                TextButton(
+                                    onClick = {
+                                        val intent = Intent(
+                                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                            Uri.fromParts("package", context.packageName, null)
+                                        )
+                                        runCatching { context.startActivity(intent) }
+                                    }
+                                ) {
+                                    Text(stringResource(R.string.setup_contacts_settings_btn))
+                                }
+                            }
                         }
                     }
                 }
@@ -406,6 +485,18 @@ fun DrawSetupScreen(
         ManualParticipantDialog(
             onDismiss = { showManualDialog = false },
             onConfirm = onAddManualParticipant
+        )
+    }
+
+    if (showIncludeSelfDialog) {
+        ManualParticipantDialog(
+            customTitle = stringResource(R.string.setup_dialog_self_title),
+            onDismiss = { showIncludeSelfDialog = false },
+            onConfirm = { name, phone ->
+                val added = onAddManualParticipant(name, phone)
+                if (added) includeSelfDismissed = true
+                added
+            }
         )
     }
 

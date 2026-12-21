@@ -1,5 +1,7 @@
 package br.com.amigosecreto.app.ui.screens
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -26,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
@@ -40,6 +43,8 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -49,6 +54,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,6 +71,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import br.com.amigosecreto.app.R
 import br.com.amigosecreto.app.domain.model.PreparedDraw
 import br.com.amigosecreto.app.domain.model.PreparedInvite
+import kotlinx.coroutines.launch
 
 /**
  * Fila Relâmpago de envio via WhatsApp do próprio organizador (custo R$ 0, 100% stateless).
@@ -81,6 +88,8 @@ fun DrawDeliveryQueueScreen(
     onStartNewDraw: () -> Unit
 ) {
     val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     var showLeaveDialog by remember { mutableStateOf(false) }
 
     BackHandler(enabled = !preparedDraw.allSent) {
@@ -97,6 +106,7 @@ fun DrawDeliveryQueueScreen(
     )
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
@@ -218,6 +228,11 @@ fun DrawDeliveryQueueScreen(
                         onResend = {
                             onOpenWhatsApp(invite.id)
                             openWhatsAppChat(context, invite)
+                        },
+                        onCopy = {
+                            copyInviteToClipboard(context, invite)
+                            val msg = context.getString(R.string.queue_copied_snackbar, invite.participantName)
+                            scope.launch { snackbarHostState.showSnackbar(msg) }
                         },
                         onToggleSent = { onToggleSent(invite.id) }
                     )
@@ -375,6 +390,7 @@ private fun AllSentCard(totalCount: Int) {
 private fun InviteQueueRow(
     invite: PreparedInvite,
     onResend: () -> Unit,
+    onCopy: () -> Unit,
     onToggleSent: () -> Unit
 ) {
     val sendLabel = stringResource(R.string.queue_cta_send_to, invite.participantName)
@@ -411,6 +427,14 @@ private fun InviteQueueRow(
                 color = if (invite.isSent) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+        IconButton(onClick = onCopy) {
+            Icon(
+                imageVector = Icons.Default.ContentCopy,
+                contentDescription = stringResource(R.string.queue_copy_invite_cd, invite.participantName),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp)
+            )
+        }
         Icon(
             imageVector = Icons.AutoMirrored.Filled.Send,
             contentDescription = stringResource(R.string.queue_open_whatsapp_cd, invite.participantName),
@@ -418,6 +442,11 @@ private fun InviteQueueRow(
             modifier = Modifier.size(18.dp)
         )
     }
+}
+
+private fun copyInviteToClipboard(context: Context, invite: PreparedInvite) {
+    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
+    clipboard.setPrimaryClip(ClipData.newPlainText("NoPeek Invite", invite.whatsAppMessage))
 }
 
 private fun openWhatsAppChat(context: Context, invite: PreparedInvite) {
@@ -432,17 +461,19 @@ private fun openWhatsAppChat(context: Context, invite: PreparedInvite) {
             // Fallback abaixo
         }
     } else {
-        // Sem número cadastrado: abre o seletor de contatos do WhatsApp diretamente com a mensagem pronta
-        val whatsAppShare = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            setPackage("com.whatsapp")
-            putExtra(Intent.EXTRA_TEXT, invite.whatsAppMessage)
-        }
-        try {
-            context.startActivity(whatsAppShare)
-            return
-        } catch (_: Exception) {
-            // Fallback para Share Sheet genérico se o WhatsApp padrão não estiver instalado
+        // Sem número cadastrado: tenta WhatsApp padrão e depois WhatsApp Business
+        for (pkg in listOf("com.whatsapp", "com.whatsapp.w4b")) {
+            val whatsAppShare = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                setPackage(pkg)
+                putExtra(Intent.EXTRA_TEXT, invite.whatsAppMessage)
+            }
+            try {
+                context.startActivity(whatsAppShare)
+                return
+            } catch (_: Exception) {
+                // Tenta próximo pacote
+            }
         }
     }
 

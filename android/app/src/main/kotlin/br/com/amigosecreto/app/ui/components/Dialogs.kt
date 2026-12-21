@@ -24,6 +24,7 @@ import br.com.amigosecreto.app.domain.util.LocalizedMessages
 fun ManualParticipantDialog(
     initialName: String = "",
     initialPhone: String = "",
+    customTitle: String? = null,
     phoneReviewNotice: String? = null,
     suggestedDdd: String? = null,
     onDismiss: () -> Unit,
@@ -38,7 +39,7 @@ fun ManualParticipantDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                stringResource(
+                customTitle ?: stringResource(
                     when {
                         isMissingDdd -> R.string.dialog_missing_ddd_title
                         isReviewing -> R.string.dialog_review_phone_title
