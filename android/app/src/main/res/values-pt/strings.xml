@@ -9,6 +9,12 @@
     <string name="common_save">Salvar</string>
     <string name="common_add">Adicionar</string>
     <string name="common_confirm_and_add">Confirmar e adicionar</string>
+    <string name="common_toggle_theme_cd">Alternar tema claro ou escuro</string>
+
+    <!-- Trilha de Etapas -->
+    <string name="step_track_group">Grupo</string>
+    <string name="step_track_exclusions">Exclusões</string>
+    <string name="step_track_delivery">Envio</string>
 
     <!-- Splash -->
     <string name="splash_tagline">Sorteio privado e sem cadastro</string>
@@ -23,7 +29,7 @@
     <string name="how_section_heading">Veja como é simples organizar:</string>
     <string name="how_step1_badge">ETAPA 1</string>
     <string name="how_step1_title">Monte seu grupo</string>
-    <string name="how_step1_desc">Escolha o nome do evento, valor sugerido e selecione pessoas da agenda (qualquer país) ou adicione manualmente — até sem número de WhatsApp.</string>
+    <string name="how_step1_desc">Escolha o nome do evento, valor sugerido e selecione pessoas dos contatos (qualquer país) ou adicione manualmente — até sem número de WhatsApp.</string>
     <string name="how_step2_badge">ETAPA 2</string>
     <string name="how_step2_title">Defina exclusões (opcional)</string>
     <string name="how_step2_desc">Alguém não pode tirar determinada pessoa (ex.: casais ou familiares)? Configure restrições mútuas: ao bloquear um par, a regra vale nos dois sentidos.</string>
@@ -41,17 +47,22 @@
     <string name="setup_event_name_label">Nome do evento</string>
     <string name="setup_budget_label">Valor sugerido (opcional)</string>
     <string name="setup_budget_placeholder">80,00</string>
-    <string name="setup_include_self_title">Você também vai participar?</string>
-    <string name="setup_include_self_desc">Não esqueça de se incluir para alguém tirar o seu nome!</string>
-    <string name="setup_include_self_btn">Me incluir</string>
+    <string name="setup_budget_chip_empty">Definir valor</string>
+    <string name="setup_edit_event_dialog_title">Detalhes do evento</string>
+    <string name="setup_tab_contacts">Contatos (%1$d)</string>
+    <string name="setup_tab_selected">Selecionados (%1$d)</string>
+    <string name="setup_include_self_title">Você participa do sorteio?</string>
+    <string name="setup_include_self_btn">+ Me incluir</string>
     <string name="setup_include_self_dismiss_cd">Dispensar lembrete</string>
     <string name="setup_dialog_self_title">Incluir você no sorteio</string>
     <string name="setup_contacts_settings_btn">Abrir configurações do app</string>
     <string name="setup_selected_header">Selecionados (%1$d) — toque no nome para editar</string>
+    <string name="setup_empty_selected_hint">Ninguém selecionado ainda. Toque nos contatos na primeira aba ou adicione manualmente.</string>
+    <string name="setup_manual_no_phone_sub">Adicionado manualmente · sem número</string>
     <string name="setup_remove_cd">Remover %1$s</string>
-    <string name="setup_search_placeholder">Buscar na agenda…</string>
+    <string name="setup_search_placeholder">Buscar nos contatos</string>
     <string name="setup_add_manual_cd">Adicionar manual</string>
-    <string name="setup_contacts_card_title">Importar contatos da agenda</string>
+    <string name="setup_contacts_card_title">Importar lista de contatos</string>
     <string name="setup_contacts_card_desc">Os contatos são lidos apenas na memória do aparelho para montar o sorteio. Nenhum dado é salvo.</string>
     <string name="setup_contacts_allow_btn">Permitir acesso aos contatos</string>
     <string name="setup_cta_min">Selecione pelo menos %1$d (%2$d/%1$d)</string>
@@ -61,8 +72,8 @@
     <string name="dialog_missing_ddd_title">Conferir DDD do contato</string>
     <string name="dialog_review_phone_title">Conferir telefone do contato</string>
     <string name="dialog_add_participant_title">Adicionar participante</string>
-    <string name="dialog_missing_ddd_suggested">Este contato estava sem DDD na agenda. Preenchemos automaticamente com o DDD %1$s (mais comum na sua agenda) — confira se está correto antes de adicionar.</string>
-    <string name="dialog_missing_ddd_plain">Este contato está salvo sem DDD na agenda. Adicione o DDD (ex: 11) antes do número.</string>
+    <string name="dialog_missing_ddd_suggested">Este contato estava sem DDD nos contatos. Preenchemos automaticamente com o DDD %1$s (mais comum nos seus contatos) — confira se está correto antes de adicionar.</string>
+    <string name="dialog_missing_ddd_plain">Este contato está salvo sem DDD nos contatos. Adicione o DDD (ex: 11) antes do número.</string>
     <string name="dialog_review_foreign_phone">Este contato possui um formato diferente do padrão do seu aparelho (%1$s). Deseja manter assim ou ajustar o número (com +DDI) antes de adicionar?</string>
     <string name="dialog_name_label">Nome</string>
     <string name="dialog_phone_review_label">WhatsApp (com DDD ou +DDI)</string>

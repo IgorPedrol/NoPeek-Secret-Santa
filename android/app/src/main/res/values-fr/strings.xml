@@ -9,6 +9,12 @@
     <string name="common_save">Enregistrer</string>
     <string name="common_add">Ajouter</string>
     <string name="common_confirm_and_add">Confirmer et ajouter</string>
+    <string name="common_toggle_theme_cd">Basculer le thème clair ou sombre</string>
+
+    <!-- Piste d'étapes -->
+    <string name="step_track_group">Groupe</string>
+    <string name="step_track_exclusions">Exclusions</string>
+    <string name="step_track_delivery">Envoi</string>
 
     <!-- Splash -->
     <string name="splash_tagline">Tirage privé et sans inscription</string>
@@ -41,15 +47,20 @@
     <string name="setup_event_name_label">Nom de l\'événement</string>
     <string name="setup_budget_label">Budget suggéré (optionnel)</string>
     <string name="setup_budget_placeholder">25,00</string>
-    <string name="setup_include_self_title">Tu participes aussi au tirage ?</string>
-    <string name="setup_include_self_desc">N\'oublie pas de t\'ajouter pour que quelqu\'un te tire au sort !</string>
-    <string name="setup_include_self_btn">M\'inclure</string>
+    <string name="setup_budget_chip_empty">Budget</string>
+    <string name="setup_edit_event_dialog_title">Détails de l\'événement</string>
+    <string name="setup_tab_contacts">Contacts (%1$d)</string>
+    <string name="setup_tab_selected">Sélectionnés (%1$d)</string>
+    <string name="setup_include_self_title">Participes-tu au tirage ?</string>
+    <string name="setup_include_self_btn">+ M\'inclure</string>
     <string name="setup_include_self_dismiss_cd">Ignorer le rappel</string>
     <string name="setup_dialog_self_title">T\'inclure dans le tirage</string>
     <string name="setup_contacts_settings_btn">Ouvrir les paramètres</string>
     <string name="setup_selected_header">Sélectionnés (%1$d) — appuie sur un nom pour modifier</string>
+    <string name="setup_empty_selected_hint">Aucun sélectionné. Choisis des contacts dans le premier onglet ou ajoute manuellement.</string>
+    <string name="setup_manual_no_phone_sub">Ajouté manuellement · sans numéro</string>
     <string name="setup_remove_cd">Retirer %1$s</string>
-    <string name="setup_search_placeholder">Rechercher dans les contacts…</string>
+    <string name="setup_search_placeholder">Rechercher dans les contacts</string>
     <string name="setup_add_manual_cd">Ajouter manuellement</string>
     <string name="setup_contacts_card_title">Importer les contacts</string>
     <string name="setup_contacts_card_desc">Les contacts sont lus uniquement en mémoire locale pour créer le tirage. Rien n\'est enregistré.</string>
@@ -61,8 +72,8 @@
     <string name="dialog_missing_ddd_title">Vérifier l\'indicatif</string>
     <string name="dialog_review_phone_title">Vérifier le numéro du contact</string>
     <string name="dialog_add_participant_title">Ajouter un participant</string>
-    <string name="dialog_missing_ddd_suggested">Ce contact n\'avait pas d\'indicatif. Nous avons pré-rempli %1$s — vérifie avant d\'ajouter.</string>
-    <string name="dialog_missing_ddd_plain">Ce contact est enregistré sans indicatif. Ajoute l\'indicatif avant le numéro.</string>
+    <string name="dialog_missing_ddd_suggested">Ce contact n\'avait pas d\'indicatif dans tes contacts. Nous avons pré-rempli %1$s — vérifie avant d\'ajouter.</string>
+    <string name="dialog_missing_ddd_plain">Ce contact est enregistré sans indicatif dans tes contacts. Ajoute l\'indicatif avant le numéro.</string>
     <string name="dialog_review_foreign_phone">Ce numéro utilise un format différent de ta région (%1$s). Souhaites-tu le conserver ou le modifier (avec +indicatif pays) avant d\'ajouter ?</string>
     <string name="dialog_name_label">Nom</string>
     <string name="dialog_phone_review_label">WhatsApp (avec indicatif ou +pays)</string>

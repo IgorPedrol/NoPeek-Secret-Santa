@@ -8,8 +8,10 @@ import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -35,7 +37,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -48,8 +49,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -71,6 +70,9 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import br.com.amigosecreto.app.R
 import br.com.amigosecreto.app.domain.model.PreparedDraw
 import br.com.amigosecreto.app.domain.model.PreparedInvite
+import br.com.amigosecreto.app.ui.components.NoPeekHeroHeader
+import br.com.amigosecreto.app.ui.theme.EmeraldNight
+import br.com.amigosecreto.app.ui.viewmodel.DrawStep
 import kotlinx.coroutines.launch
 
 /**
@@ -78,10 +80,11 @@ import kotlinx.coroutines.launch
  * Ao voltar do WhatsApp (ON_RESUME), marca o contato atual como enviado e avança automaticamente
  * para o próximo participante.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DrawDeliveryQueueScreen(
     preparedDraw: PreparedDraw,
+    isDark: Boolean,
+    onToggleTheme: () -> Unit,
     onOpenWhatsApp: (String) -> Unit,
     onResumeFromWhatsApp: () -> Unit,
     onToggleSent: (String) -> Unit,
@@ -106,45 +109,31 @@ fun DrawDeliveryQueueScreen(
     )
 
     Scaffold(
+        containerColor = EmeraldNight,
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            text = stringResource(R.string.queue_title),
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = stringResource(R.string.queue_subtitle, preparedDraw.eventName),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    titleContentColor = MaterialTheme.colorScheme.secondary
-                )
-            )
-        },
         bottomBar = {
             Surface(
-                tonalElevation = 4.dp,
-                color = MaterialTheme.colorScheme.surface
+                tonalElevation = 0.dp,
+                color = MaterialTheme.colorScheme.background
             ) {
-                OutlinedButton(
-                    onClick = onStartNewDraw,
-                    shape = RoundedCornerShape(14.dp),
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .navigationBarsPadding()
-                        .padding(16.dp)
-                        .height(50.dp)
                 ) {
-                    Icon(Icons.Default.Refresh, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.queue_new_draw_btn), fontWeight = FontWeight.SemiBold)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                    OutlinedButton(
+                        onClick = onStartNewDraw,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                            .height(50.dp)
+                    ) {
+                        Icon(Icons.Default.Refresh, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.queue_new_draw_btn), fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }
@@ -152,10 +141,37 @@ fun DrawDeliveryQueueScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp)
+                .padding(bottom = innerPadding.calculateBottomPadding())
         ) {
-            // Progresso geral
+            NoPeekHeroHeader(
+                currentStep = DrawStep.DELIVERY_QUEUE,
+                isDark = isDark,
+                onToggleTheme = onToggleTheme
+            )
+
+            Surface(
+                color = MaterialTheme.colorScheme.background,
+                shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 16.dp)
+                ) {
+                    Spacer(Modifier.height(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .width(36.dp)
+                            .height(4.dp)
+                            .clip(RoundedCornerShape(99.dp))
+                            .background(MaterialTheme.colorScheme.outline)
+                            .align(Alignment.CenterHorizontally)
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    // Progresso geral
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -236,7 +252,8 @@ fun DrawDeliveryQueueScreen(
                         },
                         onToggleSent = { onToggleSent(invite.id) }
                     )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                    }
                 }
             }
         }

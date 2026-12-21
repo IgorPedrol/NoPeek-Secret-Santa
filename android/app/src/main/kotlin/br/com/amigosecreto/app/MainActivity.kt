@@ -8,6 +8,8 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,10 +31,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        )
 
         val container = (application as AmigoSecretoApp).container
         // Warm-up silencioso: acorda o back-end no Render enquanto o usuário escolhe os contatos
@@ -41,18 +39,52 @@ class MainActivity : ComponentActivity() {
         }
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val initialOnboardingSeen = prefs.getBoolean(KEY_ONBOARDING_SEEN, false)
+        val savedThemePref = prefs.getString(KEY_THEME_MODE, THEME_SYSTEM) ?: THEME_SYSTEM
 
         setContent {
-            AmigoSecretoTheme {
-                var showSplash by remember { mutableStateOf(true) }
-                var showFirstLaunchGuide by remember { mutableStateOf(!initialOnboardingSeen) }
-                var showHelpScreen by remember { mutableStateOf(false) }
+            val systemDark = isSystemInDarkTheme()
+            var themeMode by remember { mutableStateOf(savedThemePref) }
+            val isDark = when (themeMode) {
+                THEME_DARK -> true
+                THEME_LIGHT -> false
+                else -> systemDark
+            }
 
+            val toggleTheme = {
+                val nextMode = if (isDark) THEME_LIGHT else THEME_DARK
+                themeMode = nextMode
+                prefs.edit().putString(KEY_THEME_MODE, nextMode).apply()
+            }
+
+            var showSplash by remember { mutableStateOf(true) }
+            var showFirstLaunchGuide by remember { mutableStateOf(!initialOnboardingSeen) }
+            var showHelpScreen by remember { mutableStateOf(false) }
+
+            val hasDarkTopHeader = showSplash || (!showFirstLaunchGuide && !showHelpScreen)
+
+            SideEffect {
+                enableEdgeToEdge(
+                    statusBarStyle = if (hasDarkTopHeader || isDark) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    },
+                    navigationBarStyle = if (isDark || showSplash) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    }
+                )
+            }
+
+            AmigoSecretoTheme(darkTheme = isDark) {
                 when {
                     showSplash -> SplashScreen(onFinished = { showSplash = false })
 
                     showFirstLaunchGuide -> HowItWorksScreen(
                         isFirstLaunch = true,
+                        isDark = isDark,
+                        onToggleTheme = toggleTheme,
                         onContinue = {
                             prefs.edit().putBoolean(KEY_ONBOARDING_SEEN, true).apply()
                             showFirstLaunchGuide = false
@@ -61,6 +93,8 @@ class MainActivity : ComponentActivity() {
 
                     showHelpScreen -> HowItWorksScreen(
                         isFirstLaunch = false,
+                        isDark = isDark,
+                        onToggleTheme = toggleTheme,
                         onContinue = { showHelpScreen = false }
                     )
 
@@ -81,6 +115,8 @@ class MainActivity : ComponentActivity() {
                             when (step) {
                                 DrawStep.SETUP -> DrawSetupScreen(
                                     uiState = uiState,
+                                    isDark = isDark,
+                                    onToggleTheme = toggleTheme,
                                     onEventNameChange = viewModel::onEventNameChange,
                                     onSuggestedBudgetChange = viewModel::onSuggestedBudgetChange,
                                     onSearchQueryChange = viewModel::onSearchQueryChange,
@@ -96,10 +132,13 @@ class MainActivity : ComponentActivity() {
 
                                 DrawStep.EXCLUSIONS -> ExclusionsScreen(
                                     uiState = uiState,
+                                    isDark = isDark,
+                                    onToggleTheme = toggleTheme,
                                     onBack = viewModel::backToSetupStep,
                                     onAddExclusion = viewModel::addMutualExclusion,
                                     onRemoveExclusion = viewModel::removeMutualExclusion,
                                     onDispatchDraw = viewModel::dispatchDraw,
+                                    onOpenHowItWorks = { showHelpScreen = true },
                                     onClearError = viewModel::clearError
                                 )
 
@@ -108,6 +147,8 @@ class MainActivity : ComponentActivity() {
                                     if (preparedDraw != null) {
                                         DrawDeliveryQueueScreen(
                                             preparedDraw = preparedDraw,
+                                            isDark = isDark,
+                                            onToggleTheme = toggleTheme,
                                             onOpenWhatsApp = viewModel::onOpenWhatsAppForInvite,
                                             onResumeFromWhatsApp = viewModel::onResumeFromWhatsApp,
                                             onToggleSent = viewModel::toggleInviteSent,
@@ -126,5 +167,9 @@ class MainActivity : ComponentActivity() {
     private companion object {
         const val PREFS_NAME = "nopeek_prefs"
         const val KEY_ONBOARDING_SEEN = "onboarding_completed"
+        const val KEY_THEME_MODE = "theme_mode"
+        const val THEME_SYSTEM = "system"
+        const val THEME_LIGHT = "light"
+        const val THEME_DARK = "dark"
     }
 }

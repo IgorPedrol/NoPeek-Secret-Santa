@@ -11,8 +11,8 @@ object LocalizedMessages {
     private fun lang(): String = Locale.getDefault().language.lowercase()
 
     fun contactsReadError(): String = when (lang()) {
-        "pt" -> "Não foi possível ler os contatos da agenda."
-        "es" -> "No se pudieron leer los contactos de la agenda."
+        "pt" -> "Não foi possível ler a lista de contatos."
+        "es" -> "No se pudo leer la lista de contactos."
         "fr" -> "Impossible de lire les contacts du téléphone."
         else -> "Could not read phone contacts."
     }

@@ -155,3 +155,44 @@ fun EditParticipantNameDialog(
         }
     )
 }
+
+@Composable
+fun EditEventDialog(
+    currentEventName: String,
+    currentBudget: String,
+    currencySymbol: String,
+    onEventNameChange: (String) -> Unit,
+    onBudgetChange: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.setup_edit_event_dialog_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedTextField(
+                    value = currentEventName,
+                    onValueChange = onEventNameChange,
+                    label = { Text(stringResource(R.string.setup_event_name_label)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
+                    value = currentBudget,
+                    onValueChange = onBudgetChange,
+                    label = { Text(stringResource(R.string.setup_budget_label)) },
+                    prefix = { Text("$currencySymbol ") },
+                    placeholder = { Text(stringResource(R.string.setup_budget_placeholder)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_save))
+            }
+        }
+    )
+}
