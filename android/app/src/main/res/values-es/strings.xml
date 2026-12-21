@@ -9,6 +9,12 @@
     <string name="common_save">Guardar</string>
     <string name="common_add">Agregar</string>
     <string name="common_confirm_and_add">Confirmar y agregar</string>
+    <string name="common_toggle_theme_cd">Cambiar tema claro u oscuro</string>
+
+    <!-- Barra de Pasos -->
+    <string name="step_track_group">Grupo</string>
+    <string name="step_track_exclusions">Exclusiones</string>
+    <string name="step_track_delivery">Envío</string>
 
     <!-- Splash -->
     <string name="splash_tagline">Sorteo privado y sin registro</string>
@@ -23,7 +29,7 @@
     <string name="how_section_heading">Mira qué fácil es organizarlo:</string>
     <string name="how_step1_badge">PASO 1</string>
     <string name="how_step1_title">Arma tu grupo</string>
-    <string name="how_step1_desc">Elige el nombre del evento, el presupuesto sugerido y selecciona contactos (de cualquier país) o agrégalos manualmente — incluso sin número de WhatsApp.</string>
+    <string name="how_step1_desc">Elige el nombre del evento, el presupuesto sugerido y selecciona tus contactos (de cualquier país) o agrégalos manualmente — incluso sin número de WhatsApp.</string>
     <string name="how_step2_badge">PASO 2</string>
     <string name="how_step2_title">Define exclusiones (opcional)</string>
     <string name="how_step2_desc">¿Alguien no puede sacar a otra persona (ej.: parejas o familiares)? Configura restricciones mutuas: al bloquear un par, aplica en ambos sentidos.</string>
@@ -33,6 +39,7 @@
     <string name="how_step4_badge">100% PRIVADO</string>
     <string name="how_step4_title">Sin registro ni base de datos</string>
     <string name="how_step4_desc">Ningún nombre, teléfono ni resultado se guarda en servidores. Cada amigo abre su media navideña con su enlace exclusivo.</string>
+    <string name="how_privacy_policy_link">Leer Política de Privacidad</string>
 
     <!-- Paso 1: Configuración -->
     <string name="setup_subtitle">Paso 1 de 3 · Amigo Invisible</string>
@@ -40,11 +47,22 @@
     <string name="setup_event_name_label">Nombre del evento</string>
     <string name="setup_budget_label">Presupuesto sugerido (opcional)</string>
     <string name="setup_budget_placeholder">15000</string>
+    <string name="setup_budget_chip_empty">Definir monto</string>
+    <string name="setup_edit_event_dialog_title">Detalles del evento</string>
+    <string name="setup_tab_contacts">Contactos (%1$d)</string>
+    <string name="setup_tab_selected">Seleccionados (%1$d)</string>
+    <string name="setup_include_self_title">¿Participas en el sorteo?</string>
+    <string name="setup_include_self_btn">+ Incluirme</string>
+    <string name="setup_include_self_dismiss_cd">Descartar recordatorio</string>
+    <string name="setup_dialog_self_title">Incluirte en el sorteo</string>
+    <string name="setup_contacts_settings_btn">Abrir ajustes de la app</string>
     <string name="setup_selected_header">Seleccionados (%1$d) — toca un nombre para editar</string>
+    <string name="setup_empty_selected_hint">Aún no hay seleccionados. Toca los contactos en la primera pestaña o agrega manualmente.</string>
+    <string name="setup_manual_no_phone_sub">Agregado manualmente · sin número</string>
     <string name="setup_remove_cd">Quitar a %1$s</string>
-    <string name="setup_search_placeholder">Buscar en contactos…</string>
+    <string name="setup_search_placeholder">Buscar en los contactos</string>
     <string name="setup_add_manual_cd">Agregar manualmente</string>
-    <string name="setup_contacts_card_title">Importar contactos de la agenda</string>
+    <string name="setup_contacts_card_title">Importar lista de contactos</string>
     <string name="setup_contacts_card_desc">Los contactos se leen solo en la memoria del teléfono para armar el sorteo. No se guarda ningún dato.</string>
     <string name="setup_contacts_allow_btn">Permitir acceso a contactos</string>
     <string name="setup_cta_min">Selecciona al menos %1$d (%2$d/%1$d)</string>
@@ -54,8 +72,8 @@
     <string name="dialog_missing_ddd_title">Revisar código de área</string>
     <string name="dialog_review_phone_title">Revisar número del contacto</string>
     <string name="dialog_add_participant_title">Agregar participante</string>
-    <string name="dialog_missing_ddd_suggested">Este contacto no tenía código de área. Completamos automáticamente con %1$s — verifica si es correcto antes de agregar.</string>
-    <string name="dialog_missing_ddd_plain">Este contacto está guardado sin código de área. Agrega el código antes del número.</string>
+    <string name="dialog_missing_ddd_suggested">Este contacto no tenía código de área en tus contactos. Completamos automáticamente con %1$s — verifica si es correcto antes de agregar.</string>
+    <string name="dialog_missing_ddd_plain">Este contacto está guardado sin código de área en tus contactos. Agrega el código antes del número.</string>
     <string name="dialog_review_foreign_phone">Este contacto tiene un formato distinto al de tu país (%1$s). ¿Deseas dejarlo así o editar el número (con +código de país) antes de agregar?</string>
     <string name="dialog_name_label">Nombre</string>
     <string name="dialog_phone_review_label">WhatsApp (con código de área o +país)</string>
@@ -76,6 +94,7 @@
     <string name="exclusions_active">Restricciones activas (%1$d) — aplica en ambos sentidos</string>
     <string name="exclusions_remove_cd">Quitar exclusión %1$s y %2$s</string>
     <string name="exclusions_preparing">Preparando sorteo…</string>
+    <string name="exclusions_waking_server">Despertando servidor…</string>
     <string name="exclusions_cta_none">Sortear sin exclusiones</string>
     <string name="exclusions_cta_with">Sortear (%1$d exclusión(es))</string>
 
@@ -101,5 +120,7 @@
     <string name="queue_status_sent">Enviado</string>
     <string name="queue_status_pending">Pendiente</string>
     <string name="queue_open_whatsapp_cd">Abrir WhatsApp de %1$s</string>
+    <string name="queue_copy_invite_cd">Copiar invitación de %1$s</string>
+    <string name="queue_copied_snackbar">Invitación copiada para %1$s</string>
     <string name="queue_share_chooser">Enviar invitación de %1$s</string>
 </resources>

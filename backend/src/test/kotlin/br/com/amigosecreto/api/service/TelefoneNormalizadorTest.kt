@@ -16,6 +16,13 @@ class TelefoneNormalizadorTest {
     }
 
     @Test
+    fun `deve aceitar e normalizar celular brasileiro legado sem o nono digito (formato WhatsApp)`() {
+        assertEquals("5515998267030", normalizador.normalizar("+55 15 98267030", "BR"))
+        assertEquals("5515998267030", normalizador.normalizar("15 9826-7030", "BR"))
+        assertEquals("5515998267030", normalizador.normalizar("015 9826-7030", "BR"))
+    }
+
+    @Test
     fun `deve normalizar numeros internacionais de diferentes paises corretamente`() {
         // EUA (10 dígitos locais com região US)
         assertEquals("14155552671", normalizador.normalizar("(415) 555-2671", "US"))

@@ -9,6 +9,12 @@
     <string name="common_save">Save</string>
     <string name="common_add">Add</string>
     <string name="common_confirm_and_add">Confirm and add</string>
+    <string name="common_toggle_theme_cd">Toggle light or dark theme</string>
+
+    <!-- Step Track -->
+    <string name="step_track_group">Group</string>
+    <string name="step_track_exclusions">Exclusions</string>
+    <string name="step_track_delivery">Send</string>
 
     <!-- Splash -->
     <string name="splash_tagline">Private, zero-signup Secret Santa</string>
@@ -33,6 +39,7 @@
     <string name="how_step4_badge">100% PRIVATE</string>
     <string name="how_step4_title">No account and no database</string>
     <string name="how_step4_desc">No names, phone numbers, or results are ever saved on servers. Each friend opens their Christmas stocking via their unique link.</string>
+    <string name="how_privacy_policy_link">Read our Privacy Policy</string>
 
     <!-- Step 1: Draw Setup -->
     <string name="setup_subtitle">Step 1 of 3 · Secret Santa</string>
@@ -40,9 +47,20 @@
     <string name="setup_event_name_label">Event name</string>
     <string name="setup_budget_label">Suggested budget (optional)</string>
     <string name="setup_budget_placeholder">50.00</string>
+    <string name="setup_budget_chip_empty">Add budget</string>
+    <string name="setup_edit_event_dialog_title">Event details</string>
+    <string name="setup_tab_contacts">Contacts (%1$d)</string>
+    <string name="setup_tab_selected">Selected (%1$d)</string>
+    <string name="setup_include_self_title">Are you joining the draw?</string>
+    <string name="setup_include_self_btn">+ Include me</string>
+    <string name="setup_include_self_dismiss_cd">Dismiss reminder</string>
+    <string name="setup_dialog_self_title">Include yourself in the draw</string>
+    <string name="setup_contacts_settings_btn">Open app settings</string>
     <string name="setup_selected_header">Selected (%1$d) — tap a name to edit</string>
+    <string name="setup_empty_selected_hint">No one selected yet. Tap contacts on the first tab or add manually.</string>
+    <string name="setup_manual_no_phone_sub">Added manually · no number</string>
     <string name="setup_remove_cd">Remove %1$s</string>
-    <string name="setup_search_placeholder">Search contacts…</string>
+    <string name="setup_search_placeholder">Search in contacts</string>
     <string name="setup_add_manual_cd">Add manually</string>
     <string name="setup_contacts_card_title">Import phone contacts</string>
     <string name="setup_contacts_card_desc">Contacts are read only in device memory to build your draw. Nothing is saved.</string>
@@ -55,7 +73,7 @@
     <string name="dialog_review_phone_title">Check contact number</string>
     <string name="dialog_add_participant_title">Add participant</string>
     <string name="dialog_missing_ddd_suggested">This contact had no area code. We pre-filled area code %1$s (most common in your contacts) — please confirm before adding.</string>
-    <string name="dialog_missing_ddd_plain">This contact is saved without an area code. Add the area code before the number.</string>
+    <string name="dialog_missing_ddd_plain">This contact is saved without an area code in your contacts. Add the area code before the number.</string>
     <string name="dialog_review_foreign_phone">This number uses a different format from your device region (%1$s). Keep it as-is or edit it (with +country code) before adding?</string>
     <string name="dialog_name_label">Name</string>
     <string name="dialog_phone_review_label">WhatsApp (with area or +country code)</string>
@@ -76,6 +94,7 @@
     <string name="exclusions_active">Active rules (%1$d) — applies both ways</string>
     <string name="exclusions_remove_cd">Remove exclusion %1$s and %2$s</string>
     <string name="exclusions_preparing">Preparing draw…</string>
+    <string name="exclusions_waking_server">Waking up server…</string>
     <string name="exclusions_cta_none">Draw without exclusions</string>
     <string name="exclusions_cta_with">Draw (%1$d exclusion(s))</string>
 
@@ -101,5 +120,7 @@
     <string name="queue_status_sent">Sent</string>
     <string name="queue_status_pending">Pending</string>
     <string name="queue_open_whatsapp_cd">Open WhatsApp for %1$s</string>
+    <string name="queue_copy_invite_cd">Copy %1$s\'s invite</string>
+    <string name="queue_copied_snackbar">Invite copied for %1$s</string>
     <string name="queue_share_chooser">Send %1$s\'s invite</string>
 </resources>

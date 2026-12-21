@@ -1,8 +1,11 @@
 package br.com.amigosecreto.app.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,20 +40,27 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import br.com.amigosecreto.app.R
-import br.com.amigosecreto.app.ui.theme.HunterGreen
-import br.com.amigosecreto.app.ui.theme.SageLeaf
+import br.com.amigosecreto.app.ui.components.ThemeToggleButton
+import br.com.amigosecreto.app.ui.theme.EmeraldDeep
+import br.com.amigosecreto.app.ui.theme.EmeraldLight
+import br.com.amigosecreto.app.ui.theme.EmeraldNight
+import br.com.amigosecreto.app.ui.theme.LocalNoPeekColors
 import br.com.amigosecreto.app.ui.theme.WarmCream
 
 /**
@@ -62,8 +72,11 @@ import br.com.amigosecreto.app.ui.theme.WarmCream
 @Composable
 fun HowItWorksScreen(
     isFirstLaunch: Boolean,
+    isDark: Boolean,
+    onToggleTheme: () -> Unit,
     onContinue: () -> Unit
 ) {
+    val context = LocalContext.current
     if (!isFirstLaunch) {
         BackHandler(onBack = onContinue)
     }
@@ -77,7 +90,7 @@ fun HowItWorksScreen(
                         text = stringResource(
                             if (isFirstLaunch) R.string.how_title_first_launch else R.string.how_title_help
                         ),
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.ExtraBold
                     )
                 },
                 navigationIcon = {
@@ -90,17 +103,26 @@ fun HowItWorksScreen(
                         }
                     }
                 },
+                actions = {
+                    ThemeToggleButton(
+                        isDark = isDark,
+                        onToggle = onToggleTheme,
+                        contentDesc = stringResource(R.string.common_toggle_theme_cd),
+                        onHeroBackground = false,
+                        modifier = Modifier.padding(end = 12.dp)
+                    )
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
-                    titleContentColor = MaterialTheme.colorScheme.secondary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.secondary
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onBackground
                 )
             )
         },
         bottomBar = {
             Surface(
-                tonalElevation = 6.dp,
-                color = MaterialTheme.colorScheme.surface
+                tonalElevation = 4.dp,
+                color = MaterialTheme.colorScheme.background
             ) {
                 Column(
                     modifier = Modifier
@@ -113,7 +135,7 @@ fun HowItWorksScreen(
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(54.dp)
+                            .height(52.dp)
                     ) {
                         Text(
                             text = stringResource(
@@ -135,42 +157,44 @@ fun HowItWorksScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             Card(
-                colors = CardDefaults.cardColors(containerColor = HunterGreen),
+                colors = CardDefaults.cardColors(containerColor = Color.Transparent),
                 shape = RoundedCornerShape(20.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .background(Brush.linearGradient(listOf(EmeraldDeep, EmeraldNight)))
                         .padding(20.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.how_hero_title),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.ExtraBold,
-                            color = WarmCream
+                            color = Color.White
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
                             text = stringResource(R.string.how_hero_subtitle),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = WarmCream.copy(alpha = 0.88f)
+                            color = WarmCream.copy(alpha = 0.90f)
                         )
                     }
                     Box(
                         modifier = Modifier
                             .size(64.dp)
                             .clip(CircleShape)
-                            .background(WarmCream.copy(alpha = 0.14f)),
+                            .background(WarmCream.copy(alpha = 0.14f))
+                            .border(1.5.dp, EmeraldLight.copy(alpha = 0.35f), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.ic_launcher_foreground),
                             contentDescription = stringResource(R.string.app_name),
-                            modifier = Modifier.size(60.dp)
+                            modifier = Modifier.size(56.dp)
                         )
                     }
                 }
@@ -179,7 +203,7 @@ fun HowItWorksScreen(
             Text(
                 text = stringResource(R.string.how_section_heading),
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
@@ -215,7 +239,28 @@ fun HowItWorksScreen(
                 )
             }
 
-            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                TextButton(
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://nopeek-santa.vercel.app/privacy"))
+                            )
+                        }
+                    }
+                ) {
+                    Text(
+                        text = stringResource(R.string.how_privacy_policy_link),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(4.dp))
         }
     }
 }
@@ -228,6 +273,8 @@ private fun TimelineStep(
     description: String,
     showConnector: Boolean
 ) {
+    val ext = LocalNoPeekColors.current
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -235,11 +282,11 @@ private fun TimelineStep(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.width(44.dp)
+            modifier = Modifier.width(42.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(44.dp)
+                    .size(42.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
@@ -248,7 +295,7 @@ private fun TimelineStep(
                     imageVector = icon,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.size(22.dp)
+                    modifier = Modifier.size(21.dp)
                 )
             }
             if (showConnector) {
@@ -257,27 +304,33 @@ private fun TimelineStep(
                         .width(2.dp)
                         .fillMaxHeight()
                         .padding(vertical = 6.dp)
-                        .background(SageLeaf.copy(alpha = 0.55f))
+                        .background(
+                            if (ext.isDark) Color(0xFF234B3B)
+                            else Color(0xFFA7F3D0)
+                        )
                 )
             }
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(13.dp))
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(bottom = if (showConnector) 20.dp else 4.dp)
+                .padding(bottom = if (showConnector) 18.dp else 4.dp)
         ) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
-                    .background(SageLeaf.copy(alpha = 0.25f))
+                    .background(
+                        if (ext.isDark) Color(0xFF17362A)
+                        else Color(0xFFD1FAE5)
+                    )
                     .padding(horizontal = 8.dp, vertical = 2.dp)
             ) {
                 Text(
                     text = badge,
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = HunterGreen
+                    color = MaterialTheme.colorScheme.secondary
                 )
             }
             Spacer(Modifier.height(4.dp))
@@ -287,7 +340,7 @@ private fun TimelineStep(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
             )
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(3.dp))
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
