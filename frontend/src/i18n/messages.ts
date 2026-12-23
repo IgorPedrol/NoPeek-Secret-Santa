@@ -3,6 +3,7 @@ export type SupportedLang = 'pt' | 'es' | 'en' | 'fr';
 export interface WebMessages {
   footer: string;
   privacyLinkLabel: string;
+  toggleThemeAriaLabel: string;
   stockingAriaLabel: string;
   hiddenTitle: string;
   revealTitle: string;
@@ -36,6 +37,7 @@ export interface WebMessages {
 const PT: WebMessages = {
   footer: 'NoPeek - Secret Santa · Sorteio 100% Seguro.',
   privacyLinkLabel: 'Política de Privacidade',
+  toggleThemeAriaLabel: 'Alternar entre modo claro e escuro',
   stockingAriaLabel: 'Vasculhar meia de Natal do amigo secreto',
   hiddenTitle: 'Amigo Escondido',
   revealTitle: 'Hora da Revelação!',
@@ -69,6 +71,7 @@ const PT: WebMessages = {
 const ES: WebMessages = {
   footer: 'NoPeek - Secret Santa · Sorteo 100% Seguro.',
   privacyLinkLabel: 'Política de Privacidad',
+  toggleThemeAriaLabel: 'Cambiar entre modo claro y oscuro',
   stockingAriaLabel: 'Abrir media navideña del amigo invisible',
   hiddenTitle: 'Resultado Oculto',
   revealTitle: '¡Hora de la Revelación!',
@@ -102,6 +105,7 @@ const ES: WebMessages = {
 const EN: WebMessages = {
   footer: 'NoPeek - Secret Santa · 100% Private Draw.',
   privacyLinkLabel: 'Privacy Policy',
+  toggleThemeAriaLabel: 'Toggle light and dark theme',
   stockingAriaLabel: 'Open Secret Santa Christmas stocking',
   hiddenTitle: 'Match Hidden',
   revealTitle: 'Reveal Time!',
@@ -135,6 +139,7 @@ const EN: WebMessages = {
 const FR: WebMessages = {
   footer: 'NoPeek - Secret Santa · Tirage 100 % Privé.',
   privacyLinkLabel: 'Politique de Confidentialité',
+  toggleThemeAriaLabel: 'Basculer entre le thème clair et sombre',
   stockingAriaLabel: 'Ouvrir la chaussette de Noël du Père Noël Secret',
   hiddenTitle: 'Résultat Masqué',
   revealTitle: 'C’est l’heure de la révélation !',

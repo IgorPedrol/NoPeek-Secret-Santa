@@ -1,16 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
+    <linearGradient id="emerald-bg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#043F2E"/>
+    </linearGradient>
     <clipPath id="sock-clip">
-      <path d="M21 18 H44 V39 C44 43 42.5 46.5 39.5 49 L32 54.5 C25.5 59.5 16 58.5 12.5 52.5 C9 46.5 11 39 17 35.5 L21 33 Z"/>
+      <path d="M22 23 H44 V42 C44 46 42.5 49 39.5 51.5 L33 56.5 C26.5 61 17.5 60 14 54.5 C10.5 49 12.5 42 18 38.5 L22 36 Z"/>
     </clipPath>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#386641"/>
-  <path d="M40 12 C45 6 51 8 47 15" stroke="#a7c957" stroke-width="2.6" stroke-linecap="round"/>
-  <g clip-path="url(#sock-clip)">
-    <path d="M21 18 H44 V39 C44 43 42.5 46.5 39.5 49 L32 54.5 C25.5 59.5 16 58.5 12.5 52.5 C9 46.5 11 39 17 35.5 L21 33 Z" fill="#da2c38"/>
-    <circle cx="44" cy="43" r="8" fill="#f2e8cf" opacity="0.92"/>
-    <circle cx="13" cy="48" r="9" fill="#f2e8cf" opacity="0.92"/>
+  <rect width="64" height="64" rx="16" fill="url(#emerald-bg)"/>
+  <!-- Presente espiando ("NoPeek!") -->
+  <g transform="rotate(-10 31 15)">
+    <rect x="24" y="7" width="15" height="14" rx="2.2" fill="#059669"/>
+    <rect x="30" y="7" width="3" height="14" fill="#F2E8CF"/>
+    <rect x="24" y="12.5" width="15" height="3" fill="#F2E8CF"/>
+    <circle cx="29.5" cy="6.2" r="2.1" stroke="#6EE7B7" stroke-width="1.6"/>
+    <circle cx="33.5" cy="6.2" r="2.1" stroke="#6EE7B7" stroke-width="1.6"/>
   </g>
-  <rect x="18" y="11" width="29" height="11" rx="5.5" fill="#f2e8cf"/>
-  <circle cx="32" cy="31" r="2.2" fill="#f2e8cf"/>
+  <!-- Alça -->
+  <path d="M41 18 C46 12.5 51.5 14.5 48 20.5" stroke="#6EE7B7" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Corpo vermelho BerryRed -->
+  <g clip-path="url(#sock-clip)">
+    <path d="M22 23 H44 V42 C44 46 42.5 49 39.5 51.5 L33 56.5 C26.5 61 17.5 60 14 54.5 C10.5 49 12.5 42 18 38.5 L22 36 Z" fill="#DA2C38"/>
+    <circle cx="44" cy="45.5" r="7.5" fill="#F2E8CF" opacity="0.94"/>
+    <circle cx="15" cy="50" r="8.5" fill="#F2E8CF" opacity="0.94"/>
+  </g>
+  <!-- Punho creme -->
+  <rect x="20" y="17" width="26" height="9.5" rx="4.75" fill="#F2E8CF"/>
 </svg>

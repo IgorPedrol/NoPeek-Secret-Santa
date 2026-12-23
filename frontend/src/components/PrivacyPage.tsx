@@ -1,6 +1,7 @@
 import { ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { detectLanguage, type SupportedLang } from '../i18n/messages';
+import { ThemeToggleButton } from './ThemeToggleButton';
 
 interface PrivacySection {
   heading: string;
@@ -31,8 +32,8 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
         body: 'When you tap "Draw", only the selected participants\' names and optional phone numbers are transmitted over encrypted HTTPS to our stateless API to run the draw and generate AES-256-GCM encrypted reveal links. No names, phone numbers, or draw results are stored in any database, file, cookie, or server log. All data is discarded from RAM immediately after the response is returned.',
       },
       {
-        heading: '3. Local Preferences',
-        body: 'The Android app stores only a single non-personal boolean flag on your device indicating whether the welcome guide has already been shown. Android cloud backup is explicitly disabled (allowBackup="false").',
+        heading: '3. Local Preferences & Quick Self-Inclusion',
+        body: 'The Android app stores only local preferences on your device (welcome guide status, light/dark theme choice, and—if you use the "Include me" shortcut—your own name and optional phone number so you can join future draws in one tap). This information never leaves your device unless you actively run a draw, and Android cloud backup is explicitly disabled (allowBackup="false").',
       },
       {
         heading: '4. Third-Party Services & Links',
@@ -60,8 +61,8 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
         body: 'Ao tocar em "Sortear", apenas os nomes e telefones opcionais selecionados são enviados via HTTPS criptografado para nossa API stateless gerar o sorteio e os links criptografados em AES-256-GCM. Nenhum nome, telefone ou resultado é gravado em banco de dados, arquivo, cookie ou log. Tudo é descartado da memória RAM imediatamente após a resposta.',
       },
       {
-        heading: '3. Preferências Locais',
-        body: 'O app Android grava apenas uma flag booleana local (sem dados pessoais) indicando se o guia inicial "Como funciona?" já foi exibido. O backup em nuvem do Android é desativado explicitamente (allowBackup="false").',
+        heading: '3. Preferências Locais e Inclusão Rápida',
+        body: 'O app Android grava apenas preferências locais no próprio aparelho (se o guia inicial já foi exibido, a escolha de tema claro/escuro e — caso você use o atalho "Me incluir" — o seu próprio nome e telefone opcional para entrar em 1 toque nos próximos sorteios). Esses dados ficam somente no seu celular e o backup em nuvem do Android é desativado explicitamente (allowBackup="false").',
       },
       {
         heading: '4. Serviços de Terceiros e Links',
@@ -89,8 +90,8 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
         body: 'Al tocar "Sortear", solo los nombres y teléfonos opcionales elegidos se envían por HTTPS cifrado a nuestra API stateless para realizar el sorteo y generar enlaces cifrados con AES-256-GCM. Ningún nombre, teléfono ni resultado se guarda en bases de datos, archivos, cookies o registros. Todo se descarta de la memoria RAM al instante.',
       },
       {
-        heading: '3. Preferencias Locales',
-        body: 'La app Android guarda únicamente un indicador booleano local (sin datos personales) para saber si la guía inicial ya fue mostrada. El respaldo en la nube de Android está desactivado (allowBackup="false").',
+        heading: '3. Preferencias Locales e Inclusión Rápida',
+        body: 'La app Android guarda únicamente preferencias locales en tu dispositivo (si la guía inicial ya fue mostrada, el tema claro/oscuro y —si usas el acceso rápido "Incluirme"— tu propio nombre y teléfono opcional para sumarte en 1 toque a futuros sorteos). Estos datos nunca salen de tu teléfono salvo al ejecutar un sorteo y el respaldo en la nube de Android está desactivado (allowBackup="false").',
       },
       {
         heading: '4. Servicios de Terceros y Enlaces',
@@ -118,8 +119,8 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
         body: 'Lors du tirage, seuls les noms et numéros facultatifs sélectionnés sont transmis via HTTPS chiffré à notre API stateless afin de générer les liens chiffrés AES-256-GCM. Aucun nom, numéro ni résultat n’est enregistré en base de données, fichier, cookie ou journal serveur.',
       },
       {
-        heading: '3. Préférences Locales',
-        body: 'L’application Android stocke uniquement un booléen local non personnel indiquant si le guide de bienvenue a déjà été affiché. La sauvegarde cloud Android est désactivée (allowBackup="false").',
+        heading: '3. Préférences Locales et Inscription Rapide',
+        body: 'L’application Android stocke uniquement des préférences locales sur votre appareil (affichage du guide de bienvenue, thème clair/sombre et — si vous utilisez le raccourci « M’inclure » — votre propre nom et numéro facultatif pour rejoindre les prochains tirages en un geste). Ces données restent sur votre téléphone et la sauvegarde cloud Android est désactivée (allowBackup="false").',
       },
       {
         heading: '4. Services Tiers et Liens',
@@ -134,98 +135,66 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
   },
 };
 
-export function PrivacyPage() {
+interface PrivacyPageProps {
+  isDark?: boolean;
+  onToggleTheme?: () => void;
+}
+
+export function PrivacyPage({ isDark = false, onToggleTheme }: PrivacyPageProps) {
   const [lang, setLang] = useState<SupportedLang>(() => detectLanguage());
   const content = PRIVACY_TEXTS[lang];
 
   return (
-    <main
-      style={{
-        minHeight: '100vh',
-        background: '#F7F8F5',
-        color: '#1C2B20',
-        padding: '32px 16px 56px',
-        fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
-      }}
-    >
-      <article
-        style={{
-          maxWidth: '720px',
-          margin: '0 auto',
-          background: '#FFFFFF',
-          borderRadius: '20px',
-          padding: '28px 24px',
-          border: '1px solid #DDE5DE',
-          boxShadow: '0 10px 28px rgba(28, 43, 32, 0.06)',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '12px',
-            marginBottom: '20px',
-          }}
-        >
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              background: '#ECFDF5',
-              color: '#065F46',
-              padding: '6px 12px',
-              borderRadius: '999px',
-              fontSize: '13px',
-              fontWeight: 700,
-            }}
-          >
-            <ShieldCheck size={16} aria-hidden="true" />
-            NoPeek · Secret Santa
-          </span>
+    <main className="privacy-page">
+      <header className="privacy-hero">
+        <div className="privacy-hero-inner">
+          <div className="privacy-brand-row">
+            <span className="privacy-brand-name">NoPeek</span>
+            <span className="privacy-brand-pill">
+              <ShieldCheck size={15} aria-hidden="true" />
+              Secret Santa
+            </span>
+          </div>
 
-          <div style={{ display: 'flex', gap: '6px' }}>
-            {(['en', 'pt', 'es', 'fr'] as SupportedLang[]).map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                style={{
-                  border: lang === code ? '1.5px solid #386641' : '1px solid #D8E0D4',
-                  background: lang === code ? '#386641' : '#FFFFFF',
-                  color: lang === code ? '#FFFFFF' : '#386641',
-                  borderRadius: '8px',
-                  padding: '4px 10px',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {code}
-              </button>
-            ))}
+          <div className="privacy-controls">
+            <div className="privacy-lang-group" role="group" aria-label="Language">
+              {(['en', 'pt', 'es', 'fr'] as SupportedLang[]).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  className={`privacy-lang-btn ${lang === code ? 'is-active' : ''}`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+            {onToggleTheme && (
+              <ThemeToggleButton isDark={isDark} onToggle={onToggleTheme} />
+            )}
           </div>
         </div>
+      </header>
 
-        <h1 style={{ fontSize: '24px', color: '#386641', marginBottom: '6px' }}>{content.title}</h1>
-        <p style={{ fontSize: '13px', color: '#5C6F60', marginBottom: '18px' }}>{content.updated}</p>
-        <p style={{ fontSize: '15px', lineHeight: 1.65, marginBottom: '22px' }}>{content.intro}</p>
+      <div className="privacy-sheet-wrap">
+        <article className="privacy-card">
+          <h1 className="privacy-title">{content.title}</h1>
+          <p className="privacy-updated">{content.updated}</p>
+          <p className="privacy-intro">{content.intro}</p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          {content.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 style={{ fontSize: '16px', color: '#1C2B20', marginBottom: '6px' }}>{section.heading}</h2>
-              <p style={{ fontSize: '14.5px', lineHeight: 1.6, color: '#394B3E' }}>{section.body}</p>
-            </section>
-          ))}
-        </div>
+          <div className="privacy-sections">
+            {content.sections.map((section) => (
+              <section key={section.heading} className="privacy-section-item">
+                <h2 className="privacy-section-heading">{section.heading}</h2>
+                <p className="privacy-section-body">{section.body}</p>
+              </section>
+            ))}
+          </div>
 
-        <hr style={{ border: 'none', borderTop: '1px solid #E7ECE4', margin: '24px 0 16px' }} />
-        <p style={{ fontSize: '13px', color: '#5C6F60' }}>{content.contactLabel}</p>
-      </article>
+          <hr className="privacy-divider" />
+          <p className="privacy-contact">{content.contactLabel}</p>
+        </article>
+      </div>
     </main>
   );
 }

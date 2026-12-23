@@ -3,6 +3,7 @@ package br.com.amigosecreto.app.ui.viewmodel
 import br.com.amigosecreto.app.BuildConfig
 import br.com.amigosecreto.app.domain.model.ContactItem
 import br.com.amigosecreto.app.domain.model.MutualExclusion
+import br.com.amigosecreto.app.domain.model.OrganizerProfile
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.model.PreparedDraw
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
@@ -26,6 +27,8 @@ data class DrawUiState(
     val hasContactsPermission: Boolean = false,
     val isLoadingContacts: Boolean = false,
     val contacts: List<ContactItem> = emptyList(),
+    val savedOrganizerProfile: OrganizerProfile? = null,
+    val deviceOwnerProfile: OrganizerProfile? = null,
     val selectedParticipants: List<Participant> = emptyList(),
     val exclusions: List<MutualExclusion> = emptyList(),
     val isDispatching: Boolean = false,
@@ -33,6 +36,30 @@ data class DrawUiState(
     val preparedDraw: PreparedDraw? = null,
     val pendingAutoMarkInviteId: String? = null
 ) {
+    val effectiveOrganizerProfile: OrganizerProfile?
+        get() = savedOrganizerProfile ?: deviceOwnerProfile
+
+    val canQuickIncludeSelf: Boolean
+        get() = savedOrganizerProfile != null || (
+            deviceOwnerProfile != null &&
+                deviceOwnerProfile.name.isNotBlank() &&
+                !deviceOwnerProfile.phone.isNullOrBlank() &&
+                deviceOwnerProfile.isPhoneValid
+            )
+
+    val isSelfAlreadySelected: Boolean
+        get() {
+            val profile = effectiveOrganizerProfile ?: return false
+            val profileKey = PhoneKeyUtils.comparisonKey(profile.phone)
+            return selectedParticipants.any { participant ->
+                if (profileKey != null) {
+                    PhoneKeyUtils.comparisonKey(participant.phone) == profileKey
+                } else {
+                    participant.phone == null && participant.name.equals(profile.name, ignoreCase = true)
+                }
+            }
+        }
+
     val filteredContacts: List<ContactItem>
         get() {
             val query = searchQuery.trim().lowercase()

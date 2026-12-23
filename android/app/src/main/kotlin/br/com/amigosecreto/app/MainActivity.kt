@@ -102,7 +102,8 @@ class MainActivity : ComponentActivity() {
                         val viewModel: DrawViewModel = viewModel(
                             factory = DrawViewModel.provideFactory(
                                 contactsRepository = container.contactsRepository,
-                                drawRepository = container.drawRepository
+                                drawRepository = container.drawRepository,
+                                organizerProfileStore = container.organizerProfileStore
                             )
                         )
 
@@ -123,6 +124,8 @@ class MainActivity : ComponentActivity() {
                                     onPermissionResult = viewModel::onContactsPermissionResult,
                                     onToggleContact = viewModel::toggleContact,
                                     onAddManualParticipant = viewModel::addManualParticipant,
+                                    onQuickIncludeSelf = viewModel::includeSelfQuick,
+                                    onIncludeSelfManually = viewModel::includeSelfManually,
                                     onRenameParticipant = viewModel::renameParticipant,
                                     onRemoveParticipant = viewModel::removeParticipant,
                                     onProceedToExclusions = viewModel::goToExclusionsStep,

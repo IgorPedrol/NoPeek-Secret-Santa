@@ -5,9 +5,11 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import br.com.amigosecreto.app.domain.model.ContactItem
 import br.com.amigosecreto.app.domain.model.MutualExclusion
+import br.com.amigosecreto.app.domain.model.OrganizerProfile
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.repository.ContactsRepository
 import br.com.amigosecreto.app.domain.repository.DrawRepository
+import br.com.amigosecreto.app.domain.repository.OrganizerProfileStore
 import br.com.amigosecreto.app.domain.util.LocalizedMessages
 import br.com.amigosecreto.app.domain.util.PhoneCheckResult
 import br.com.amigosecreto.app.domain.util.PhoneKeyUtils
@@ -20,20 +22,27 @@ import kotlinx.coroutines.launch
 class DrawViewModel(
     private val contactsRepository: ContactsRepository,
     private val drawRepository: DrawRepository,
+    private val organizerProfileStore: OrganizerProfileStore? = null,
     initialCountryCode: String = PhoneKeyUtils.defaultRegionCode()
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(DrawUiState(deviceCountryCode = initialCountryCode))
+    private val _uiState = MutableStateFlow(
+        DrawUiState(
+            deviceCountryCode = initialCountryCode,
+            savedOrganizerProfile = organizerProfileStore?.getSavedProfile()
+        )
+    )
     val uiState: StateFlow<DrawUiState> = _uiState.asStateFlow()
 
     companion object {
         fun provideFactory(
             contactsRepository: ContactsRepository,
-            drawRepository: DrawRepository
+            drawRepository: DrawRepository,
+            organizerProfileStore: OrganizerProfileStore? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return DrawViewModel(contactsRepository, drawRepository) as T
+                return DrawViewModel(contactsRepository, drawRepository, organizerProfileStore) as T
             }
         }
     }
@@ -87,11 +96,13 @@ class DrawViewModel(
     fun loadContacts() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoadingContacts = true, errorMessage = null) }
+            val ownerProfile = runCatching { contactsRepository.loadOwnerProfile() }.getOrNull()
             runCatching { contactsRepository.loadPhoneContacts() }
                 .onSuccess { list ->
                     _uiState.update {
                         it.copy(
                             contacts = list,
+                            deviceOwnerProfile = ownerProfile ?: it.deviceOwnerProfile,
                             isLoadingContacts = false,
                             hasContactsPermission = true
                         )
@@ -100,6 +111,7 @@ class DrawViewModel(
                 .onFailure {
                     _uiState.update {
                         it.copy(
+                            deviceOwnerProfile = ownerProfile ?: it.deviceOwnerProfile,
                             isLoadingContacts = false,
                             errorMessage = LocalizedMessages.contactsReadError()
                         )
@@ -244,6 +256,68 @@ class DrawViewModel(
             )
         }
         return true
+    }
+
+    /**
+     * Inclui o próprio organizador em 1 toque quando já existe um perfil salvo localmente
+     * ou um perfil completo e válido em `ContactsContract.Profile.CONTENT_URI`.
+     * Retorna `false` quando é necessário abrir o diálogo (pré-preenchido) para completar os dados.
+     */
+    fun includeSelfQuick(): Boolean {
+        val current = _uiState.value
+        val profile = current.effectiveOrganizerProfile ?: return false
+        if (!current.canQuickIncludeSelf) return false
+
+        if (current.isSelfAlreadySelected) {
+            persistOrganizerProfile(profile)
+            return true
+        }
+
+        val added = addManualParticipant(profile.name, profile.phone.orEmpty())
+        if (added) {
+            val inserted = _uiState.value.selectedParticipants.lastOrNull()
+            if (inserted != null) {
+                persistOrganizerProfile(
+                    OrganizerProfile(
+                        name = inserted.name,
+                        phone = inserted.phone,
+                        isPhoneValid = true
+                    )
+                )
+            }
+        }
+        return added
+    }
+
+    /**
+     * Inclui o organizador via diálogo e grava nome/telefone apenas localmente no aparelho
+     * para que os próximos sorteios tenham inclusão instantânea em 1 toque.
+     */
+    fun includeSelfManually(name: String, phone: String): Boolean {
+        val added = addManualParticipant(name, phone)
+        if (added) {
+            val inserted = _uiState.value.selectedParticipants.lastOrNull()
+            if (inserted != null) {
+                persistOrganizerProfile(
+                    OrganizerProfile(
+                        name = inserted.name,
+                        phone = inserted.phone,
+                        isPhoneValid = true
+                    )
+                )
+            }
+        }
+        return added
+    }
+
+    private fun persistOrganizerProfile(profile: OrganizerProfile) {
+        val normalized = profile.copy(
+            name = profile.name.trim(),
+            phone = profile.phone?.trim()?.takeIf { it.isNotBlank() },
+            isPhoneValid = true
+        )
+        organizerProfileStore?.saveProfile(normalized)
+        _uiState.update { it.copy(savedOrganizerProfile = normalized) }
     }
 
     fun removeParticipant(participant: Participant) {

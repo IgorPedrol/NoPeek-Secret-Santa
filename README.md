@@ -35,10 +35,10 @@ App Android Nativo · API REST Stateless · Página Web Natalina de Revelação
 
 A maioria dos aplicativos e sites de Amigo Secreto exige cadastro com e-mail/senha, cria salas com PIN ou armazena nomes e telefones de toda a família em bancos de dados permanentes. O **NoPeek - Secret Santa** resolve isso com engenharia **Privacy by Design**:
 
-- **Zero Banco de Dados (100% Stateless):** toda a operação ocorre exclusivamente em memória RAM. Assim que o sorteio gera os tokens criptografados, todos os nomes, telefones e pares são descartados imediatamente do servidor e do app.
+- **Zero Banco de Dados (100% Stateless):** toda a operação ocorre exclusivamente em memória RAM. Assim que o sorteio gera os tokens criptografados, todos os nomes, telefones e pares são descartados imediatamente do servidor — no app Android, apenas o atalho opcional `+ Me incluir` guarda o nome/telefone do próprio organizador **estritamente no aparelho** (`allowBackup="false"`).
 - **Links Curtos Criptografados (AES-256-GCM + Base62 v3):** o próprio link individual carrega o resultado autenticado e inviolável com data de expiração embutida — codificado apenas com caracteres alfanuméricos (`0-9A-Za-z`) para nunca quebrar a formatação de links no WhatsApp do iOS ou Android.
 - **Sorteio Matemático com Exclusões Mútuas (`A ⇄ B`):** combina o **Algoritmo de Sattolo (*O(n)*)** (ciclo único fechado onde ninguém tira a si mesmo) com **Backtracking Aleatorizado + heurística MRV** quando há restrições entre pares, detectando instantaneamente combinações sem solução (`HTTP 422`).
-- **Fila Relâmpago no WhatsApp (Custo R$ 0 de API):** o organizador envia cada convite em segundos pelo próprio WhatsApp ou WhatsApp Business; ao retornar ao app (`ON_RESUME`), o progresso avança sozinho para o próximo participante — suportando inclusive convidados **sem número de telefone** e cópia rápida para outros mensageiros.
+- **Fila Relâmpago no WhatsApp (Custo R$ 0 de API):** o organizador envia cada convite em segundos pelo próprio WhatsApp ou WhatsApp Business; ao retornar ao app (`ON_RESUME`), o progresso avança sozinho para o próximo participante — suportando inclusive convidados **sem número de telefone**, **inclusão rápida em 1 toque (`+ Me incluir`)** via `ContactsContract.Profile.CONTENT_URI` e cópia rápida para outros mensageiros.
 - **Pronto para Escala Global:** normalização internacional de telefones de qualquer país com **Google `libphonenumber`** (incluindo suporte automático a celulares brasileiros legados de 8 dígitos do WhatsApp e sugestão de DDD local) + ajuste automático de idioma (**Português, Espanhol, Inglês e Francês**) e moeda local.
 
 ---
@@ -105,7 +105,7 @@ Design construído em **Jetpack Compose + Material 3** com tipografia **Plus Jak
   </tr>
   <tr>
     <td align="center"><sub>Onboarding em tela cheia no 1º uso e acessível pelo botão <code>?</code></sub></td>
-    <td align="center"><sub>Filtro em abas, auto-inclusão rápida, busca em foco e cards Tailwind Emerald</sub></td>
+    <td align="center"><sub>Filtro em abas, inclusão em 1 toque (<code>ContactsContract.Profile</code>), busca em foco e cards Emerald</sub></td>
     <td align="center"><sub>Revisão, edição de nome de exibição e suporte a participantes sem número</sub></td>
   </tr>
 </table>
@@ -134,7 +134,7 @@ Design construído em **Jetpack Compose + Material 3** com tipografia **Plus Jak
 
 ## 🎄 Telas da Página Web & Política de Privacidade
 
-Experiência mobile-first em **React 19 + TypeScript + Vite** com ilustrações vetoriais natalinas (6 estilos de meias sorteadas no token), acessibilidade WCAG 2.2, detecção automática de idioma e rota pública de conformidade para a Google Play Store:
+Experiência mobile-first em **React 19 + TypeScript + Vite** alinhada à paleta **Tailwind Emerald (`#065F46` → `#043F2E`)** e tipografia **Plus Jakarta Sans** do app Android, com meia natalina de **Presente Espiando (*"NoPeek!"*)** (6 estilos sorteados no token), alternância **Light Clean / Dark 1** via botão animado **Sol/Lua** (100% em memória, zero `localStorage` e zero cookies), acessibilidade WCAG 2.2 e rota pública `/privacy` para a Google Play Store:
 
 <div align="center">
 <table>
@@ -155,9 +155,9 @@ Experiência mobile-first em **React 19 + TypeScript + Vite** com ilustrações 
     </td>
   </tr>
   <tr>
-    <td align="center"><sub>Aviso anti-spoiler, neve acumulada no card e feedback de <i>cold start</i></sub></td>
+    <td align="center"><sub>Paleta Emerald, meia com Presente Espiando, botão Sol/Lua e aviso anti-spoiler</sub></td>
     <td align="center"><sub>Cache apenas em memória da aba para esconder/mostrar sem nova requisição</sub></td>
-    <td align="center"><sub>Transparência <i>Data Safety</i> disponível em <b>EN / PT / ES / FR</b></sub></td>
+    <td align="center"><sub>Cabeçalho Emerald + Light/Dark e transparência <i>Data Safety</i> em <b>EN / PT / ES / FR</b></sub></td>
   </tr>
 </table>
 </div>
@@ -182,7 +182,7 @@ NoPeek-Secret-Santa/
 
 ## 🔐 Destaques de Arquitetura, Segurança e Performance
 
-- **Privacidade by Design:** `Cache-Control: no-store` na revelação, telefones mascarados (`****0001`), `android:allowBackup="false"`, HTTPS estrito (`cleartextTrafficPermitted="false"`) e limpeza imediata da lista da memória após gerar a fila.
+- **Privacidade by Design:** `Cache-Control: no-store` na revelação, zero `localStorage`/cookies na web (inclusive no tema Claro/Escuro), telefones mascarados (`****0001`), `android:allowBackup="false"`, HTTPS estrito (`cleartextTrafficPermitted="false"`) e limpeza imediata da lista da memória após gerar a fila.
 - **Criptografia Autenticada Compacta (AES-256-GCM + AAD + Base62):**
   - Empacotamento binário v3 em **Base62 estritamente alfanumérico**, reduzindo a URL em ~45% e garantindo links 100% clicáveis em qualquer mensageiro;
   - Prefixo autenticado via **AAD (Additional Authenticated Data)** carregando a versão do protocolo e o estilo da meia de Natal;

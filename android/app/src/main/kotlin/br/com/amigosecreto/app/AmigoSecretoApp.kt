@@ -3,10 +3,12 @@ package br.com.amigosecreto.app
 import android.app.Application
 import android.content.Context
 import br.com.amigosecreto.app.data.contacts.AndroidContactsRepository
+import br.com.amigosecreto.app.data.profile.SharedPreferencesOrganizerProfileStore
 import br.com.amigosecreto.app.data.remote.RemoteDrawRepository
 import br.com.amigosecreto.app.data.remote.SecretSantaApi
 import br.com.amigosecreto.app.domain.repository.ContactsRepository
 import br.com.amigosecreto.app.domain.repository.DrawRepository
+import br.com.amigosecreto.app.domain.repository.OrganizerProfileStore
 import com.google.gson.Gson
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
@@ -36,6 +38,7 @@ class AppContainer(context: Context) {
     private val api: SecretSantaApi = retrofit.create(SecretSantaApi::class.java)
 
     val contactsRepository: ContactsRepository = AndroidContactsRepository(context.contentResolver)
+    val organizerProfileStore: OrganizerProfileStore = SharedPreferencesOrganizerProfileStore(context)
     val drawRepository: DrawRepository = RemoteDrawRepository(api, gson)
 }
 
