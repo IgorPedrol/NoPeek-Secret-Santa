@@ -5,7 +5,9 @@ import { GiftBoxCard } from './components/GiftBoxCard';
 import { PrivacyPage } from './components/PrivacyPage';
 import { RevealedCard } from './components/RevealedCard';
 import { Snowfall } from './components/Snowfall';
+import { ThemeToggleButton } from './components/ThemeToggleButton';
 import { useReveal } from './hooks/useReveal';
+import { useThemeMode } from './hooks/useThemeMode';
 import { messages } from './i18n/messages';
 
 function extractTokenFromLocation(): string | null {
@@ -33,8 +35,10 @@ function isPrivacyRoute(): boolean {
 }
 
 export function App() {
+  const { isDark, toggleTheme } = useThemeMode();
+
   if (isPrivacyRoute()) {
-    return <PrivacyPage />;
+    return <PrivacyPage isDark={isDark} onToggleTheme={toggleTheme} />;
   }
 
   const token = extractTokenFromLocation();
@@ -45,6 +49,12 @@ export function App() {
     <main className="page">
       <FestiveDecorations />
       <Snowfall />
+
+      <ThemeToggleButton
+        isDark={isDark}
+        onToggle={toggleTheme}
+        className="theme-toggle-floating"
+      />
 
       <div className="content-shell">
         {state.status === 'closed' && (
@@ -85,10 +95,7 @@ export function App() {
         <footer className="footer">
           <span>
             {messages.footer}{' '}
-            <a
-              href="/privacy"
-              style={{ color: 'inherit', textDecoration: 'underline', opacity: 0.85 }}
-            >
+            <a href="/privacy" className="footer-link">
               {messages.privacyLinkLabel}
             </a>
           </span>
