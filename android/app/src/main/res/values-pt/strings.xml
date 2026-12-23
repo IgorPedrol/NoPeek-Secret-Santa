@@ -112,9 +112,12 @@
     <string name="queue_no_phone_saved">Sem número cadastrado</string>
     <string name="queue_no_phone_short">Sem número</string>
     <string name="queue_helper_with_phone">Ao tocar abaixo, o WhatsApp abre pronto com o link secreto. Envie e volte para avançar automaticamente.</string>
-    <string name="queue_helper_no_phone">Sem número salvo: escolha no WhatsApp o contato ou amigo em comum para repassar o link de %1$s.</string>
+    <string name="queue_helper_no_phone">Sem número salvo: escolha o app (Instagram, Telegram, WhatsApp…) ou copie o convite para enviar a %1$s.</string>
     <string name="queue_cta_send_to">Enviar para %1$s</string>
     <string name="queue_cta_share_for">Compartilhar link de %1$s</string>
+    <string name="queue_other_apps_btn">Outros apps</string>
+    <string name="queue_copy_short_btn">Copiar</string>
+    <string name="queue_copy_invite_btn">Copiar convite</string>
     <string name="queue_all_sent_title">Todos os convites enviados!</string>
     <string name="queue_all_sent_desc">Os %1$d participantes já receberam seus links secretos.</string>
     <string name="queue_status_sent">Enviado</string>

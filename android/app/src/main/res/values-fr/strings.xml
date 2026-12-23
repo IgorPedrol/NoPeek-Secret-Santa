@@ -112,9 +112,12 @@
     <string name="queue_no_phone_saved">Aucun numéro enregistré</string>
     <string name="queue_no_phone_short">Sans numéro</string>
     <string name="queue_helper_with_phone">Appuie ci-dessous pour ouvrir WhatsApp avec le lien secret prêt. Envoie et reviens pour passer au suivant.</string>
-    <string name="queue_helper_no_phone">Sans numéro : choisis un contact ou un ami commun sur WhatsApp pour transmettre le lien de %1$s.</string>
+    <string name="queue_helper_no_phone">Sans numéro : choisis une application (Instagram, Telegram, WhatsApp…) ou copie l\'invitation pour l\'envoyer à %1$s.</string>
     <string name="queue_cta_send_to">Envoyer à %1$s</string>
     <string name="queue_cta_share_for">Partager le lien de %1$s</string>
+    <string name="queue_other_apps_btn">Autres apps</string>
+    <string name="queue_copy_short_btn">Copier</string>
+    <string name="queue_copy_invite_btn">Copier l\'invitation</string>
     <string name="queue_all_sent_title">Toutes les invitations sont envoyées !</string>
     <string name="queue_all_sent_desc">Les %1$d participants ont reçu leurs liens secrets.</string>
     <string name="queue_status_sent">Envoyé</string>

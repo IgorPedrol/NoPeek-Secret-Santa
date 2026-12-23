@@ -8,6 +8,7 @@ import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,8 +34,10 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -217,6 +220,15 @@ fun DrawDeliveryQueueScreen(
                         onSendClick = {
                             onOpenWhatsApp(nextInvite.id)
                             openWhatsAppChat(context, nextInvite)
+                        },
+                        onShareOtherAppsClick = {
+                            onOpenWhatsApp(nextInvite.id)
+                            openSystemShareSheet(context, nextInvite)
+                        },
+                        onCopyClick = {
+                            copyInviteToClipboard(context, nextInvite)
+                            val msg = context.getString(R.string.queue_copied_snackbar, nextInvite.participantName)
+                            scope.launch { snackbarHostState.showSnackbar(msg) }
                         }
                     )
                 } else {
@@ -291,7 +303,9 @@ fun DrawDeliveryQueueScreen(
 private fun NextInviteFocusCard(
     invite: PreparedInvite,
     stepLabel: String,
-    onSendClick: () -> Unit
+    onSendClick: () -> Unit,
+    onShareOtherAppsClick: () -> Unit,
+    onCopyClick: () -> Unit
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -362,6 +376,72 @@ private fun NextInviteFocusCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+            }
+
+            Spacer(Modifier.height(10.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (invite.phoneE164 != null) {
+                    OutlinedButton(
+                        onClick = onShareOtherAppsClick,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.secondary
+                        ),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(42.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = stringResource(R.string.queue_other_apps_btn),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                OutlinedButton(
+                    onClick = onCopyClick,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = MaterialTheme.colorScheme.secondary
+                    ),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(42.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.ContentCopy,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(
+                            if (invite.phoneE164 != null) R.string.queue_copy_short_btn
+                            else R.string.queue_copy_invite_btn
+                        ),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
@@ -468,33 +548,23 @@ private fun copyInviteToClipboard(context: Context, invite: PreparedInvite) {
 }
 
 private fun openWhatsAppChat(context: Context, invite: PreparedInvite) {
-    val encodedMessage = Uri.encode(invite.whatsAppMessage)
-
     if (!invite.phoneE164.isNullOrBlank()) {
+        val encodedMessage = Uri.encode(invite.whatsAppMessage)
         val whatsAppUri = Uri.parse("https://api.whatsapp.com/send?phone=${invite.phoneE164}&text=$encodedMessage")
         try {
             context.startActivity(Intent(Intent.ACTION_VIEW, whatsAppUri))
             return
         } catch (_: Exception) {
-            // Fallback abaixo
-        }
-    } else {
-        // Sem número cadastrado: tenta WhatsApp padrão e depois WhatsApp Business
-        for (pkg in listOf("com.whatsapp", "com.whatsapp.w4b")) {
-            val whatsAppShare = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                setPackage(pkg)
-                putExtra(Intent.EXTRA_TEXT, invite.whatsAppMessage)
-            }
-            try {
-                context.startActivity(whatsAppShare)
-                return
-            } catch (_: Exception) {
-                // Tenta próximo pacote
-            }
+            // Fallback para o Share Sheet nativo abaixo
         }
     }
 
+    // Sem número salvo (ou sem WhatsApp instalado): abre direto o Share Sheet nativo
+    // permitindo Instagram, Telegram, WhatsApp, SMS, E-mail ou Copiar.
+    openSystemShareSheet(context, invite)
+}
+
+private fun openSystemShareSheet(context: Context, invite: PreparedInvite) {
     val shareIntent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, invite.whatsAppMessage)
