@@ -1,0 +1,10 @@
+name = "nopeek-render-keep-alive"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+[triggers]
+# Executa a cada 12 minutos para manter a API no Render acordada (timeout do free tier: 15 min)
+crons = ["*/12 * * * *"]
+
+[vars]
+HEALTH_URL = "https://amigo-secreto-api-crno.onrender.com/api/v1/health"

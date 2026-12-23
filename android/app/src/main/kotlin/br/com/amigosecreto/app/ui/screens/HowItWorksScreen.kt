@@ -247,7 +247,7 @@ fun HowItWorksScreen(
                     onClick = {
                         runCatching {
                             context.startActivity(
-                                Intent(Intent.ACTION_VIEW, Uri.parse("https://nopeek-santa.vercel.app/privacy"))
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://nopeeksanta.app/privacy"))
                             )
                         }
                     }

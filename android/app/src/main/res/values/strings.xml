@@ -112,9 +112,12 @@
     <string name="queue_no_phone_saved">No phone number saved</string>
     <string name="queue_no_phone_short">No number</string>
     <string name="queue_helper_with_phone">Tap below to open WhatsApp ready with the secret link. Send and return to advance automatically.</string>
-    <string name="queue_helper_no_phone">No phone saved: pick a contact or mutual friend on WhatsApp to forward %1$s\'s link.</string>
+    <string name="queue_helper_no_phone">No phone saved: pick any app (Instagram, Telegram, WhatsApp…) or copy the invite to send to %1$s.</string>
     <string name="queue_cta_send_to">Send to %1$s</string>
     <string name="queue_cta_share_for">Share %1$s\'s link</string>
+    <string name="queue_other_apps_btn">Other apps</string>
+    <string name="queue_copy_short_btn">Copy</string>
+    <string name="queue_copy_invite_btn">Copy invite</string>
     <string name="queue_all_sent_title">All invites sent!</string>
     <string name="queue_all_sent_desc">All %1$d participants have received their secret links.</string>
     <string name="queue_status_sent">Sent</string>
