@@ -49,17 +49,6 @@ class GlobalExceptionHandler {
             title = "Convite expirado"
         }
 
-    @ExceptionHandler(EnvioWhatsAppException::class)
-    fun handleEnvioWhatsApp(ex: EnvioWhatsAppException): ProblemDetail {
-        logger.error("Falha na comunicação com o provedor de WhatsApp: {}", ex.message)
-        return ProblemDetail.forStatusAndDetail(
-            HttpStatus.BAD_GATEWAY,
-            "Não foi possível enviar as mensagens pelo WhatsApp no momento."
-        ).apply {
-            title = "Falha no envio via WhatsApp"
-        }
-    }
-
     @ExceptionHandler(Exception::class)
     fun handleUnexpected(ex: Exception): ProblemDetail {
         logger.error("Erro inesperado ao processar requisição: {}", ex.javaClass.simpleName)

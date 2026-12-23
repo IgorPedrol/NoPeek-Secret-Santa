@@ -5,10 +5,8 @@ services:
     rootDir: backend
     dockerfilePath: ./Dockerfile
     plan: free
-    healthCheckPath: /actuator/health
+    healthCheckPath: /api/v1/health
     envVars:
-      - key: WHATSAPP_PROVIDER
-        value: console
       - key: REVEAL_SECRET_KEY
         sync: false
       - key: REVEAL_BASE_URL

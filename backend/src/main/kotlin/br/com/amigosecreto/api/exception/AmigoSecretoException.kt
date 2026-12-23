@@ -1,7 +1,7 @@
 package br.com.amigosecreto.api.exception
 
 /**
- * Hierarquia selada de exceções de domínio do Amigo Secreto.
+ * Hierarquia selada de exceções de domínio do NoPeek - Secret Santa.
  * Permite tratamento exaustivo e mapeamento seguro para HTTP sem vazar dados sensíveis.
  */
 sealed class AmigoSecretoException(
@@ -19,8 +19,3 @@ class TokenInvalidoException(
 class TokenExpiradoException(
     message: String = "Este convite de amigo secreto expirou."
 ) : AmigoSecretoException(message)
-
-class EnvioWhatsAppException(
-    message: String,
-    cause: Throwable? = null
-) : AmigoSecretoException(message, cause)

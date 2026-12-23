@@ -33,11 +33,3 @@ amigo-secreto:
     rate-limit-preparar-por-minuto: ${RATE_LIMIT_PREPARAR_PER_MIN:10}
     rate-limit-revelar-por-minuto: ${RATE_LIMIT_REVELAR_PER_MIN:30}
     rate-limit-padrao-por-minuto: ${RATE_LIMIT_DEFAULT_PER_MIN:20}
-  whatsapp:
-    provider: ${WHATSAPP_PROVIDER:console}
-    delay-min-ms: ${WHATSAPP_DELAY_MIN_MS:1500}
-    delay-max-ms: ${WHATSAPP_DELAY_MAX_MS:3000}
-    evolution:
-      base-url: ${EVOLUTION_API_BASE_URL:http://localhost:8081}
-      api-key: ${EVOLUTION_API_KEY:}
-      instance: ${EVOLUTION_API_INSTANCE:amigo-secreto}

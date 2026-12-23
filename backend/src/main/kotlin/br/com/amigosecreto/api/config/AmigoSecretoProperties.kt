@@ -11,7 +11,6 @@ import org.springframework.validation.annotation.Validated
 data class AmigoSecretoProperties(
     val reveal: RevealProperties = RevealProperties(),
     val sorteio: SorteioProperties = SorteioProperties(),
-    val whatsapp: WhatsAppProperties = WhatsAppProperties(),
     val cors: CorsProperties = CorsProperties(),
     val security: SecurityProperties = SecurityProperties()
 ) {
@@ -29,6 +28,7 @@ data class AmigoSecretoProperties(
     data class CorsProperties(
         val allowedOrigins: List<String> = listOf("http://localhost:5173")
     )
+
     data class RevealProperties(
         @field:NotBlank
         val secretKey: String = "",
@@ -44,20 +44,5 @@ data class AmigoSecretoProperties(
         val minParticipantes: Int = 3,
         @field:Max(500)
         val maxParticipantes: Int = 100
-    )
-
-    data class WhatsAppProperties(
-        val provider: String = "console",
-        @field:Min(0)
-        val delayMinMs: Long = 1500,
-        @field:Min(0)
-        val delayMaxMs: Long = 3000,
-        val evolution: EvolutionProperties = EvolutionProperties()
-    )
-
-    data class EvolutionProperties(
-        val baseUrl: String = "http://localhost:8081",
-        val apiKey: String = "",
-        val instance: String = "amigo-secreto"
     )
 }

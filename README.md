@@ -180,7 +180,6 @@ NoPeek-Secret-Santa/
 │   ├── play-store/       # Assets oficiais da Google Play Store (ícone 512x512 e Feature Graphic 1024x500)
 │   └── screenshots/      # Capturas de tela e demonstrações animadas do ecossistema
 ├── render.yaml           # Blueprint de infraestrutura do back-end Docker no Render
-├── docker-compose.yml    # Ambiente opcional da Evolution API v2 para testes locais de disparo automático
 └── .env.example          # Modelo de variáveis de ambiente para desenvolvimento local
 ```
 
@@ -193,7 +192,7 @@ NoPeek-Secret-Santa/
   - Empacotamento binário v3 em **Base62 estritamente alfanumérico**, reduzindo a URL em ~45% e garantindo links 100% clicáveis em qualquer mensageiro;
   - Prefixo autenticado via **AAD (Additional Authenticated Data)** carregando a versão do protocolo e o estilo da meia de Natal;
   - Validação criptográfica contra adulteração (`400 Bad Request`) e expiração automática (`410 Gone`).
-- **Hardening contra Abuso na API:** *Rate Limiting* em memória por IP (janela deslizante retornando `429 Too Many Requests` + `Retry-After`), limite máximo de *payload* de `64 KB` (`413 Content Too Large`), erros padronizados em **RFC 7807 (`ProblemDetail`)** sem vazamento de dados pessoais e isolamento condicional do endpoint de disparo automático (`WHATSAPP_PROVIDER=evolution`).
+- **Hardening contra Abuso na API:** *Rate Limiting* em memória por IP (janela deslizante retornando `429 Too Many Requests` + `Retry-After`), limite máximo de *payload* de `64 KB` (`413 Content Too Large`) e erros padronizados em **RFC 7807 (`ProblemDetail`)** sem vazamento de dados pessoais.
 - **Eliminação de Cold Start & Edge Global:** front-end servido na borda global da **Cloudflare** em `nopeeksanta.app` + **Cloudflare Worker Cron Trigger** (`*/12 * * * *`) mantendo a API no Render sempre aquecida (`GET /api/v1/health`), somados ao container JRE 21 Alpine otimizado (`-XX:+UseSerialGC`, `-XX:+TieredCompilation`, `-XX:TieredStopAtLevel=1`, `lazy-initialization`) e ao *warm-up* silencioso ao abrir o app Android.
 
 ---
@@ -210,6 +209,6 @@ NoPeek-Secret-Santa/
 
 ## 🧪 Testes Automatizados
 
-- **Back-end:** `cd backend && ./gradlew test` (sorteio com 10.000 iterações, exclusões mútuas e detecção de casos impossíveis, criptografia Base62 v3 + AAD, expiração, normalização internacional E.164 + celulares BR legados de 8 dígitos, *rate limiting* por IP e cliente HTTP mockado).
+- **Back-end:** `cd backend && ./gradlew test` (sorteio com 10.000 iterações, exclusões mútuas e detecção de casos impossíveis, criptografia Base62 v3 + AAD, expiração, normalização internacional E.164 + celulares BR legados de 8 dígitos, mensagens nos 4 idiomas e *rate limiting* por IP).
 - **Front-end:** `cd frontend && npm run build` (validação TypeScript estrita + bundle de produção para Cloudflare Workers Static Assets).
 - **Android:** suíte `DrawViewModelTest` executável via Gradle (`testDebugUnitTest`) ou diretamente no Android Studio (incluindo testes de inclusão rápida via `ContactsContract.Profile` e persistência local do perfil do organizador).
