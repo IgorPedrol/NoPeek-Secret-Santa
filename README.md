@@ -170,7 +170,8 @@ Experiência mobile-first em **React 19 + TypeScript + Vite** alinhada à paleta
 NoPeek-Secret-Santa/
 ├── android/              # App nativo Android (Kotlin + Jetpack Compose + Material 3, MVVM + Clean Architecture)
 ├── backend/              # API REST stateless (Kotlin 2.4 + Spring Boot 4 / JVM 21, Arquitetura em Camadas)
-├── frontend/             # Página natalina de revelação + /privacy (React 19 + TypeScript + Vite)
+├── frontend/             # Página natalina de revelação + /privacy (React 19 + TypeScript + Vite · Cloudflare Pages)
+├── cloudflare/           # Cloudflare Worker (Cron Trigger a cada 12 min em /api/v1/health para evitar cold start)
 ├── docs/
 │   ├── play-store/       # Assets oficiais da Google Play Store (ícone 512x512 e Feature Graphic 1024x500)
 │   └── screenshots/      # Capturas de tela e demonstrações animadas do ecossistema
