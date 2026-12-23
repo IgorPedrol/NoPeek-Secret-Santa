@@ -49,7 +49,9 @@ backend/HELP.md
 
 frontend/node_modules/
 frontend/dist/
-frontend/.vercel/
+frontend/.wrangler/
+cloudflare/**/.wrangler/
+.dev.vars*
 *.tsbuildinfo
 
 android/build/

@@ -8,8 +8,9 @@ dist/
 .env.*
 !.env.example
 
-# Vercel CLI local
-.vercel/
+# Cloudflare Wrangler local
+.wrangler/
+.dev.vars*
 
 # Logs e editor
 *.log
