@@ -9,6 +9,12 @@ data class ContactItem(
     val phoneNotice: String? = null
 )
 
+data class OrganizerProfile(
+    val name: String,
+    val phone: String? = null,
+    val isPhoneValid: Boolean = true
+)
+
 data class Participant(
     val name: String,
     val phone: String? = null

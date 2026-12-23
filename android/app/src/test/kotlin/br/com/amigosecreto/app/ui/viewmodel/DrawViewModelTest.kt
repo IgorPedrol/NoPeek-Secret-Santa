@@ -1,11 +1,13 @@
 package br.com.amigosecreto.app.ui.viewmodel
 
 import br.com.amigosecreto.app.domain.model.ContactItem
+import br.com.amigosecreto.app.domain.model.OrganizerProfile
 import br.com.amigosecreto.app.domain.model.Participant
 import br.com.amigosecreto.app.domain.model.PreparedDraw
 import br.com.amigosecreto.app.domain.model.PreparedInvite
 import br.com.amigosecreto.app.domain.repository.ContactsRepository
 import br.com.amigosecreto.app.domain.repository.DrawRepository
+import br.com.amigosecreto.app.domain.repository.OrganizerProfileStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -181,12 +183,68 @@ class DrawViewModelTest {
         assertEquals("19", state.mostCommonDdd)
     }
 
+    @Test
+    fun `deve incluir o proprio organizador em 1 toque via ContactsContract Profile e salvar localmente`() = runTest {
+        val store = FakeOrganizerProfileStore()
+        val ownerProfile = OrganizerProfile(name = "Igor", phone = "+5515998267030", isPhoneValid = true)
+        val viewModel = criarViewModel(ownerProfile = ownerProfile, profileStore = store)
+
+        viewModel.loadContacts()
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.canQuickIncludeSelf)
+        assertTrue(viewModel.includeSelfQuick())
+        assertEquals(1, viewModel.uiState.value.selectedParticipants.size)
+        assertEquals("Igor", viewModel.uiState.value.selectedParticipants.single().name)
+        assertEquals("+5515998267030", viewModel.uiState.value.selectedParticipants.single().phone)
+        assertEquals(ownerProfile, store.getSavedProfile())
+        assertTrue(viewModel.uiState.value.isSelfAlreadySelected)
+    }
+
+    @Test
+    fun `deve reutilizar perfil salvo localmente em 1 toque no proximo sorteio`() = runTest {
+        val store = FakeOrganizerProfileStore(
+            OrganizerProfile(name = "Igor", phone = "+5515998267030", isPhoneValid = true)
+        )
+        val viewModel = criarViewModel(profileStore = store)
+
+        assertTrue(viewModel.uiState.value.canQuickIncludeSelf)
+        assertTrue(viewModel.includeSelfQuick())
+        assertEquals(1, viewModel.uiState.value.selectedParticipants.size)
+
+        viewModel.startNewDraw()
+        assertTrue(viewModel.uiState.value.selectedParticipants.isEmpty())
+        assertTrue(viewModel.uiState.value.canQuickIncludeSelf)
+        assertTrue(viewModel.includeSelfQuick())
+        assertEquals("Igor", viewModel.uiState.value.selectedParticipants.single().name)
+    }
+
+    @Test
+    fun `deve abrir dialogo quando perfil do aparelho nao tem telefone valido e salvar apos confirmar`() = runTest {
+        val store = FakeOrganizerProfileStore()
+        val partialProfile = OrganizerProfile(name = "Igor", phone = null, isPhoneValid = false)
+        val viewModel = criarViewModel(ownerProfile = partialProfile, profileStore = store)
+
+        viewModel.loadContacts()
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.canQuickIncludeSelf)
+        assertFalse(viewModel.includeSelfQuick())
+
+        assertTrue(viewModel.includeSelfManually("Igor", "(15) 99826-7030"))
+        assertEquals("+5515998267030", store.getSavedProfile()?.phone)
+        assertTrue(viewModel.uiState.value.canQuickIncludeSelf)
+    }
+
     private fun criarViewModel(
         contacts: List<ContactItem> = emptyList(),
+        ownerProfile: OrganizerProfile? = null,
+        profileStore: OrganizerProfileStore? = null,
         prepareResult: Result<PreparedDraw> = Result.success(PreparedDraw("Natal", emptyList()))
     ): DrawViewModel {
         val fakeContacts = object : ContactsRepository {
             override suspend fun loadPhoneContacts(): List<ContactItem> = contacts
+            override suspend fun loadOwnerProfile(): OrganizerProfile? = ownerProfile
         }
         val fakeDraw = object : DrawRepository {
             override suspend fun prepareDraw(
@@ -198,6 +256,23 @@ class DrawViewModelTest {
                 exclusions: List<Pair<Int, Int>>
             ): Result<PreparedDraw> = prepareResult
         }
-        return DrawViewModel(fakeContacts, fakeDraw, initialCountryCode = "BR")
+        return DrawViewModel(
+            contactsRepository = fakeContacts,
+            drawRepository = fakeDraw,
+            organizerProfileStore = profileStore,
+            initialCountryCode = "BR"
+        )
+    }
+
+    private class FakeOrganizerProfileStore(
+        private var saved: OrganizerProfile? = null
+    ) : OrganizerProfileStore {
+        override fun getSavedProfile(): OrganizerProfile? = saved
+        override fun saveProfile(profile: OrganizerProfile) {
+            saved = profile
+        }
+        override fun clearProfile() {
+            saved = null
+        }
     }
 }

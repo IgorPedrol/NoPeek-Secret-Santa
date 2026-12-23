@@ -117,6 +117,8 @@ fun DrawSetupScreen(
     onPermissionResult: (Boolean) -> Unit,
     onToggleContact: (ContactItem) -> Unit,
     onAddManualParticipant: (String, String) -> Boolean,
+    onQuickIncludeSelf: () -> Boolean,
+    onIncludeSelfManually: (String, String) -> Boolean,
     onRenameParticipant: (Participant, String) -> Boolean,
     onRemoveParticipant: (Participant) -> Unit,
     onProceedToExclusions: () -> Unit,
@@ -291,10 +293,33 @@ fun DrawSetupScreen(
                     }
 
                     // Visual tracejado do Design 4 com texto do Design 2 ("Você participa do sorteio?")
-                    AnimatedVisibility(visible = !includeSelfDismissed && activeTab == 0 && !isImeVisible) {
+                    AnimatedVisibility(
+                        visible = !includeSelfDismissed &&
+                            !uiState.isSelfAlreadySelected &&
+                            activeTab == 0 &&
+                            !isImeVisible
+                    ) {
                         Column {
+                            val quickProfile = if (uiState.canQuickIncludeSelf) {
+                                uiState.effectiveOrganizerProfile
+                            } else {
+                                null
+                            }
                             DashedSelfIncludeCard(
-                                onIncludeSelf = { showIncludeSelfDialog = true },
+                                quickProfileSummary = quickProfile?.let { profile ->
+                                    if (!profile.phone.isNullOrBlank()) {
+                                        "${profile.name} • ${profile.phone}"
+                                    } else {
+                                        profile.name
+                                    }
+                                },
+                                onIncludeSelf = {
+                                    if (onQuickIncludeSelf()) {
+                                        includeSelfDismissed = true
+                                    } else {
+                                        showIncludeSelfDialog = true
+                                    }
+                                },
                                 onDismiss = { includeSelfDismissed = true }
                             )
                             Spacer(Modifier.height(10.dp))
@@ -500,11 +525,14 @@ fun DrawSetupScreen(
     }
 
     if (showIncludeSelfDialog) {
+        val suggestedSelf = uiState.effectiveOrganizerProfile
         ManualParticipantDialog(
+            initialName = suggestedSelf?.name.orEmpty(),
+            initialPhone = suggestedSelf?.phone.orEmpty(),
             customTitle = stringResource(R.string.setup_dialog_self_title),
             onDismiss = { showIncludeSelfDialog = false },
             onConfirm = { name, phone ->
-                val added = onAddManualParticipant(name, phone)
+                val added = onIncludeSelfManually(name, phone)
                 if (added) includeSelfDismissed = true
                 added
             }
@@ -623,6 +651,7 @@ private fun SegmentedContactsTabs(
 
 @Composable
 private fun DashedSelfIncludeCard(
+    quickProfileSummary: String? = null,
     onIncludeSelf: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -647,13 +676,25 @@ private fun DashedSelfIncludeCard(
             .padding(start = 12.dp, end = 6.dp, top = 7.dp, bottom = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = stringResource(R.string.setup_include_self_title),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.setup_include_self_title),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (!quickProfileSummary.isNullOrBlank()) {
+                Text(
+                    text = quickProfileSummary,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
         Spacer(Modifier.width(8.dp))
         Button(
             onClick = onIncludeSelf,
