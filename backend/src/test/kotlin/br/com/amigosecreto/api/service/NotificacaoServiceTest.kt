@@ -86,4 +86,38 @@ class NotificacaoServiceTest {
         val fr = service.prepararSorteio("Père Noël Secret", "20 €", participantes, idioma = "fr")
         assertTrue(fr.convites.first().mensagemWhatsApp.contains("Budget suggéré : 20 €"))
     }
+
+    @Test
+    fun `deve usar links curtos do Cloudflare KV quando ShortLinkClient retornar codigos validos`() {
+        val fakeShortener = ShortLinkClient { tokens, ttlSegundos ->
+            assertEquals(3, tokens.size)
+            assertEquals(30 * 86_400L, ttlSegundos)
+            listOf(
+                "https://nopeeksanta.app/a7K9mP",
+                "https://nopeeksanta.app/b3N8qR",
+                "https://nopeeksanta.app/c5T2vW"
+            )
+        }
+
+        val service = NotificacaoService(
+            sorteioService = sorteioService,
+            criptografiaService = criptografiaService,
+            telefoneNormalizador = telefoneNormalizador,
+            properties = properties,
+            clock = clock,
+            secureRandom = SecureRandom(),
+            shortLinkClient = fakeShortener
+        )
+
+        val preparado = service.prepararSorteio(
+            nomeEvento = "Natal da Família",
+            valorSugerido = "R$ 80",
+            participantesEntrada = listOf("Ana" to null, "Bruno" to null, "Carla" to null)
+        )
+
+        assertEquals("https://nopeeksanta.app/a7K9mP", preparado.convites[0].linkRevelacao)
+        assertEquals("https://nopeeksanta.app/b3N8qR", preparado.convites[1].linkRevelacao)
+        assertEquals("https://nopeeksanta.app/c5T2vW", preparado.convites[2].linkRevelacao)
+        assertTrue(preparado.convites[0].mensagemWhatsApp.endsWith("https://nopeeksanta.app/a7K9mP"))
+    }
 }

@@ -1,7 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { messages } from '../i18n/messages';
-import { RevealApiError, revelarAmigoSecreto } from '../services/revealApi';
+import { RevealApiError, resolverCodigoCurto, revelarAmigoSecreto } from '../services/revealApi';
 import type { RevelacaoResponse, RevealError } from '../types/reveal';
+
+export type InviteTarget =
+  | { kind: 'token'; value: string }
+  | { kind: 'shortCode'; value: string };
 
 export type RevealState =
   | { status: 'closed' }
@@ -18,9 +22,13 @@ function wait(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
-export function useReveal(token: string | null) {
+export function useReveal(target: InviteTarget | null) {
+  const [resolvedToken, setResolvedToken] = useState<string | null>(() =>
+    target?.kind === 'token' ? target.value : null
+  );
+
   const [state, setState] = useState<RevealState>(() =>
-    token
+    target
       ? { status: 'closed' }
       : {
           status: 'error',
@@ -33,8 +41,31 @@ export function useReveal(token: string | null) {
         }
   );
 
+  // Pré-resolve o código curto na borda da Cloudflare (~10ms) para já exibir a meia correta
+  useEffect(() => {
+    if (target?.kind !== 'shortCode') return;
+    let cancelled = false;
+
+    resolverCodigoCurto(target.value)
+      .then((token) => {
+        if (!cancelled) {
+          setResolvedToken(token);
+        }
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (err instanceof RevealApiError && !err.revealError.canRetry) {
+          setState({ status: 'error', error: err.revealError });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [target]);
+
   const reveal = useCallback(async () => {
-    if (!token) return;
+    if (!target) return;
 
     if (state.status === 'hidden') {
       const cachedData = state.data;
@@ -53,8 +84,18 @@ export function useReveal(token: string | null) {
     }, COLD_START_HINT_DELAY_MS);
 
     try {
+      const activeToken =
+        resolvedToken ??
+        (target.kind === 'token'
+          ? target.value
+          : await resolverCodigoCurto(target.value));
+
+      if (!resolvedToken) {
+        setResolvedToken(activeToken);
+      }
+
       const [data] = await Promise.all([
-        revelarAmigoSecreto(token),
+        revelarAmigoSecreto(activeToken),
         wait(RUMMAGE_MIN_DURATION_MS),
       ]);
       window.clearTimeout(slowTimer);
@@ -76,7 +117,7 @@ export function useReveal(token: string | null) {
         },
       });
     }
-  }, [token, state]);
+  }, [target, resolvedToken, state]);
 
   const hide = useCallback(() => {
     setState((current) =>
@@ -84,5 +125,5 @@ export function useReveal(token: string | null) {
     );
   }, []);
 
-  return { state, reveal, hide };
+  return { state, resolvedToken, reveal, hide };
 }

@@ -12,8 +12,14 @@ data class AmigoSecretoProperties(
     val reveal: RevealProperties = RevealProperties(),
     val sorteio: SorteioProperties = SorteioProperties(),
     val cors: CorsProperties = CorsProperties(),
-    val security: SecurityProperties = SecurityProperties()
+    val security: SecurityProperties = SecurityProperties(),
+    val shortener: ShortenerProperties = ShortenerProperties()
 ) {
+    data class ShortenerProperties(
+        val apiUrl: String = "",
+        val publicBaseUrl: String = "",
+        val apiKey: String = ""
+    )
     data class SecurityProperties(
         @field:Min(1024)
         val maxPayloadBytes: Long = 65_536,

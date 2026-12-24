@@ -33,3 +33,7 @@ amigo-secreto:
     rate-limit-preparar-por-minuto: ${RATE_LIMIT_PREPARAR_PER_MIN:10}
     rate-limit-revelar-por-minuto: ${RATE_LIMIT_REVELAR_PER_MIN:30}
     rate-limit-padrao-por-minuto: ${RATE_LIMIT_DEFAULT_PER_MIN:20}
+  shortener:
+    api-url: ${SHORTENER_API_URL:}
+    public-base-url: ${SHORTENER_PUBLIC_BASE_URL:}
+    api-key: ${SHORTENER_API_KEY:}
