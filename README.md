@@ -91,14 +91,6 @@ flowchart LR
 </table>
 </div>
 
-<details>
-<summary>🎬 <b>Ver vídeo completo em 60 FPS da página de revelação</b></summary>
-<br />
-
-https://github.com/user-attachments/assets/30be9200-1b77-47b3-83b8-b2a0f6a2e231
-
-</details>
-
 ---
 
 ## 📱 Telas do Aplicativo Android
