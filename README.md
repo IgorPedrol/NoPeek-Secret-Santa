@@ -37,7 +37,7 @@ App Android Nativo · API REST Stateless · Página Web em `nopeeksanta.app` (Cl
 A maioria dos aplicativos e sites de Amigo Secreto exige cadastro com e-mail/senha, cria salas com PIN ou armazena nomes e telefones de toda a família em bancos de dados permanentes. O **NoPeek - Secret Santa** resolve isso com engenharia **Privacy by Design**:
 
 - **Zero Banco de Dados (100% Stateless):** toda a operação ocorre exclusivamente em memória RAM. Assim que o sorteio gera os tokens criptografados, todos os nomes, telefones e pares são descartados imediatamente do servidor — no app Android, apenas o atalho opcional `+ Me incluir` guarda o nome/telefone do próprio organizador **estritamente no aparelho** (`allowBackup="false"`).
-- **Links Curtos Criptografados em Domínio Próprio (`nopeeksanta.app/r/...`):** o próprio link individual carrega o resultado autenticado em **AES-256-GCM + Base62 v3** com data de expiração embutida — codificado apenas com caracteres alfanuméricos (`0-9A-Za-z`) para nunca quebrar a formatação de links no WhatsApp, Instagram ou Telegram.
+- **Links Ultra-Curtos Criptografados (`nopeeksanta.app/a7K9mP` — ~30 caracteres):** cada resultado é criptografado em **AES-256-GCM + Base62 v3** e encurtado em lote via **Cloudflare KV** sob um código aleatório de 6 caracteres com **autodestruição automática em 30 dias (`expirationTtl`)** — zero texto legível é armazenado no KV, e há fallback automático para o link stateless completo (`/r/<token>`) caso o encurtador esteja indisponível.
 - **Sorteio Matemático com Exclusões Mútuas (`A ⇄ B`):** combina o **Algoritmo de Sattolo (*O(n)*)** (ciclo único fechado onde ninguém tira a si mesmo) com **Backtracking Aleatorizado + heurística MRV** quando há restrições entre pares, detectando instantaneamente combinações sem solução (`HTTP 422`).
 - **Fila Relâmpago Multicanal (WhatsApp, Instagram, Telegram e Share Sheet — Custo R$ 0 de API):**
   - **Com telefone:** 1 toque abre direto o chat no WhatsApp/WhatsApp Business, com botões discretos de **`Outros apps`** (*Share Sheet* nativo) e **`Copiar`** logo abaixo;
@@ -203,7 +203,7 @@ NoPeek-Secret-Santa/
 | --- | --- |
 | **📱 Android** | Kotlin, Jetpack Compose, Material 3, Plus Jakarta Sans, Coroutines/StateFlow, Retrofit, OkHttp, `libphonenumber`, R8/ProGuard |
 | **⚙️ Back-end** | Kotlin 2.4 (JVM 21), Spring Boot 4, Gradle Kotlin DSL, AES-256-GCM, `libphonenumber`, JUnit 5, Docker, Render |
-| **🎄 Web & Edge** | React 19, TypeScript, Vite, Cloudflare Workers (Static Assets + Cron Trigger), SVGs vetoriais natalinos, i18n nativo (PT/ES/EN/FR), WCAG 2.2 |
+| **🎄 Web & Edge** | React 19, TypeScript, Vite, Cloudflare Workers (Static Assets, KV Short Links & Cron Trigger), SVGs vetoriais natalinos, i18n nativo (PT/ES/EN/FR), WCAG 2.2 |
 
 ---
 

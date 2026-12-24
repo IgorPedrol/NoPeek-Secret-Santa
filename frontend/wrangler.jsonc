@@ -1,6 +1,13 @@
 {
   "name": "nopeeksanta",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-12-23",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
   "routes": [
     {
       "pattern": "nopeeksanta.app",
@@ -11,8 +18,15 @@
       "custom_domain": true
     }
   ],
+  "kv_namespaces": [
+    {
+      "binding": "SHORT_LINKS"
+    }
+  ],
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   }
 }

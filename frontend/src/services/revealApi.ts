@@ -13,6 +13,56 @@ export class RevealApiError extends Error {
   }
 }
 
+export async function resolverCodigoCurto(code: string): Promise<string> {
+  let response: Response;
+
+  try {
+    response = await fetch(`/api/resolve/${encodeURIComponent(code)}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+  } catch {
+    throw new RevealApiError({
+      code: 'NETWORK_ERROR',
+      title: messages.noConnectionTitle,
+      message: messages.noConnectionMessage,
+      canRetry: true,
+    });
+  }
+
+  if (response.ok) {
+    const data = (await response.json()) as { token?: string };
+    if (data.token) {
+      return data.token;
+    }
+  }
+
+  if (response.status === 404) {
+    throw new RevealApiError({
+      code: 'EXPIRED_TOKEN',
+      title: messages.expiredTitle,
+      message: messages.expiredMessage,
+      canRetry: false,
+    });
+  }
+
+  if (response.status === 400) {
+    throw new RevealApiError({
+      code: 'INVALID_TOKEN',
+      title: messages.invalidTitle,
+      message: messages.invalidMessage,
+      canRetry: false,
+    });
+  }
+
+  throw new RevealApiError({
+    code: 'NETWORK_ERROR',
+    title: messages.genericErrorTitle,
+    message: messages.genericErrorMessage,
+    canRetry: true,
+  });
+}
+
 export async function revelarAmigoSecreto(token: string): Promise<RevelacaoResponse> {
   let response: Response;
 

@@ -24,7 +24,8 @@ class NotificacaoService(
     private val telefoneNormalizador: TelefoneNormalizador,
     private val properties: AmigoSecretoProperties,
     private val clock: Clock,
-    private val secureRandom: SecureRandom
+    private val secureRandom: SecureRandom,
+    private val shortLinkClient: ShortLinkClient = ShortLinkClient { _, _ -> null }
 ) {
 
     private val logger = LoggerFactory.getLogger(javaClass)
@@ -74,8 +75,9 @@ class NotificacaoService(
         val eventoLimpo = nomeEvento.trim()
         val valorLimpo = valorSugerido?.trim()?.takeIf { it.isNotBlank() }
         val estilos = EstiloMeia.entries
+        val ttlSegundos = properties.reveal.expirationDays * 86_400L
 
-        return pares.map { par ->
+        val tokensGerados = pares.map { par ->
             val payload = PayloadRevelacao(
                 participante = par.doador.nome,
                 amigoSecreto = par.sorteado.nome,
@@ -83,10 +85,15 @@ class NotificacaoService(
                 valorSugerido = valorLimpo,
                 expiraEmEpochSeconds = expiraEm
             )
-
             val estiloMeia = estilos[secureRandom.nextInt(estilos.size)]
-            val token = criptografiaService.criptografar(payload, estiloMeia)
-            val linkRevelacao = "$baseUrl/$token"
+            criptografiaService.criptografar(payload, estiloMeia)
+        }
+
+        val linksCurtos = shortLinkClient.encurtarLote(tokensGerados, ttlSegundos)
+
+        return pares.mapIndexed { index, par ->
+            val token = tokensGerados[index]
+            val linkRevelacao = linksCurtos?.getOrNull(index) ?: "$baseUrl/$token"
             val mensagem = montarMensagem(
                 nomeParticipante = par.doador.nome,
                 nomeEvento = eventoLimpo,

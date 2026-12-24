@@ -28,8 +28,8 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
         body: 'In the Android app, access to your phone contacts is completely optional and used solely in device memory so you can select participants for your Secret Santa draw. You can also add participants manually without granting contacts access.',
       },
       {
-        heading: '2. Ephemeral Processing & Zero Storage',
-        body: 'When you tap "Draw", only the selected participants\' names and optional phone numbers are transmitted over encrypted HTTPS to our stateless API to run the draw and generate AES-256-GCM encrypted reveal links. No names, phone numbers, or draw results are stored in any database, file, cookie, or server log. All data is discarded from RAM immediately after the response is returned.',
+        heading: '2. Ephemeral Processing & Encrypted Short Links',
+        body: 'When you tap "Draw", only the selected participants\' names and optional phone numbers are transmitted over encrypted HTTPS to our stateless API to run the draw and generate AES-256-GCM encrypted tokens. No plaintext names, phone numbers, or draw results are ever stored in any database, file, cookie, or server log. To keep invite links short, only the opaque AES-256-GCM encrypted token is mapped to a 6-character code in Cloudflare KV with automatic self-deletion after 30 days.',
       },
       {
         heading: '3. Local Preferences & Quick Self-Inclusion',
@@ -57,8 +57,8 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
         body: 'No app Android, o acesso à lista de contatos é totalmente opcional e usado exclusivamente na memória do aparelho para selecionar participantes do sorteio. Também é possível adicionar participantes manualmente sem conceder essa permissão.',
       },
       {
-        heading: '2. Processamento Efêmero e Zero Armazenamento',
-        body: 'Ao tocar em "Sortear", apenas os nomes e telefones opcionais selecionados são enviados via HTTPS criptografado para nossa API stateless gerar o sorteio e os links criptografados em AES-256-GCM. Nenhum nome, telefone ou resultado é gravado em banco de dados, arquivo, cookie ou log. Tudo é descartado da memória RAM imediatamente após a resposta.',
+        heading: '2. Processamento Efêmero e Links Curtos Criptografados',
+        body: 'Ao tocar em "Sortear", apenas os nomes e telefones opcionais selecionados são enviados via HTTPS criptografado para nossa API gerar o sorteio e os tokens criptografados em AES-256-GCM. Nenhum nome, telefone ou resultado legível é gravado em banco de dados, arquivo, cookie ou log. Para manter o link curto, apenas o token opaco já criptografado em AES-256-GCM é associado a um código aleatório de 6 caracteres no Cloudflare KV com autodestruição automática em 30 dias.',
       },
       {
         heading: '3. Preferências Locais e Inclusão Rápida',
@@ -86,8 +86,8 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
         body: 'En la app Android, el acceso a tus contactos es totalmente opcional y se usa solo en la memoria del dispositivo para elegir participantes del sorteo. También puedes agregar participantes manualmente sin otorgar este permiso.',
       },
       {
-        heading: '2. Procesamiento Efímero y Cero Almacenamiento',
-        body: 'Al tocar "Sortear", solo los nombres y teléfonos opcionales elegidos se envían por HTTPS cifrado a nuestra API stateless para realizar el sorteo y generar enlaces cifrados con AES-256-GCM. Ningún nombre, teléfono ni resultado se guarda en bases de datos, archivos, cookies o registros. Todo se descarta de la memoria RAM al instante.',
+        heading: '2. Procesamiento Efímero y Enlaces Cortos Cifrados',
+        body: 'Al tocar "Sortear", solo los nombres y teléfonos opcionales elegidos se envían por HTTPS cifrado a nuestra API para realizar el sorteo y generar tokens cifrados con AES-256-GCM. Ningún nombre, teléfono ni resultado legible se guarda en bases de datos, archivos, cookies o registros. Para ofrecer enlaces cortos, únicamente el token cifrado opaco se asocia a un código de 6 caracteres en Cloudflare KV con autodestrucción automática a los 30 días.',
       },
       {
         heading: '3. Preferencias Locales e Inclusión Rápida',
@@ -115,8 +115,8 @@ const PRIVACY_TEXTS: Record<SupportedLang, PrivacyContent> = {
         body: 'Dans l’application Android, l’accès aux contacts est entièrement facultatif et utilisé uniquement en mémoire locale pour sélectionner les participants. Vous pouvez aussi ajouter des participants manuellement sans accorder cette autorisation.',
       },
       {
-        heading: '2. Traitement Éphémère et Zéro Stockage',
-        body: 'Lors du tirage, seuls les noms et numéros facultatifs sélectionnés sont transmis via HTTPS chiffré à notre API stateless afin de générer les liens chiffrés AES-256-GCM. Aucun nom, numéro ni résultat n’est enregistré en base de données, fichier, cookie ou journal serveur.',
+        heading: '2. Traitement Éphémère et Liens Courts Chiffrés',
+        body: 'Lors du tirage, seuls les noms et numéros facultatifs sélectionnés sont transmis via HTTPS chiffré à notre API afin de générer les jetons chiffrés AES-256-GCM. Aucun nom, numéro ni résultat lisible n’est enregistré en base de données, fichier, cookie ou journal serveur. Pour raccourcir les liens, seul le jeton chiffré opaque est associé à un code de 6 caractères dans Cloudflare KV avec suppression automatique après 30 jours.',
       },
       {
         heading: '3. Préférences Locales et Inscription Rapide',
